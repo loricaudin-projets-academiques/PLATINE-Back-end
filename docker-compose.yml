@@ -16,6 +16,15 @@ services:
       - .:/app/:delegated
     networks:
       - platine-network
+    develop:
+      watch: 
+        - action: sync
+          path: ./src
+          target: /src/web
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
 
   db:
     image: postgres:13
