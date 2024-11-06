@@ -1,0 +1,39 @@
+version: '2'
+services:
+  api:
+    build: .
+    ports:
+      - "3001:3001"
+      - "5555:5555"
+    command: npm run dev
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: "postgresql://postgres:root@db:5432/platine_db"
+      PLATINE_API_KEY: "zapagnan"
+      CURRENT_MODE: "development"
+    volumes:
+      - .:/app/:delegated
+    networks:
+      - platine-network
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: platine_db
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - platine-network
+
+volumes:
+  postgres_data:
+
+networks:
+  platine-network:
+    driver: bridge
+    external: true

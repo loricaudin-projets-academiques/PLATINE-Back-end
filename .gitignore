@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+
+# Build directory
+.build_output/
+
+# Env
+.env*.local
+.env
