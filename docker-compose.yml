@@ -17,10 +17,10 @@ services:
     networks:
       - platine-network
     develop:
-      watch: 
+      watch:
         - action: sync
           path: ./src
-          target: /src/web
+          target: /app/src
           ignore:
             - node_modules/
         - action: rebuild
