@@ -34,3 +34,22 @@ npm run build
 ```bash
 npm run start
 ```
+
+## Database
+Interact with DB:
+### Update DB - First time
+```bash
+docker compose exec api npx prisma db push
+```
+### Prisma studio - Manage data
+```bash
+docker compose exec api npx prisma studio
+```
+### Create migration - Prévenir un admin DB
+```bash
+docker compose exec api npx prisma migrate dev
+```
+### Appliquer une migration
+```bash
+docker-compose exec api npx prisma migrate deploy
+```
