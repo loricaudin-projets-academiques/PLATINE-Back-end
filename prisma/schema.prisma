@@ -7,8 +7,510 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  name  String
-  email String  @unique
+model Utilisateur {
+  id_user                String   @id @default(uuid())
+  identifiant            String?
+  email_univ              String?
+  password             String
+  prenom                 String
+  nom                    String
+  adresse                String
+  numero_telephone        String
+  date_naissance          DateTime
+  numero_resp_legal        String?
+  prenom_resp_legal        String?
+  nom_resp_legal           String?
+  id_groupe               String
+  
+  groupe Groupe @relation(fields: [id_groupe], references: [id_groupe])
+
+  utilisateur_access Utilisateur_access[]
+  utilisateur_role Utilisateur_role[]
+  cours Cours[]
+  emeteur_demande Demande[] @relation("DemandeEmeteur")
+  recepteur_demande Demande[] @relation("DemandeRecepteur")
+  modification_ticket Modification_ticket[]
+  utilisateur_module Utilisateur_module[]
+  eleve_note Note[] @relation("Eleve")
+  professeur_note Note[] @relation("Professeur")
+
+  demande_extension Demande_extension[]
+
+  retard Retard[]
+
+  absence Absence[]
+
+  justificatif Justificatif[]
+
+  mail_sender Mail[] @relation("MailSender")
+  mail_receiver Mail[] @relation("MailReceiver")
+
+  Mail_receiver Mail_receiver[] //TODO à changer
+
+  notification Notification[]
+
+  entreprise Entreprise[]
+
+  tuteur Tuteur[]
+
+  candidature Candidature[]
+
+  candidat_info Candidat_info[]
+
+  emploi Emploi[]
+
+  user_soutenance User_soutenance[]
+}
+model Role {
+  id_role String @id @default(uuid())
+  nomRole String 
+
+  role_access Role_access[]
+
+  utilisateur_role Utilisateur_role[]
+}
+model Access {
+  id_access               String   @id @default(uuid())
+  nom_access     String
+  description   String
+
+  utilisateur_access Utilisateur_access[]
+
+  role_access Role_access[]
+}
+model Groupe {
+  id_groupe String @id @default(uuid())
+  nom_groupe String
+  id_classe String 
+  id_groupe_parent String?
+
+  groupe_parent Groupe? @relation("ParentChild",fields: [id_groupe_parent], references: [id_groupe])
+  classe Classe @relation(fields: [id_classe], references: [id_classe])
+
+
+  utilisateur Utilisateur[]
+
+  all_groupe_parent Groupe[] @relation("ParentChild")
+}
+model Classe {
+  id_classe String @id @default(uuid())
+  nom_classe String 
+  id_semestre String
+
+  semestre Semestre @relation(fields: [id_semestre], references: [id_semestre])
+
+  groupe Groupe[]
+
+  cours Cours[]
+}
+model Semestre {
+  id_semestre String @id @default(uuid())
+  numero_semestre String 
+  annee_universitaire Int
+
+  classe Classe[]
+
+  recapitulatif Recapitulatif[]
+}
+model Cours {
+  id_cours String  @id @default(uuid())
+  salle String
+  date_debut DateTime
+  date_fin DateTime
+  id_prof String
+  id_classe String
+  id_module String
+
+  professeur Utilisateur @relation(fields: [id_prof], references: [id_user])
+  classe Classe @relation(fields: [id_classe], references: [id_classe])
+
+  old_cours_demande Demande[] @relation("OldCours")
+  new_cours_demande Demande[] @relation("NewCours")
+
+  old_cours_modification_ticket Modification_ticket[] @relation("OldCours")
+  new_cours_modification_ticket Modification_ticket[] @relation("NewCours")
+
+  retard Retard[]
+
+  absence Absence[]
+}
+model Demande {
+  id_demande String @id @default(uuid())
+  id_emeteur String
+  id_recepteur String
+  id_old_cours String
+  id_new_cours String
+  message String
+  etat Statut_demande @default(pending)
+
+  emeteur Utilisateur @relation("DemandeEmeteur", fields: [id_emeteur], references: [id_user])
+  recepteur Utilisateur @relation("DemandeRecepteur", fields: [id_recepteur], references: [id_user])
+  old_cours Cours @relation("OldCours", fields: [id_old_cours], references: [id_cours])
+  new_cours Cours @relation("NewCours", fields: [id_new_cours], references: [id_cours])
+}
+model Modification_ticket{
+  id_modification_ticket String @id @default(uuid())
+  type String //TODO enum
+  id_old_cours String
+  id_new_cours String
+  id_user String
+  etat Statut_demande @default(pending)
+
+  old_cours Cours @relation("OldCours", fields: [id_old_cours], references: [id_cours])
+  new_cours Cours @relation("NewCours", fields: [id_new_cours], references: [id_cours])
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+
+}
+model Parcours{
+  id_parcours String @id @default(uuid())
+  intitule String
+  type String //TODO enum
+
+  module Module[]
+}
+model Module{
+  id_module String @id @default(uuid())
+  intitule String
+  code String
+  type String //TODO enum
+  semestre Int
+  heure_td Int
+  heure_tp Int
+  heure_cm Int
+  heure_pe Int
+  code_apogee String
+  id_parcours String
+
+  parcours Parcours @relation(fields: [id_parcours], references: [id_parcours])
+
+  module_competence Module_competence[]
+
+  utilisateur_module Utilisateur_module[]
+
+  evaluation Evaluation[]
+}
+model Competence{
+  id_competence String @id @default(uuid())
+  intitule String
+  description String
+
+  module_competence Module_competence[]
+}
+model Evaluation{
+  id_evaluation String @id @default(uuid())
+  id_module String
+  date_evaluation DateTime
+  date_limit_note DateTime
+
+  module Module @relation(fields: [id_module], references: [id_module])
+
+  note Note[]
+
+  demande_extension Demande_extension[]
+}
+model Note{
+  id_note String @id @default(uuid())
+  id_professeur String
+  id_eleve String
+  id_evaluation String
+
+  evaluation Evaluation @relation(fields: [id_evaluation], references: [id_evaluation])
+  eleve Utilisateur @relation("Eleve",fields: [id_eleve], references: [id_user])
+  professeur Utilisateur @relation("Professeur",fields: [id_professeur], references: [id_user])
+
+
+}
+model Demande_extension{
+  id_demande_extension String @id @default(uuid())
+  id_professeur String
+  raison String
+  id_evaluation String
+  date_demande DateTime
+  status_demande Statut_demande_extension @default(pending)
+  extension Int
+
+  user Utilisateur @relation(fields: [id_professeur], references: [id_user])
+  evaluation Evaluation @relation(fields: [id_evaluation], references: [id_evaluation])
+}
+model Retard {
+  id_retard String @id @default(uuid())
+  motif String
+  id_cours String
+  reatard Int
+  id_ressource String //TODO manque ressource
+  id_user String
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  cours Cours @relation(fields: [id_cours], references: [id_cours])
+}
+model Absence {
+  id_absence String @id @default(uuid())
+  motif String
+  id_cours String
+  id_ressource String //TODO manque ressource
+  id_user String
+  id_recapitulatif String
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  cours Cours @relation(fields: [id_cours], references: [id_cours])
+
+  justificatif Justificatif[]
+}
+model Justificatif{
+  id_justificatif String @id @default(uuid())
+  nom_fichier String 
+  justifie Boolean
+  id_eleve String
+  id_absence String
+
+  user Utilisateur @relation(fields: [id_eleve], references: [id_user])
+  absence Absence @relation(fields: [id_absence], references: [id_absence])
+}
+model Mail{
+  id_mail String @id @default(uuid())
+  id_sender String
+  id_receiver String
+  objet String
+  message String
+  id_mail_parent String
+  envoye Boolean
+  id_event String
+
+  sender Utilisateur @relation("MailSender", fields: [id_sender], references: [id_user])  
+  receiver Utilisateur @relation("MailReceiver", fields: [id_receiver], references: [id_user])  
+  mail_parent Mail @relation("Parent", fields: [id_mail_parent], references: [id_mail])
+  event Event @relation(fields: [id_event], references: [id_event])
+  mail_receiver Mail_receiver[]
+
+  mail_enfant Mail[] @relation("Parent")
+}
+model Mail_receiver{
+  id_mail_receiver String @id @default(uuid())
+  id_mail String 
+  id_user String 
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  mail Mail @relation(fields: [id_mail], references: [id_mail])
+
+  mail_receiver_interaction Mail_receiver_interaction[]
+}
+model Event{
+  id_event String @id @default(uuid())
+  type Type_event
+
+  mail Mail[]
+}
+model Mail_receiver_interaction{
+  id_mail_receiver_interaction String @id @default(uuid())
+  id_mail_receiver String
+  type Type_interaction
+
+  mail_receiver Mail_receiver @relation(fields: [id_mail_receiver], references: [id_mail_receiver])
+}
+model Recapitulatif{
+  id_recapitulatif String @id @default(uuid())
+  id_semestre String
+
+  semestre Semestre @relation(fields: [id_semestre], references: [id_semestre])
+}
+model Notification{
+  id_notification String @id @default(uuid())
+  id_user String
+  type Type_notification 
+  statut Statut_notification
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+}
+model Entreprise{
+  id_entreprise String @id @default(uuid())
+  id_admin_entreprise String
+  nom String
+  code_naf String
+  adresse String
+  mail String
+  numero String
+
+  admin_entreprise Utilisateur @relation(fields: [id_admin_entreprise], references: [id_user])
+  offre Offre[]
+
+  emploi Emploi[]
+}
+model Tuteur{
+  id_tuteur String @id @default(uuid())
+  id_user String 
+  preferences_localisation String[]
+  preference_max_etudiants Int
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+
+  emploi Emploi[]
+}
+model Candidature{
+  id_candidature String @id @default(uuid())
+  id_offre String
+  id_user String
+  lettre_de_motivation String
+  statut String //TODO enum
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  offre Offre @relation(fields: [id_offre], references: [id_offre])
+}
+model Candidat_info{
+  id_candidat_info String @id @default(uuid())
+  id_user String
+  cv String
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+}
+model Offre{
+  id_offre String @id @default(uuid())
+  id_entreprise String
+  nom String
+  description String
+  adresse String
+  statut String //TODO enum
+  type Type_offre //TODO enum
+  date_debut DateTime
+  date_fin DateTime
+  tags String[]
+
+  entreprise Entreprise @relation(fields: [id_entreprise], references: [id_entreprise])
+
+  candidature Candidature[]
+
+  emploi Emploi[]
+}
+model Soutenance{
+  id_soutenance String @id @default(uuid())
+  id_emploi String
+  id_jury String //TODO manque table jury
+  date DateTime
+  duree Int
+
+  emploi Emploi @relation(fields: [id_emploi], references: [id_emploi])
+
+  user_soutenance User_soutenance[]
+
+}
+model User_soutenance{
+  id_user_soutenance String @id @default(uuid())
+  id_user String
+  id_soutenance String
+  type Type_user_soutenance
+
+  soutenance Soutenance @relation(fields: [id_soutenance], references: [id_soutenance])
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+}
+model Emploi{
+  id_emploi String @unique
+  id_user String
+  id_entreprise String
+  id_offre String
+  id_tuteur String
+  date_debut DateTime
+  date_fin DateTime
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  entreprise Entreprise @relation(fields: [id_entreprise], references: [id_entreprise])
+  offre Offre @relation(fields: [id_offre], references: [id_offre])
+  tuteur Tuteur @relation(fields: [id_tuteur], references: [id_tuteur])
+
+  soutenances  Soutenance[]
+
+  @@id([id_user, id_entreprise, id_offre, id_tuteur])
+}
+model Utilisateur_module{
+  id_user String 
+  id_module String 
+  heure_td Int
+  heure_tp Int
+  heure_cm Int
+  heure_pe Int
+
+  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  module Module @relation(fields: [id_module], references: [id_module])
+
+  @@id([id_user, id_module])
+}
+model Module_competence{
+  id_module String
+  id_competence String
+  coef Int
+
+  module Module @relation(fields: [id_module], references: [id_module])
+  competence Competence @relation(fields: [id_competence], references: [id_competence])
+
+  @@id([id_module, id_competence])
+}
+model Utilisateur_access {
+  id_access String 
+  id_user String 
+
+  utilisateur Utilisateur @relation(fields: [id_user], references: [id_user])
+  access Access @relation(fields: [id_access], references: [id_access])
+
+  @@id([id_access,id_user])
+
+}
+model Role_access {
+  id_access String 
+  id_role String
+
+  access Access @relation(fields: [id_access], references: [id_access])
+  role Role @relation(fields: [id_role], references: [id_role])
+
+  @@id([id_access,id_role])
+
+
+}
+model Utilisateur_role {
+  id_role String 
+  id_user String 
+
+  utilisateur Utilisateur @relation(fields: [id_user], references: [id_user])
+  role Role @relation(fields: [id_role], references: [id_role])
+
+  @@id([id_role,id_user]) 
+
+}
+
+
+enum Statut_demande {
+  refuse
+  valid
+  pending
+}
+enum Type_user_soutenance {
+  juge
+  eleve
+  tuteur
+}
+enum Type_offre {
+  stage
+  alternance
+}
+enum Type_event {
+  inscription
+  note
+  validation
+}
+enum Type_notification {
+  inscription
+  validation
+  reminder
+  emailSenderFailed
+}
+enum Statut_notification {
+  activated
+  unabled
+}
+enum Type_interaction {
+  isReaded
+  linkClicked
+  imageOpened
+}
+enum Statut_demande_extension {
+  refuse
+  valid
+  pending
 }
