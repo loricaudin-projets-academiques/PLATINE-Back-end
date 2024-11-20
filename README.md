@@ -45,11 +45,11 @@ docker compose exec api npx prisma db push
 ```bash
 docker compose exec api npx prisma studio
 ```
-### Create migration - Prévenir un admin DB
+### Create migration - Call DB admin (Valentin, Thomas)
 ```bash
 docker compose exec api npx prisma migrate dev
 ```
-### Appliquer une migration
+### Apply a migration
 ```bash
 docker-compose exec api npx prisma migrate deploy
 ```
