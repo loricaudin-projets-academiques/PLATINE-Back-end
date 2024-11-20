@@ -7,510 +7,858 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Utilisateur {
-  id_user                String   @id @default(uuid())
-  identifiant            String?
-  email_univ              String?
-  password             String
-  prenom                 String
-  nom                    String
-  adresse                String
-  numero_telephone        String
-  date_naissance          DateTime
-  numero_resp_legal        String?
-  prenom_resp_legal        String?
-  nom_resp_legal           String?
-  id_groupe               String
+model User {
+  id_user String @id @default(uuid())
+  identifier String?
+  univ_email String?
+  password String
+  first_name String
+  last_name String
+  address String
+  phone_number String
+  birth_date DateTime
+  legal_guardian_phone String?
+  legal_guardian_firstname String?
+  legal_guardian_lastname String?
+  id_group String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
   
-  groupe Groupe @relation(fields: [id_groupe], references: [id_groupe])
+  // Created/Updated relations for other models
+    created_roles Role[] @relation("RoleCreatedBy")
+  updated_roles Role[] @relation("RoleUpdatedBy")
+  created_access Access[] @relation("AccessCreatedBy")
+  updated_access Access[] @relation("AccessUpdatedBy")
+  created_groups Group[] @relation("GroupCreatedBy")
+  updated_groups Group[] @relation("GroupUpdatedBy")
+  created_classes Class[] @relation("ClassCreatedBy")
+  updated_classes Class[] @relation("ClassUpdatedBy")
+  created_semesters Semester[] @relation("SemesterCreatedBy")
+  updated_semesters Semester[] @relation("SemesterUpdatedBy")
+    created_courses Lesson[] @relation("LessonCreatedBy")
+  updated_courses Lesson[] @relation("LessonUpdatedBy")
 
-  utilisateur_access Utilisateur_access[]
-  utilisateur_role Utilisateur_role[]
-  cours Cours[]
-  emeteur_demande Demande[] @relation("DemandeEmeteur")
-  recepteur_demande Demande[] @relation("DemandeRecepteur")
-  modification_ticket Modification_ticket[]
-  utilisateur_module Utilisateur_module[]
-  eleve_note Note[] @relation("Eleve")
-  professeur_note Note[] @relation("Professeur")
+  created_requests Request[] @relation("RequestCreatedBy")
+  updated_requests Request[] @relation("RequestUpdatedBy")
+  created_ticket_modifications Ticket_modification[] @relation("TicketModificationCreatedBy")
+  updated_ticket_modifications Ticket_modification[] @relation("TicketModificationUpdatedBy")
+  created_curriculums Curriculum[] @relation("CurriculumCreatedBy")
+  updated_curriculums Curriculum[] @relation("CurriculumUpdatedBy")
+  created_modules Module[] @relation("ModuleCreatedBy")
+  updated_modules Module[] @relation("ModuleUpdatedBy")
+  created_skills Skill[] @relation("SkillCreatedBy")
+  updated_skills Skill[] @relation("SkillUpdatedBy")
+  created_evaluations Evaluation[] @relation("EvaluationCreatedBy")
+  updated_evaluations Evaluation[] @relation("EvaluationUpdatedBy")
+  created_grades Grade[] @relation("GradeCreatedBy")
+  updated_grades Grade[] @relation("GradeUpdatedBy")
+  created_extension_requests Extension_request[] @relation("ExtensionRequestCreatedBy")
+  updated_extension_requests Extension_request[] @relation("ExtensionRequestUpdatedBy")
+  created_late_arrivals Late_arrival[] @relation("LateArrivalCreatedBy")
+  updated_late_arrivals Late_arrival[] @relation("LateArrivalUpdatedBy")
+  created_absences Absence[] @relation("AbsenceCreatedBy")
+  updated_absences Absence[] @relation("AbsenceUpdatedBy")
+  created_justifications Justification[] @relation("JustificationCreatedBy")
+  updated_justifications Justification[] @relation("JustificationUpdatedBy")
+  created_mails Mail[] @relation("MailCreatedBy")
+  updated_mails Mail[] @relation("MailUpdatedBy")
+  created_mail_receivers Mail_receiver[] @relation("MailReceiverCreatedBy")
+  updated_mail_receivers Mail_receiver[] @relation("MailReceiverUpdatedBy")
+  created_events Event[] @relation("EventCreatedBy")
+  updated_events Event[] @relation("EventUpdatedBy")
+  created_mail_receiver_interactions Mail_receiver_interaction[] @relation("MailReceiverInteractionCreatedBy")
+  updated_mail_receiver_interactions Mail_receiver_interaction[] @relation("MailReceiverInteractionUpdatedBy")
+  created_summaries Summary[] @relation("SummaryCreatedBy")
+  updated_summaries Summary[] @relation("SummaryUpdatedBy")
+  created_notifications Notification[] @relation("NotificationCreatedBy")
+  updated_notifications Notification[] @relation("NotificationUpdatedBy")
+  created_companies Company[] @relation("CompanyCreatedBy")
+  updated_companies Company[] @relation("CompanyUpdatedBy")
+  created_tutors Tutor[] @relation("TutorCreatedBy")
+  updated_tutors Tutor[] @relation("TutorUpdatedBy")
+  created_applications Application[] @relation("ApplicationCreatedBy")
+  updated_applications Application[] @relation("ApplicationUpdatedBy")
+  created_candidate_infos Candidate_info[] @relation("CandidateInfoCreatedBy")
+  updated_candidate_infos Candidate_info[] @relation("CandidateInfoUpdatedBy")
+  created_job_offers Job_offer[] @relation("JobOfferCreatedBy")
+  updated_job_offers Job_offer[] @relation("JobOfferUpdatedBy")
+  created_defenses Defense[] @relation("DefenseCreatedBy")
+  updated_defenses Defense[] @relation("DefenseUpdatedBy")
+  created_user_defenses User_defense[] @relation("UserDefenseCreatedBy")
+  updated_user_defenses User_defense[] @relation("UserDefenseUpdatedBy")
+  created_jobs Job[] @relation("JobCreatedBy")
+  updated_jobs Job[] @relation("JobUpdatedBy")
+  created_user_modules User_module[] @relation("UserModuleCreatedBy")
+  updated_user_modules User_module[] @relation("UserModuleUpdatedBy")
 
-  demande_extension Demande_extension[]
+  group Group @relation(fields: [id_group], references: [id_group])
 
-  retard Retard[]
-
-  absence Absence[]
-
-  justificatif Justificatif[]
-
-  mail_sender Mail[] @relation("MailSender")
-  mail_receiver Mail[] @relation("MailReceiver")
-
-  Mail_receiver Mail_receiver[] //TODO à changer
-
-  notification Notification[]
-
-  entreprise Entreprise[]
-
-  tuteur Tuteur[]
-
-  candidature Candidature[]
-
-  candidat_info Candidat_info[]
-
-  emploi Emploi[]
-
-  user_soutenance User_soutenance[]
+  user_access User_access[]
+  user_role User_role[]
+  lessons Lesson[]
+  sender_requests Request[] @relation("RequestSender")
+  receiver_requests Request[] @relation("RequestReceiver")
+  ticket_modifications Ticket_modification[]
+  user_module User_module[]
+  student_grades Grade[] @relation("Student")
+  teacher_grades Grade[] @relation("Teacher")
+  extension_requests Extension_request[]
+  late_arrivals Late_arrival[]
+  absences Absence[]
+  justifications Justification[]
+  sent_mails Mail[] @relation("MailSender")
+  received_mails Mail[] @relation("MailReceiver")
+  mail_receivers Mail_receiver[]
+  notifications Notification[]
+  companies Company[]
+  tutors Tutor[]
+  applications Application[]
+  candidate_info Candidate_info[]
+  jobs Job[]
+  user_defense User_defense[]
+  
+  created_users User[] @relation("CreatedBy")
+  updated_users User[] @relation("UpdatedBy")
 }
+
 model Role {
   id_role String @id @default(uuid())
-  nomRole String 
+  role_name String 
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   role_access Role_access[]
-
-  utilisateur_role Utilisateur_role[]
+  user_role User_role[]
 }
+
 model Access {
-  id_access               String   @id @default(uuid())
-  nom_access     String
-  description   String
-
-  utilisateur_access Utilisateur_access[]
-
-  role_access Role_access[]
-}
-model Groupe {
-  id_groupe String @id @default(uuid())
-  nom_groupe String
-  id_classe String 
-  id_groupe_parent String?
-
-  groupe_parent Groupe? @relation("ParentChild",fields: [id_groupe_parent], references: [id_groupe])
-  classe Classe @relation(fields: [id_classe], references: [id_classe])
-
-
-  utilisateur Utilisateur[]
-
-  all_groupe_parent Groupe[] @relation("ParentChild")
-}
-model Classe {
-  id_classe String @id @default(uuid())
-  nom_classe String 
-  id_semestre String
-
-  semestre Semestre @relation(fields: [id_semestre], references: [id_semestre])
-
-  groupe Groupe[]
-
-  cours Cours[]
-}
-model Semestre {
-  id_semestre String @id @default(uuid())
-  numero_semestre String 
-  annee_universitaire Int
-
-  classe Classe[]
-
-  recapitulatif Recapitulatif[]
-}
-model Cours {
-  id_cours String  @id @default(uuid())
-  salle String
-  date_debut DateTime
-  date_fin DateTime
-  id_prof String
-  id_classe String
-  id_module String
-
-  professeur Utilisateur @relation(fields: [id_prof], references: [id_user])
-  classe Classe @relation(fields: [id_classe], references: [id_classe])
-
-  old_cours_demande Demande[] @relation("OldCours")
-  new_cours_demande Demande[] @relation("NewCours")
-
-  old_cours_modification_ticket Modification_ticket[] @relation("OldCours")
-  new_cours_modification_ticket Modification_ticket[] @relation("NewCours")
-
-  retard Retard[]
-
-  absence Absence[]
-}
-model Demande {
-  id_demande String @id @default(uuid())
-  id_emeteur String
-  id_recepteur String
-  id_old_cours String
-  id_new_cours String
-  message String
-  etat Statut_demande @default(pending)
-
-  emeteur Utilisateur @relation("DemandeEmeteur", fields: [id_emeteur], references: [id_user])
-  recepteur Utilisateur @relation("DemandeRecepteur", fields: [id_recepteur], references: [id_user])
-  old_cours Cours @relation("OldCours", fields: [id_old_cours], references: [id_cours])
-  new_cours Cours @relation("NewCours", fields: [id_new_cours], references: [id_cours])
-}
-model Modification_ticket{
-  id_modification_ticket String @id @default(uuid())
-  type String //TODO enum
-  id_old_cours String
-  id_new_cours String
-  id_user String
-  etat Statut_demande @default(pending)
-
-  old_cours Cours @relation("OldCours", fields: [id_old_cours], references: [id_cours])
-  new_cours Cours @relation("NewCours", fields: [id_new_cours], references: [id_cours])
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-
-}
-model Parcours{
-  id_parcours String @id @default(uuid())
-  intitule String
-  type String //TODO enum
-
-  module Module[]
-}
-model Module{
-  id_module String @id @default(uuid())
-  intitule String
-  code String
-  type String //TODO enum
-  semestre Int
-  heure_td Int
-  heure_tp Int
-  heure_cm Int
-  heure_pe Int
-  code_apogee String
-  id_parcours String
-
-  parcours Parcours @relation(fields: [id_parcours], references: [id_parcours])
-
-  module_competence Module_competence[]
-
-  utilisateur_module Utilisateur_module[]
-
-  evaluation Evaluation[]
-}
-model Competence{
-  id_competence String @id @default(uuid())
-  intitule String
+  id_access String @id @default(uuid())
+  access_name String
   description String
 
-  module_competence Module_competence[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  user_access User_access[]
+  role_access Role_access[]
 }
-model Evaluation{
+
+model Group {
+  id_group String @id @default(uuid())
+  group_name String
+  class_id String 
+  parent_group_id String?
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
+  class Class @relation(fields: [class_id], references: [id_class])
+
+  users User[]
+  all_parent_groups Group[] @relation("ParentChild")
+}
+
+model Class {
+  id_class String @id @default(uuid())
+  class_name String 
+  semester_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  semester Semester @relation(fields: [semester_id], references: [id_semester])
+
+  groups Group[]
+  lessons Lesson[]
+}
+
+model Semester {
+  id_semester String @id @default(uuid())
+  semester_number String 
+  academic_year Int
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  classes Class[]
+  summary Summary[]
+}
+
+model Lesson {
+  id_lesson String @id @default(uuid())
+  room String
+  start_date DateTime
+  end_date DateTime
+  teacher_id String
+  class_id String
+  module_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  teacher User @relation(fields: [teacher_id], references: [id_user])
+  class Class @relation(fields: [class_id], references: [id_class])
+
+  old_lesson_requests Request[] @relation("OldLesson")
+  new_lesson_requests Request[] @relation("NewLesson")
+  old_lesson_ticket_modifications Ticket_modification[] @relation("OldLesson")
+  new_lesson_ticket_modifications Ticket_modification[] @relation("NewLesson")
+  late_arrivals Late_arrival[]
+  absences Absence[]
+}
+
+model Request {
+  id_request String @id @default(uuid())
+  sender_id String
+  receiver_id String
+  old_lesson_id String
+  new_lesson_id String
+  message String
+  status status @default(pending)
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  sender User @relation("RequestSender", fields: [sender_id], references: [id_user])
+  receiver User @relation("RequestReceiver", fields: [receiver_id], references: [id_user])
+  old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
+  new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
+
+  created_by User @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Ticket_modification {
+  id_ticket_modification String @id @default(uuid())
+  type String
+  old_lesson_id String
+  new_lesson_id String
+  user_id String
+  status status @default(pending)
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
+  new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
+  user User @relation(fields: [user_id], references: [id_user])
+
+  created_by User @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Curriculum {
+  id_curriculum String @id @default(uuid())
+  title String
+  type String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  modules Module[]
+
+  created_by User @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Module {
+  id_module String @id @default(uuid())
+  title String
+  code String
+  type String
+  semester Int
+  td_hours Int
+  tp_hours Int
+  cm_hours Int
+  pe_hours Int
+  apogee_code String
+  curriculum_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  curriculum Curriculum @relation(fields: [curriculum_id], references: [id_curriculum])
+  module_skills Module_skill[]
+  user_modules User_module[]
+  evaluations Evaluation[]
+
+  created_by User @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Skill {
+  id_skill String @id @default(uuid())
+  title String
+  description String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  module_skills Module_skill[]
+
+  created_by User @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Evaluation {
   id_evaluation String @id @default(uuid())
-  id_module String
-  date_evaluation DateTime
-  date_limit_note DateTime
+  module_id String
+  evaluation_date DateTime
+  grade_deadline DateTime
 
-  module Module @relation(fields: [id_module], references: [id_module])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  note Note[]
+  module Module @relation(fields: [module_id], references: [id_module])
+  grades Grade[]
+  extension_requests Extension_request[]
 
-  demande_extension Demande_extension[]
+  created_by User @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Note{
-  id_note String @id @default(uuid())
-  id_professeur String
-  id_eleve String
-  id_evaluation String
 
-  evaluation Evaluation @relation(fields: [id_evaluation], references: [id_evaluation])
-  eleve Utilisateur @relation("Eleve",fields: [id_eleve], references: [id_user])
-  professeur Utilisateur @relation("Professeur",fields: [id_professeur], references: [id_user])
+model Grade {
+  id_grade String @id @default(uuid())
+  teacher_id String
+  student_id String
+  evaluation_id String
 
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
+  evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
+  student User @relation("Student", fields: [student_id], references: [id_user])
+  teacher User @relation("Teacher", fields: [teacher_id], references: [id_user])
+
+  created_by User @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Demande_extension{
-  id_demande_extension String @id @default(uuid())
-  id_professeur String
-  raison String
-  id_evaluation String
-  date_demande DateTime
-  status_demande Statut_demande_extension @default(pending)
+
+model Extension_request {
+  id_extension_request String @id @default(uuid())
+  teacher_id String
+  reason String
+  evaluation_id String
+  request_date DateTime
+  request_status status @default(pending)
   extension Int
 
-  user Utilisateur @relation(fields: [id_professeur], references: [id_user])
-  evaluation Evaluation @relation(fields: [id_evaluation], references: [id_evaluation])
-}
-model Retard {
-  id_retard String @id @default(uuid())
-  motif String
-  id_cours String
-  reatard Int
-  id_ressource String //TODO manque ressource
-  id_user String
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  cours Cours @relation(fields: [id_cours], references: [id_cours])
+  user User @relation(fields: [teacher_id], references: [id_user])
+  evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
+
+  created_by User @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
+
+model Late_arrival {
+  id_late_arrival String @id @default(uuid())
+  reason String
+  lesson_id String
+  delay Int
+  resource_id String
+  user_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+  lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
+
+  created_by User @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
 model Absence {
   id_absence String @id @default(uuid())
-  motif String
-  id_cours String
-  id_ressource String //TODO manque ressource
-  id_user String
-  id_recapitulatif String
+  reason String
+  lesson_id String
+  resource_id String
+  user_id String
+  summary_id String
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  cours Cours @relation(fields: [id_cours], references: [id_cours])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  justificatif Justificatif[]
+  user User @relation(fields: [user_id], references: [id_user])
+  lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
+  justifications Justification[]
+
+  created_by User @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Justificatif{
-  id_justificatif String @id @default(uuid())
-  nom_fichier String 
-  justifie Boolean
-  id_eleve String
-  id_absence String
 
-  user Utilisateur @relation(fields: [id_eleve], references: [id_user])
-  absence Absence @relation(fields: [id_absence], references: [id_absence])
+model Justification {
+  id_justification String @id @default(uuid())
+  file_name String 
+  is_justified Boolean
+  student_id String
+  absence_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [student_id], references: [id_user])
+  absence Absence @relation(fields: [absence_id], references: [id_absence])
+
+  created_by User @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Mail{
+
+model Mail {
   id_mail String @id @default(uuid())
-  id_sender String
-  id_receiver String
-  objet String
+  sender_id String
+  receiver_id String
+  subject String
   message String
-  id_mail_parent String
-  envoye Boolean
-  id_event String
+  parent_mail_id String
+  is_sent Boolean
+  event_id String
 
-  sender Utilisateur @relation("MailSender", fields: [id_sender], references: [id_user])  
-  receiver Utilisateur @relation("MailReceiver", fields: [id_receiver], references: [id_user])  
-  mail_parent Mail @relation("Parent", fields: [id_mail_parent], references: [id_mail])
-  event Event @relation(fields: [id_event], references: [id_event])
-  mail_receiver Mail_receiver[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  mail_enfant Mail[] @relation("Parent")
+  sender User @relation("MailSender", fields: [sender_id], references: [id_user])  
+  receiver User @relation("MailReceiver", fields: [receiver_id], references: [id_user])  
+  parent_mail Mail @relation("Parent", fields: [parent_mail_id], references: [id_mail])
+  event Event @relation(fields: [event_id], references: [id_event])
+  mail_receivers Mail_receiver[]
+  child_mails Mail[] @relation("Parent")
+
+  created_by User @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Mail_receiver{
+
+model Mail_receiver {
   id_mail_receiver String @id @default(uuid())
-  id_mail String 
-  id_user String 
+  mail_id String 
+  user_id String 
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  mail Mail @relation(fields: [id_mail], references: [id_mail])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  mail_receiver_interaction Mail_receiver_interaction[]
+  user User @relation(fields: [user_id], references: [id_user])
+  mail Mail @relation(fields: [mail_id], references: [id_mail])
+  mail_receiver_interactions Mail_receiver_interaction[]
+
+  created_by User @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Event{
+
+model Event {
   id_event String @id @default(uuid())
-  type Type_event
+  type Event_type
 
-  mail Mail[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  mails Mail[]
+
+  created_by User @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Mail_receiver_interaction{
+
+model Mail_receiver_interaction {
   id_mail_receiver_interaction String @id @default(uuid())
-  id_mail_receiver String
-  type Type_interaction
+  mail_receiver_id String
+  type Interaction_type
 
-  mail_receiver Mail_receiver @relation(fields: [id_mail_receiver], references: [id_mail_receiver])
-}
-model Recapitulatif{
-  id_recapitulatif String @id @default(uuid())
-  id_semestre String
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  semestre Semestre @relation(fields: [id_semestre], references: [id_semestre])
+  mail_receiver Mail_receiver @relation(fields: [mail_receiver_id], references: [id_mail_receiver])
+
+  created_by User @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Notification{
+
+model Summary {
+  id_summary String @id @default(uuid())
+  semester_id String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  semester Semester @relation(fields: [semester_id], references: [id_semester])
+
+  created_by User @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Notification {
   id_notification String @id @default(uuid())
-  id_user String
-  type Type_notification 
-  statut Statut_notification
+  user_id String
+  type Notification_type 
+  status Notification_status
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+
+  created_by User @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Entreprise{
-  id_entreprise String @id @default(uuid())
-  id_admin_entreprise String
-  nom String
-  code_naf String
-  adresse String
-  mail String
-  numero String
 
-  admin_entreprise Utilisateur @relation(fields: [id_admin_entreprise], references: [id_user])
-  offre Offre[]
+model Company {
+  id_company String @id @default(uuid())
+  company_admin_id String
+  name String
+  naf_code String
+  address String
+  email String
+  phone String
 
-  emploi Emploi[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  company_admin User @relation(fields: [company_admin_id], references: [id_user])
+  job_offers Job_offer[]
+  jobs Job[]
+
+  created_by User @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Tuteur{
-  id_tuteur String @id @default(uuid())
-  id_user String 
-  preferences_localisation String[]
-  preference_max_etudiants Int
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
+model Tutor {
+  id_tutor String @id @default(uuid())
+  user_id String 
+  location_preferences String[]
+  max_students_preference Int
 
-  emploi Emploi[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+  jobs Job[]
+
+  created_by User @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Candidature{
-  id_candidature String @id @default(uuid())
-  id_offre String
-  id_user String
-  lettre_de_motivation String
-  statut String //TODO enum
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  offre Offre @relation(fields: [id_offre], references: [id_offre])
+model Application {
+  id_application String @id @default(uuid())
+  job_offer_id String
+  user_id String
+  cover_letter String
+  status String
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+  job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
+
+  created_by User @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Candidat_info{
-  id_candidat_info String @id @default(uuid())
-  id_user String
+
+model Candidate_info {
+  id_candidate_info String @id @default(uuid())
+  user_id String
   cv String
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+
+  created_by User @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Offre{
-  id_offre String @id @default(uuid())
-  id_entreprise String
-  nom String
+
+model Job_offer {
+  id_job_offer String @id @default(uuid())
+  company_id String
+  name String
   description String
-  adresse String
-  statut String //TODO enum
-  type Type_offre //TODO enum
-  date_debut DateTime
-  date_fin DateTime
+  address String
+  status String
+  type Offer_type
+  start_date DateTime
+  end_date DateTime
   tags String[]
 
-  entreprise Entreprise @relation(fields: [id_entreprise], references: [id_entreprise])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  candidature Candidature[]
+  company Company @relation(fields: [company_id], references: [id_company])
+  applications Application[]
+  jobs Job[]
 
-  emploi Emploi[]
+  created_by User @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Soutenance{
-  id_soutenance String @id @default(uuid())
-  id_emploi String
-  id_jury String //TODO manque table jury
+
+model Defense {
+  id_defense String @id @default(uuid())
+  job_id String
+  jury_id String
   date DateTime
-  duree Int
+  duration Int
 
-  emploi Emploi @relation(fields: [id_emploi], references: [id_emploi])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  user_soutenance User_soutenance[]
+  job Job @relation(fields: [job_id], references: [id_job])
+  user_defenses User_defense[]
 
+  created_by User @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model User_soutenance{
-  id_user_soutenance String @id @default(uuid())
-  id_user String
-  id_soutenance String
-  type Type_user_soutenance
 
-  soutenance Soutenance @relation(fields: [id_soutenance], references: [id_soutenance])
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
+model User_defense {
+  id_user_defense String @id @default(uuid())
+  user_id String
+  defense_id String
+  type Defense_user_type
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  defense Defense @relation(fields: [defense_id], references: [id_defense])
+  user User @relation(fields: [user_id], references: [id_user])
+
+  created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
-model Emploi{
-  id_emploi String @unique
-  id_user String
-  id_entreprise String
-  id_offre String
-  id_tuteur String
-  date_debut DateTime
-  date_fin DateTime
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  entreprise Entreprise @relation(fields: [id_entreprise], references: [id_entreprise])
-  offre Offre @relation(fields: [id_offre], references: [id_offre])
-  tuteur Tuteur @relation(fields: [id_tuteur], references: [id_tuteur])
+model Job {
+  id_job String @unique
+  user_id String
+  company_id String
+  job_offer_id String
+  tutor_id String
+  start_date DateTime
+  end_date DateTime
 
-  soutenances  Soutenance[]
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  @@id([id_user, id_entreprise, id_offre, id_tuteur])
+  user User @relation(fields: [user_id], references: [id_user])
+  company Company @relation(fields: [company_id], references: [id_company])
+  job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
+  tutor Tutor @relation(fields: [tutor_id], references: [id_tutor])
+  defenses Defense[]
+
+  created_by User @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  @@id([user_id, company_id, job_offer_id, tutor_id])
 }
-model Utilisateur_module{
-  id_user String 
-  id_module String 
-  heure_td Int
-  heure_tp Int
-  heure_cm Int
-  heure_pe Int
 
-  user Utilisateur @relation(fields: [id_user], references: [id_user])
-  module Module @relation(fields: [id_module], references: [id_module])
+model User_module {
+  user_id String 
+  module_id String 
+  td_hours Int
+  tp_hours Int
+  cm_hours Int
+  pe_hours Int
 
-  @@id([id_user, id_module])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+  module Module @relation(fields: [module_id], references: [id_module])
+
+  created_by User @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  @@id([user_id, module_id])
 }
-model Module_competence{
-  id_module String
-  id_competence String
-  coef Int
 
-  module Module @relation(fields: [id_module], references: [id_module])
-  competence Competence @relation(fields: [id_competence], references: [id_competence])
+model Module_skill {
+  module_id String
+  skill_id String
+  coefficient Int
 
-  @@id([id_module, id_competence])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  module Module @relation(fields: [module_id], references: [id_module])
+  skill Skill @relation(fields: [skill_id], references: [id_skill])
+
+  @@id([module_id, skill_id])
 }
-model Utilisateur_access {
-  id_access String 
-  id_user String 
 
-  utilisateur Utilisateur @relation(fields: [id_user], references: [id_user])
-  access Access @relation(fields: [id_access], references: [id_access])
+model User_access {
+  access_id String 
+  user_id String 
 
-  @@id([id_access,id_user])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
+  user User @relation(fields: [user_id], references: [id_user])
+  access Access @relation(fields: [access_id], references: [id_access])
+
+  @@id([access_id, user_id])
 }
+
 model Role_access {
-  id_access String 
-  id_role String
+  access_id String 
+  role_id String
 
-  access Access @relation(fields: [id_access], references: [id_access])
-  role Role @relation(fields: [id_role], references: [id_role])
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  @@id([id_access,id_role])
+  access Access @relation(fields: [access_id], references: [id_access])
+  role Role @relation(fields: [role_id], references: [id_role])
 
-
-}
-model Utilisateur_role {
-  id_role String 
-  id_user String 
-
-  utilisateur Utilisateur @relation(fields: [id_user], references: [id_user])
-  role Role @relation(fields: [id_role], references: [id_role])
-
-  @@id([id_role,id_user]) 
-
+  @@id([access_id, role_id])
 }
 
+model User_role {
+  role_id String 
+  user_id String 
 
-enum Statut_demande {
-  refuse
-  valid
-  pending
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  user User @relation(fields: [user_id], references: [id_user])
+  role Role @relation(fields: [role_id], references: [id_role])
+
+  @@id([role_id, user_id])
 }
-enum Type_user_soutenance {
-  juge
-  eleve
-  tuteur
-}
-enum Type_offre {
-  stage
-  alternance
-}
-enum Type_event {
-  inscription
-  note
+
+//Enum
+
+enum Event_type {
+  registration
+  grade
   validation
 }
-enum Type_notification {
-  inscription
+
+enum Notification_type {
+  registration
   validation
   reminder
   emailSenderFailed
 }
-enum Statut_notification {
+
+enum Notification_status {
   activated
-  unabled
+  disabled
 }
-enum Type_interaction {
-  isReaded
+
+enum Interaction_type {
+  isRead
   linkClicked
   imageOpened
 }
-enum Statut_demande_extension {
-  refuse
-  valid
+
+enum Offer_type {
+    internship
+    alternation
+}
+
+enum status {
+  refused
+  validated
   pending
+}
+
+enum Defense_user_type {
+  judge
+  student
+  tutor
 }
