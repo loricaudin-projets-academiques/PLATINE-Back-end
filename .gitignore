@@ -8,3 +8,6 @@ package-lock.json
 # Env
 .env*.local
 .env
+
+# Intellij
+.idea

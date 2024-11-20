@@ -1,11 +1,9 @@
 import express from "express";
-import edtRoute from "./Edt/route"
+import hello from "./hello/hello";
 
 const router = express.Router();
 
-router.get("/", async (req, res) => {
-    res.status(200).json({message: "Platine api works !"})
-}) 
+router.use("/hello", hello);
 
 router.use("edt", edtRoute)
 
