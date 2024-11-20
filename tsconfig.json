@@ -11,6 +11,23 @@
     "types": [
       "node",
       "jest"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/config/*": [
+        "./src/config/*"
+      ],
+      "@/constants/*": [
+        "./src/constants/*"
+      ],
+      "@/controller/*": [
+        "./src/controller/*"
+      ],
+      "@/routes/*": [
+        "./src/routes/*"
+      ],
+    }
   },
 }
