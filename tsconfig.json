@@ -1,16 +1,10 @@
 {
-  "compilerOptions": {
-    "lib": [
-      "ES2020",
-      "ESNext"
-    ],
-    "esModuleInterop": true,
-    "module": "commonjs",
-    "target": "ES2020",
-    "outDir": ".build",
-    "types": [
-      "node",
-      "jest"
-    ]
-  },
+    "compilerOptions": {
+        "lib": ["ES2020", "ESNext"],
+        "esModuleInterop": true,
+        "module": "commonjs",
+        "target": "ES2020",
+        "outDir": ".build",
+        "types": ["node", "jest"]
+    }
 }
