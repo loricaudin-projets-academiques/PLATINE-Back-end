@@ -23,11 +23,14 @@
         "./src/constants/*"
       ],
       "@/controller/*": [
-        "src/api/controller/*"
+        "./src/api/controller/*"
       ],
       "@/routes/*": [
-        "src/api/routes/*"
+        "./src/api/routes/*"
       ],
+      "@/api/*": [
+        "./src/api/*"
+      ]
     }
   },
 }
