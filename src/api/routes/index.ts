@@ -1,7 +1,7 @@
 import express from "express";
 import edtRoute from "./Edt/route"
 import stagAlt from "./stage-alternance/index"
-import { authorizationMiddleware } from "../middlewares/authorization.middleware";
+import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 
 const router = express.Router();
 

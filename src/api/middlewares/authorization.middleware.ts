@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { ERROR_MESSAGES } from "../constants/error-message";
+import { ERROR_MESSAGES } from "../../constants/error-message";
 
 export function authorizationMiddleware(req: Request, res: Response, next: NextFunction) {
     const secretToken = process.env.PLATINE_API_KEY

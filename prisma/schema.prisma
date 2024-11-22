@@ -712,7 +712,7 @@ model User_defense {
 }
 
 model Job {
-  id_job String @unique
+  id_job String @unique @default(uuid())
   user_id String
   company_id String
   job_offer_id String
