@@ -4,15 +4,19 @@
     "description": "",
     "main": "app.js",
     "scripts": {
-        "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon typescript",
-        "dev": "prisma generate && nodemon  --watch . --ext js,json,hbs,html,ts,prisma --exec \"npx tsx ./src/app.ts\"",
-        "build": "prisma generate && tsc --build tsconfig.json",
-        "start": "node .build/app.js",
-        "test": "jest --coverage --detectOpenHandles --passWithNoTests",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon typescript",
+        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/app.ts\"",
+        "build": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && tsc --build tsconfig.json && cp -r ./prisma .build/prisma",
+        "start": "node .build/src/app.js",
+        "test": "jest --coverage --detectOpenHandles --passWithNoTests",
+        "prisma:generate": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma",
+        "build:full": "prisma db push && npm run db:migrate && npm run build",
+        "db:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
+        "db:push": "prisma db push && prisma db push --schema=./prisma/schema-keys.prisma"
     },
     "nodemonConfig": {
         "ext": "js,json,hbs,html,ts"
@@ -21,7 +25,7 @@
     "devDependencies": {
         "@types/express": "^5.0.0",
         "@types/jest": "^29.5.13",
-        "@types/node": "^22.7.4",
+        "@types/node": "^22.10.1",
         "@types/supertest": "^6.0.2",
         "autoprefixer": "^10.4.20",
         "babel-cli": "^6.26.0",
