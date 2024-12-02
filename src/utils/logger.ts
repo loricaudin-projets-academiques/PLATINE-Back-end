@@ -1,9 +1,9 @@
 export enum LogLevel {
-    ERROR = "❌",
-    WARN = "⚠️",
-    SUCCESS = "✅",
-    INFO = "ℹ️",
-    DEBUG = "🤖",
+    ERROR = '❌',
+    WARN = '⚠️',
+    INFO = 'ℹ️',
+    DEBUG = '🤖',
+    SUCCESS = '✅'
 }
 
 export class LoggerService {
@@ -23,7 +23,7 @@ export class LoggerService {
 
     private formatMessage(level: LogLevel, message: string, metadata?: any): string {
         const timestamp = new Date().toISOString();
-        const metadataString = metadata ? ` ${JSON.stringify(metadata)}` : "";
+        const metadataString = metadata ? ` ${JSON.stringify(metadata)}` : '';
         return `${timestamp} [${level}]: ${message}${metadataString}`;
     }
 
