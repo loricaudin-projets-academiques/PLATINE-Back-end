@@ -1,5 +1,5 @@
 import express from 'express';
-import { getEdt } from '../../Controller/Edt/edtController';
+import { getEdt } from '../../controller/Edt/edtController';
 
 const router = express.Router();
 

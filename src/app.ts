@@ -1,7 +1,7 @@
-import express from "express";
-import api from "./routes/index";
-import dotenv from "dotenv";
-import helmet from "helmet";
+import express from "express"
+import api from "./api/routes/index"
+import dotenv from "dotenv"
+import helmet from "helmet"
 
 dotenv.config();
 
