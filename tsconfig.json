@@ -1,10 +1,36 @@
 {
-    "compilerOptions": {
-        "lib": ["ES2020", "ESNext"],
-        "esModuleInterop": true,
-        "module": "commonjs",
-        "target": "ES2020",
-        "outDir": ".build",
-        "types": ["node", "jest"]
+  "compilerOptions": {
+    "lib": [
+      "ES2020",
+      "ESNext"
+    ],
+    "esModuleInterop": true,
+    "module": "commonjs",
+    "target": "ES2020",
+    "outDir": ".build",
+    "types": [
+      "node",
+      "jest"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/config/*": [
+        "./src/config/*"
+      ],
+      "@/constants/*": [
+        "./src/constants/*"
+      ],
+      "@/controller/*": [
+        "./src/api/controller/*"
+      ],
+      "@/routes/*": [
+        "./src/api/routes/*"
+      ],
+      "@/api/*": [
+        "./src/api/*"
+      ]
     }
+  },
 }
