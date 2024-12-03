@@ -16,7 +16,8 @@
         "prisma:generate": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma",
         "build:full": "prisma db push && npm run db:migrate && npm run build",
         "db:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
-        "db:push": "prisma db push && prisma db push --schema=./prisma/schema-keys.prisma"
+        "db:push": "prisma db push && prisma db push --schema=./prisma/schema-keys.prisma",
+        "prisma:all": "prisma format --schema=./prisma/schema-keys.prisma && prisma:generate "
     },
     "nodemonConfig": {
         "ext": "js,json,hbs,html,ts"
