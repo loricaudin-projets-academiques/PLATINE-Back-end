@@ -31,7 +31,7 @@ model User {
   updated_by User @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
   
   // Created/Updated relations for other models
-    created_roles Role[] @relation("RoleCreatedBy")
+  created_roles Role[] @relation("RoleCreatedBy")
   updated_roles Role[] @relation("RoleUpdatedBy")
   created_access Access[] @relation("AccessCreatedBy")
   updated_access Access[] @relation("AccessUpdatedBy")
@@ -819,6 +819,7 @@ model User_role {
 
   @@id([role_id, user_id])
 }
+
 
 //Enum
 

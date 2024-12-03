@@ -1,8 +1,11 @@
+import modificationTicketController from '@/api/controller/Edt/modificationTicket.controller';
 import express from 'express';
-import { getEdt } from '../../controller/Edt/edtController';
 
 const router = express.Router();
 
-router.get("/test",getEdt)
+
+
+
+// router.post("", modificationTicketController.Create())
 
 export default router;
