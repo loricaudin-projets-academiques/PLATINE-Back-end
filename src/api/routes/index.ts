@@ -13,9 +13,9 @@ router.get("/", async (req, res) => {
     res.status(200).json({message: "Platine api works !"})
 }) 
 
-router.use("edt", edtRoute)
+router.use("/edt", edtRoute)
 const jobOfferService = new JobOfferService()
 const alternanceController = new AlternanceController(jobOfferService)
-router.use("stag-alt", createStagAlternanceRouter(alternanceController))
+router.use("/stag-alt", createStagAlternanceRouter(alternanceController))
 
 export default router;
