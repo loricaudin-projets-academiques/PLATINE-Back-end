@@ -76,12 +76,16 @@ export class ModificationTicketService {
             if(modifTicket){
                 return true
             }
+            if(modifTicket){
+                return true
+            }
         }
         catch{
             return false
         }
     }
     async GetAll(){
+        console.log("apagnan1")
         try{
             const tickets = await prisma.ticket_modification.findMany({
                 select:{
@@ -175,10 +179,4 @@ export class ModificationTicketService {
             throw error;
         }
     }
-
-    // async GetByFiltre(){
-         
-    // }
-
-    
 }
