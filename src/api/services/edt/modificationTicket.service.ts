@@ -76,88 +76,25 @@ export class ModificationTicketService {
             if(modifTicket){
                 return true
             }
+            if(modifTicket){
+                return true
+            }
         }
         catch{
             return false
         }
     }
     async GetAll(){
+        console.log("apagnan1")
         try{
             const tickets = await prisma.ticket_modification.findMany({
                 select:{
                     id_ticket_modification: true,
                     type: true,
-                    status: true,
-                    user:{
-                        select:{
-                            id_user: true,
-                            first_name: true,
-                            last_name: true 
-                        }
-                    },
-                    old_lesson:{
-                        select:{
-                            id_lesson: true,
-                            room: true,
-                            start_date: true,
-                            end_date: true,
-                            teacher: {
-                                select:{
-                                    id_user: true,
-                                    first_name: true,
-                                    last_name: true 
-                                }
-                            },
-                            class:{
-                                select:{
-                                    id_class: true,
-
-                                    groups: {
-                                        select:{
-                                            group_name: true
-                                        }
-                                    },
-                                    semester:{
-                                        select:{
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
-                                }
-                            }
-                        }
-                    },
-                    new_lesson:{
-                        select:{
-                            id_lesson: true,
-                            start_date: true,
-                            end_date: true,
-                            room: true,
-                            teacher: {
-                                select:{
-                                    id_user: true,
-                                    first_name: true,
-                                    last_name: true 
-                                }
-                            },
-                            class:{
-                                select:{
-                                    id_class: true,
-                                    groups: {
-                                        select:{
-                                            group_name: true
-                                        }
-                                    },
-                                    semester:{
-                                        select:{
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
-                                }
-                            }
-                        }
-                    }
+                    old_lesson_id: true,
+                    new_lesson_id: true,
+                    user_id: true,
+                    status: true
                 }
             })
             return tickets
@@ -167,10 +104,4 @@ export class ModificationTicketService {
             throw error;
         }
     }
-
-    // async GetByFiltre(){
-         
-    // }
-
-    
 }
