@@ -27,6 +27,7 @@ const companyController = new CompanyController(companyService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
-router.use("ress",ress)
+router.use("/ress",ress)
+
 
 export default router;
