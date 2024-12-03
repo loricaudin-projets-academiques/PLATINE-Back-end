@@ -5,7 +5,7 @@ export const createStagAlternanceRouter = (alternanceController: AlternanceContr
     const router = Router();
     
     router.get("/", alternanceController.getAll)
-    router.post("/offer/add",alternanceController.createOffer)
+    router.post("alternance/offer/add",alternanceController.createOffer)
     return router
 }
 
