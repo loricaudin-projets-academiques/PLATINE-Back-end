@@ -1,61 +1,82 @@
-import modificationTicketService, { ModificationTicketService } from "@/services/edt/modificationTicket.service";
-import enumService, { EnumService } from "@/services/enum.service";
+import { ModificationTicketService } from "@/api/services/edt/modificationTicket.service";
+import { EnumService } from "@/api/services/enum.service";
 import { Prisma, status } from "@prisma/client";
 import { Request, Response } from 'express';
 
 export class ModificationTicketController {
-        
     constructor(
         private modificationTicketService: ModificationTicketService,
         private enumService: EnumService
-    ){}
+    ) {}
 
-    public async Create(req: Request, res: Response){
-        const newModificationTicket = req.body as unknown as Prisma.Ticket_modificationUncheckedCreateInput
-        if(this.modificationTicketService.Create(newModificationTicket)){
-            res.status(200)
-        }
-        else{
-            res.status(400).json({ error: 'EDT-MT-C-001', message: "Error during creating ticket" });
-        }
-    }
-
-    public async Update(req: Request, res: Response){
-        const newModificationTicket = req.body as unknown as Prisma.Ticket_modificationUncheckedCreateInput
-        if(this.modificationTicketService.Update(newModificationTicket)){
-            res.status(200)
-        }
-        else{
-            res.status(400).json({ error: 'EDT-MT-C-001', message: "Error during Updating ticket" });
-        }
-    }
-
-    public async UpdateStatus(req: Request, res: Response){
-       
-        interface MyRequestBody {
-            status: string,
-            id: string
-        }
-    
-        const {
-            status,
-            id
+    public async Create(req: Request, res: Response): Promise<void> {
+        try {
+            const newModificationTicket = req.body as Prisma.Ticket_modificationUncheckedCreateInput;
+            const result = await this.modificationTicketService.Create(newModificationTicket);
             
-        }: MyRequestBody = req.body
+            if (result) {
+                res.status(200).json({ message: "Ticket created successfully" });
+            } else {
+                res.status(400).json({ error: 'EDT-MT-C-001', message: "Error during creating ticket" });
+            }
+        } catch (error) {
+            res.status(500).json({ error: 'EDT-MT-C-002', message: "Internal server error" });
+        }
+    }
 
-        if(this.enumService.isValidstatus(status)){
-            if(this.modificationTicketService.UpdateStatus(status as status, id)){
-                res.status(200)
+    public async Update(req: Request, res: Response): Promise<void> {
+        try {
+            const newModificationTicket = req.body as Prisma.Ticket_modificationUncheckedCreateInput;
+            const result = await this.modificationTicketService.Update(newModificationTicket);
+            
+            if (result) {
+                res.status(200).json({ message: "Ticket updated successfully" });
+            } else {
+                res.status(400).json({ error: 'EDT-MT-U-001', message: "Error during updating ticket" });
             }
-            else{
-                res.status(400).json({ error: 'EDT-MT-US-001', message: "Error during Updating ticket" });
+        } catch (error) {
+            res.status(500).json({ error: 'EDT-MT-U-002', message: "Internal server error" });
+        }
+    }
+
+    public async UpdateStatus(req: Request, res: Response): Promise<void> {
+        try {
+            interface StatusUpdateRequest {
+                status: string;
+                id: string;
             }
+
+            const { status, id }: StatusUpdateRequest = req.body;
+
+            if (!this.enumService.isValidstatus(status)) {
+                res.status(400).json({ error: 'EDT-MT-US-001', message: "Status not valid" });
+                return;
+            }
+
+            const result = await this.modificationTicketService.UpdateStatus(status as status, id);
+            
+            if (result) {
+                res.status(200).json({ message: "Status updated successfully" });
+            } else {
+                res.status(400).json({ error: 'EDT-MT-US-002', message: "Error during updating ticket status" });
+            }
+        } catch (error) {
+            res.status(500).json({ error: 'EDT-MT-US-003', message: "Internal server error" });
         }
-        else{
-            res.status(400).json({ error: 'EDT-MT-US-001', message: "Status not valid" });
+    }
+
+    public async GetAll(req: Request, res: Response): Promise<void> {
+        try {
+            const tickets = await this.modificationTicketService.GetAll();
+            
+            if (tickets && tickets.length > 0) {
+                res.status(200).json(tickets);
+            } else {
+                res.status(404).json({ message: 'No tickets found' });
+            }
+        } catch (error) {
+            console.error('Error in GetAll:', error);
+            res.status(500).json({ error: 'EDT-MT-GA-001', message: "Error during getting all tickets" });
         }
-        
     }
 }
-
-export default new ModificationTicketController(modificationTicketService, enumService);

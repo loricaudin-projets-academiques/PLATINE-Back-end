@@ -72,11 +72,32 @@ export class ModificationTicketService {
                     id_ticket_modification: id
                 }
             })
+            if(modifTicket){
+                return true
+            }
         }
         catch{
             return false
         }
     }
+    async GetAll(){
+        console.log("apagnan1")
+        try{
+            const tickets = await prisma.ticket_modification.findMany({
+                select:{
+                    id_ticket_modification: true,
+                    type: true,
+                    old_lesson_id: true,
+                    new_lesson_id: true,
+                    user_id: true,
+                    status: true
+                }
+            })
+            return tickets
+        }
+        catch (error){
+            console.log(error)
+            throw error;
+        }
+    }
 }
-
-export default new ModificationTicketService();
