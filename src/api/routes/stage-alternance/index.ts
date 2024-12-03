@@ -1,10 +1,10 @@
-import { Request, Response, Router } from "express";
+import { AlternanceController } from "@/api/controller/stage-alternance/alternance.controller";
+import { Router } from "express";
 
-const router = Router();
+export const createStagAlternanceRouter = (alternanceController: AlternanceController) => {
+    const router = Router();
+    
+    router.get("/", alternanceController.getAll)
+    return router
+}
 
-router.get("/", async (req: Request, res: Response) => {
-
-  res.status(200).json({ message: "Hello World !" })
-})
-
-export default router

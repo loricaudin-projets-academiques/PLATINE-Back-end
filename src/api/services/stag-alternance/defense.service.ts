@@ -3,7 +3,7 @@ import { checkStringNotEmpty } from "@/utils/check"
 import { Prisma, Defense, User_defense, Defense_user_type } from "@prisma/client"
 import logger from "@/utils/logger"
 
-class DefenseService {
+export class DefenseService {
     async findById(id: string): Promise<Defense | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.defense.findUnique({

@@ -3,7 +3,7 @@ import { checkStringNotEmpty } from "@/utils/check"
 import logger from "@/utils/logger"
 import { Prisma, Job, Job_offer, Application, Defense, User_defense } from "@prisma/client"
 
-class JobService {
+export class JobService {
     async findJobById(id: string): Promise<Job | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.job.findUnique({
