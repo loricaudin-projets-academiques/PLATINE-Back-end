@@ -1,7 +1,9 @@
 import express from "express";
 import edtRoute from "./Edt/route"
-import stagAlt from "./stage-alternance/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
+import { createStagAlternanceRouter } from "./stage-alternance";
+import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
+import { AlternanceController } from "../controller/stage-alternance/alternance.controller";
 
 const router = express.Router();
 
@@ -12,6 +14,8 @@ router.get("/", async (req, res) => {
 }) 
 
 router.use("edt", edtRoute)
-router.use("stag-alt", stagAlt)
+const jobOfferService = new JobOfferService()
+const alternanceController = new AlternanceController(jobOfferService)
+router.use("stag-alt", createStagAlternanceRouter(alternanceController))
 
 export default router;
