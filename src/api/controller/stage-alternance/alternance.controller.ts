@@ -10,7 +10,7 @@ export class AlternanceController {
     }
 
     createOffer = async (req: Request, res: Response) => {
-        //res.status(200).json({ message: "CREATE OFFER" });
+        res.status(200).json({ message: "CREATE OFFER" });
         const jobOffer: Prisma.Job_offerCreateInput = req.body;
         this.jobOfferService.create(jobOffer)
         res.status(200).json({ message: "Offer Created" });

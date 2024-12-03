@@ -18,7 +18,7 @@ const jobOfferService = new JobOfferService()
 
 //Controller
 const alternanceController = new AlternanceController(jobOfferService)
-
+    
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(alternanceController))
