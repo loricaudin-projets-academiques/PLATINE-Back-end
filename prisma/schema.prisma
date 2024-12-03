@@ -822,6 +822,7 @@ model User_role {
   @@id([role_id, user_id])
 }
 
+
 //Enum
 
 enum Event_type {
