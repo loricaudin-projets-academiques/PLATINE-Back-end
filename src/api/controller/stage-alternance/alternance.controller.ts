@@ -6,13 +6,13 @@ import { Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 
 export class AlternanceController {
-    constructor(private jobOfferService: JobOfferService) {}
+    constructor(private jobOfferService: JobOfferService) { }
 
-    async getAll(req: Request, res: Response) {
+    getAll = async(req: Request, res: Response) => {
         res.status(200).json({ message: "Hello World !" });
     }
 
-    async createOffer(req: Request, res: Response) {
+    createOffer = async (req: Request, res: Response) => {
         //res.status(200).json({ message: "CREATE OFFER" });
         const jobOffer: Prisma.Job_offerCreateInput = req.body;
         this.jobOfferService.create(jobOffer)
