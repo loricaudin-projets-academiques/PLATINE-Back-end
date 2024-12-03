@@ -9,7 +9,7 @@ datasource db {
 
 model User {
   id_user                  String   @id @default(uuid())
-  identifier               String?
+  identifier               String   @unique
   univ_email               String?
   password                 String
   first_name               String
