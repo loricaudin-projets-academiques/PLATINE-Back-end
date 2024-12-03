@@ -13,9 +13,6 @@ app.disable('x-powered-by'); // Désactiver l'en-tête X-Powered-By (sonarqube s
 app.use(express.json())
 app.use('/V1', api)
 
-
-app.use("/", api)
-
 const server = app.listen(port, () => {
     if (process.env.CURRENT_MODE === 'development') {
         console.info(`   >> Using port: [${port}] | http://localhost:${port} `)
