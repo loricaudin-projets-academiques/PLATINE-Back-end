@@ -57,4 +57,22 @@ export class EncryptionService {
       throw new Error('Decryption failed');
     }
   }
+
+  public async decryptField(
+    value: string,
+    keyId: string,
+    version: number
+): Promise<string> {
+    try {
+        return await this.decrypt({
+            value,
+            keyId,
+            version
+        });
+    } catch (error) {
+        logger.error('Decryption error:', { error, keyId });
+        return '[DECRYPTION_ERROR]';
+    }
+}
+
 }

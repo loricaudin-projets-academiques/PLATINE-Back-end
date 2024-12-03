@@ -8,29 +8,13 @@ import { ApplicationCreateDTO } from "@/types/stag-alt/application.type";
 export class ApplicationService {
     constructor(private encryptionService: EncryptionService) {}
 
-    private async decryptField(
-        value: string,
-        keyId: string,
-        version: number
-    ): Promise<string> {
-        try {
-            return await this.encryptionService.decrypt({
-                value,
-                keyId,
-                version
-            });
-        } catch (error) {
-            logger.error('Decryption error:', { error, keyId });
-            return '[DECRYPTION_ERROR]';
-        }
-    }
 
     private async transformApplication(application: Application): Promise<Application> {
         if (!application) return null;
 
         return {
             ...application,
-            cover_letter: await this.decryptField(
+            cover_letter: await this.encryptionService.decryptField(
                 application.cover_letter,
                 application.cover_letter_key_id,
                 application.cover_letter_key_version
