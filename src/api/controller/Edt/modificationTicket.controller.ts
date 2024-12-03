@@ -70,7 +70,7 @@ export class ModificationTicketController {
         }
     }
 
-    public async GetAll(req: Request, res: Response): Promise<void> {
+    GetAll = async (req: Request, res: Response): Promise<void> => {
         try {
             const tickets = await this.modificationTicketService.GetAll();
             

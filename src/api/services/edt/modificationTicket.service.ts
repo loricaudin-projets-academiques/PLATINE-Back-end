@@ -85,7 +85,6 @@ export class ModificationTicketService {
         }
     }
     async GetAll(){
-        console.log("apagnan1")
         try{
             const tickets = await prisma.ticket_modification.findMany({
                 select:{
