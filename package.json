@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "",
     "main": "server.js",
+    "main": "server.js",
     "scripts": {
         "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon bcrypt @types/bcrypt cookie-parser @types/cookie-parser jsonwebtoken @types/jsonwebtoken typescript",
         "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
@@ -55,7 +56,7 @@
         "typescript-eslint": "^8.15.0"
     },
     "dependencies": {
-        "@prisma/client": "^5.22.0",
+        "@prisma/client": "^5.20.0",
         "bcrypt": "^5.1.1",
         "bcryptjs": "^2.4.3",
         "cookie-parser": "^1.4.7",
