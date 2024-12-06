@@ -15,7 +15,7 @@ export class UserDefenseService {
         })
     }
 
-    async create(userDefense: Prisma.User_defenseCreateInput): Promise<boolean> {
+    async create(userDefense: Prisma.User_defenseUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.user_defense.create({ data: userDefense })
             logger.info('User defense created successfully')

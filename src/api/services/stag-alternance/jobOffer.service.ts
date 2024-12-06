@@ -27,7 +27,7 @@ export class JobOfferService {
         })
     }
 
-    async create(jobOffer: Prisma.Job_offerCreateInput): Promise<boolean> {
+    async create(jobOffer: Prisma.Job_offerUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.job_offer.create({ data: jobOffer })
             logger.info('Job offer created successfully')

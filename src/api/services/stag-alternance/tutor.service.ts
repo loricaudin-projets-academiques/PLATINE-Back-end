@@ -25,7 +25,7 @@ export class TutorService {
         })
     }
 
-    async create(tutor: Prisma.TutorCreateInput): Promise<boolean> {
+    async create(tutor: Prisma.TutorUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.tutor.create({ data: tutor })
             logger.info('Tutor created successfully')
