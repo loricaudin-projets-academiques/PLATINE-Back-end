@@ -76,17 +76,31 @@ async function seed() {
         logger.info("Creating semester...");
         const semester = await prisma.semester.create({
             data: {
-                created_by_user_id: adminUser.id_user,
-                updated_by_user_id: adminUser.id_user
+                semester_number: "S1",
+                academic_year: 2024,
+                created_by: {
+                    connect: { id_user: adminUser.id_user }
+                },
+                updated_by: {
+                    connect: { id_user: adminUser.id_user }
+                }
             }
         });
 
-        // Create Role
-        await prisma.role.create({
+        // Create class
+        logger.info("Creating class...");
+        const defaultClass = await prisma.class.create({
             data: {
-                role_name: "ADMIN",
-                created_by_user_id: adminUser.id_user,
-                updated_by_user_id: adminUser.id_user
+                class_name: "Default Class",
+                semester: {
+                    connect: { id_semester: semester.id_semester }
+                },
+                created_by: {
+                    connect: { id_user: adminUser.id_user }
+                },
+                updated_by: {
+                    connect: { id_user: adminUser.id_user }
+                }
             }
         });
 
@@ -123,13 +137,11 @@ async function seed() {
             }
         });
 
-        // Create Class
-        await prisma.class.create({
+        // Update admin with correct group and self-references
+        await prisma.user.update({
+            where: { id_user: adminUser.id_user },
             data: {
-                class_name: "Class A",
-                semester_id: "semester-id",
-                created_by_user_id: adminUser.id_user,
-                updated_by_user_id: adminUser.id_user
+                id_group: defaultGroup.id_group,
             }
         });
 
@@ -210,7 +222,7 @@ async function seed() {
         logger.info("Creating company...");
         const companyData: Prisma.CompanyUncheckedCreateInput = {
             company_admin_id: adminUser.id_user,
-            name: "Tech Corp",
+            name: "Tech Solutions Inc.",
             naf_code: "6201Z",
             address: "123 Tech Street",
             created_by_user_id: adminUser.id_user,
@@ -473,15 +485,17 @@ async function seed() {
 
         logger.success("Seed completed successfully!");
     } catch (error) {
-        console.error('Error seeding database:', error);
-        process.exit(1);
-    } finally {
-        await prisma.$disconnect();
+        logger.error("Error during seeding:", error);
+        throw error;
     }
 }
 
-main()
-    .catch((e) => {
-        console.error(e);
+// Run the seed function
+seed()
+    .catch((error) => {
+        console.error("Failed to seed database:", error);
         process.exit(1);
+    })
+    .finally(async () => {
+        await prisma.$disconnect();
     });
