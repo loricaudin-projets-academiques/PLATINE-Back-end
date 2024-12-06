@@ -76,14 +76,17 @@ async function seed() {
         logger.info("Creating semester...");
         const semester = await prisma.semester.create({
             data: {
-                semester_number: "S1",
-                academic_year: 2024,
-                created_by: {
-                    connect: { id_user: adminUser.id_user }
-                },
-                updated_by: {
-                    connect: { id_user: adminUser.id_user }
-                }
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        });
+
+        // Create Role
+        await prisma.role.create({
+            data: {
+                role_name: "ADMIN",
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
             }
         });
 
@@ -104,9 +107,8 @@ async function seed() {
         //     }
         // });
 
-        // Create group
-        logger.info("Creating group...");
-        const defaultGroup = await prisma.group.create({
+        // Create Group
+        await prisma.group.create({
             data: {
                 group_name: "Default Group",
                 semester: { 
@@ -121,11 +123,13 @@ async function seed() {
             }
         });
 
-        // Update admin with correct group and self-references
-        await prisma.user.update({
-            where: { id_user: adminUser.id_user },
+        // Create Class
+        await prisma.class.create({
             data: {
-                id_group: defaultGroup.id_group,
+                class_name: "Class A",
+                semester_id: "semester-id",
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
             }
         });
 
@@ -206,7 +210,7 @@ async function seed() {
         logger.info("Creating company...");
         const companyData: Prisma.CompanyUncheckedCreateInput = {
             company_admin_id: adminUser.id_user,
-            name: "Tech Solutions Inc.",
+            name: "Tech Corp",
             naf_code: "6201Z",
             address: "123 Tech Street",
             created_by_user_id: adminUser.id_user,
@@ -469,17 +473,15 @@ async function seed() {
 
         logger.success("Seed completed successfully!");
     } catch (error) {
-        logger.error("Error during seeding:", error);
-        throw error;
+        console.error('Error seeding database:', error);
+        process.exit(1);
+    } finally {
+        await prisma.$disconnect();
     }
 }
 
-// Run the seed function
-seed()
-    .catch((error) => {
-        console.error("Failed to seed database:", error);
+main()
+    .catch((e) => {
+        console.error(e);
         process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
     });
