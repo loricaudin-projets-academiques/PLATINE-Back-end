@@ -9,10 +9,10 @@ import { UserDefenseService } from "@/api/services/stag-alternance/userDefense.s
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import prisma from "@/libs/prisma";
 import logger from "@/utils/logger";
-import { Company, Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
+import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
-import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
+import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
 import { RoleService } from "@/api/services/user/role.service";
 import { connect } from "http2";
 import { AuthService } from "@/api/services/auth/auth.service";
@@ -28,7 +28,7 @@ async function seed() {
     const tutorService = new TutorService();
     const jobService = new JobService();
     const candidateInfoService = new CandidateInfoService();
-    const defenseService = new DefenseService(new DefenseRangeService);
+    const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
     const roleService=new RoleService();
@@ -68,22 +68,21 @@ async function seed() {
             where: { identifier: "admin.user" }
         });
 
-        if(!adminUser){
-            throw new Error("Failed to create admin user")
-        }
-        
-        // Create semester
-        logger.info("Creating semester...");
-        const semester = await prisma.semester.create({
+        // Update admin user's self-references
+        await prisma.user.update({
+            where: { id_user: adminUser.id_user },
             data: {
-                semester_number: "S1",
-                academic_year: 2024,
-                created_by: {
-                    connect: { id_user: adminUser.id_user }
-                },
-                updated_by: {
-                    connect: { id_user: adminUser.id_user }
-                }
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        });
+
+        // Create Role
+        await prisma.role.create({
+            data: {
+                role_name: "ADMIN",
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
             }
         });
 
@@ -137,11 +136,13 @@ async function seed() {
             }
         });
 
-        // Update admin with correct group and self-references
-        await prisma.user.update({
-            where: { id_user: adminUser.id_user },
+        // Create Class
+        await prisma.class.create({
             data: {
-                id_group: defaultGroup.id_group,
+                class_name: "Class A",
+                semester_id: "semester-id",
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
             }
         });
 
@@ -176,8 +177,6 @@ async function seed() {
         const regularUser = await prisma.user.findFirst({
             where: { identifier: "regular.user" }
         });
-
-        if(!regularUser) throw new Error("No regular user")
 
         // Create student user
         logger.info("Creating student user...");
@@ -216,17 +215,18 @@ async function seed() {
         const studentUser = await prisma.user.findFirst({
             where: { identifier: "student.user" }
         });
-        if(!studentUser) throw new Error("No student user")
 
-        // Create a company
-        logger.info("Creating company...");
-        const companyData: Prisma.CompanyUncheckedCreateInput = {
+        // Create Company
+        const companyService = new CompanyService();
+        await companyService.create({
             company_admin_id: adminUser.id_user,
-            name: "Tech Solutions Inc.",
+            name: "Tech Corp",
             naf_code: "6201Z",
-            address: "123 Tech Street",
+            address: "456 Tech Street",
+            email: "contact@techcorp.com",
+            phone: "0987654321",
             created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user,
+            updated_by_user_id: adminUser.id_user
         };
         await companyService.create(companyData);
 
@@ -234,19 +234,6 @@ async function seed() {
             where: { company_admin_id: adminUser.id_user }
         });
         if (!company) throw new Error("Company not found");
-
-        const contact: Prisma.ContactUncheckedCreateInput = {
-            company_id: company.id_company,
-            name: "Mec cool",
-            email: "contact@contact.com",
-            phone: "0690909090",
-            status: "CTO"
-        }
-        
-        const contactCreated = await prisma.contact.create({
-            data: contact
-        })
-        if(!contactCreated) throw new Error("Contact not found")
 
         // Create a job offer
         logger.info("Creating job offer...");
@@ -270,7 +257,6 @@ async function seed() {
             where: { company_id: company.id_company }
         });
         if (!jobOffer) throw new Error("Job offer not found");
-
 
         // Create a tutor
         logger.info("Creating tutor...");
@@ -475,27 +461,26 @@ async function seed() {
             }
         });
         // Create summary
-        logger.info("Creating access...");
-        const accessData = {
-            access_name: "edtAdmin",
-            description:"tu tournes",
-            created_by_user_id:adminUser.id_user,
-            updated_by_user_id:adminUser.id_user
-        };
+        // logger.info("Creating access...");
+        // const accessData = {
+        //     access_name: "edtAdmin",
+        //     description:"tu tournes",
+        //     created_by_user_id:adminUser.id_user,
+        //     updated_by_user_id:adminUser.id_user
+        // };
+        // await accessService.create(accessData);
 
         logger.success("Seed completed successfully!");
     } catch (error) {
-        logger.error("Error during seeding:", error);
-        throw error;
+        console.error('Error seeding database:', error);
+        process.exit(1);
+    } finally {
+        await prisma.$disconnect();
     }
 }
 
-// Run the seed function
-seed()
-    .catch((error) => {
-        console.error("Failed to seed database:", error);
+main()
+    .catch((e) => {
+        console.error(e);
         process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
     });
