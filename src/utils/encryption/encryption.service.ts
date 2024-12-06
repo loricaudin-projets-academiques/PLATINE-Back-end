@@ -1,6 +1,5 @@
 import * as crypto from 'crypto';
 import logger from '@/utils/logger';
-import { EncryptedData, IKeyProvider } from '@/types/encryption.types';
 
 export class EncryptionService {
   private readonly ALGORITHM = 'aes-256-gcm';
