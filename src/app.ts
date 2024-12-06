@@ -1,5 +1,6 @@
 import express from "express"
 import api from "./api/routes/index"
+import userRoute from "./api/routes/user/route"
 import dotenv from "dotenv"
 import helmet from "helmet"
 
@@ -19,6 +20,7 @@ router.get("/", async (req, res) => {
 });
 
 app.use("/", router);
+app.use("/user", userRoute);
 
 const server = app.listen(port, () => {
     if (process.env.CURRENT_MODE === 'development') {
