@@ -13,13 +13,9 @@ export class CompanyController {
         const { id } = req.params
         const jobOfferFound = await this.companyService.findById(id)
         if (!jobOfferFound) {
-            res.status(404).json({ error: "Company not found !" })
+            res.status(404).json({ error: "Comany not found !" })
             return
         }
         res.status(200).json(jobOfferFound)
-    }
-
-    blacklist = async (req: Request, res: Response) => {
-        
     }
 }

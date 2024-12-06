@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "",
     "main": "server.js",
+    "main": "server.js",
     "scripts": {
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
@@ -10,7 +11,9 @@
         "format:check": "prettier --check .",
         "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon typescript",
         "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
+        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
         "build": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && tsc --build tsconfig.json && cp -r ./prisma .build/prisma",
+        "start": "node .build/src/server.js",
         "start": "node .build/src/server.js",
         "test": "jest --coverage --detectOpenHandles --passWithNoTests",
         "prisma:seed": "npx tsx ./scripts/seed.ts",
@@ -49,7 +52,7 @@
         "typescript-eslint": "^8.15.0"
     },
     "dependencies": {
-        "@prisma/client": "^5.22.0",
+        "@prisma/client": "^5.20.0",
         "bcrypt": "^5.1.1",
         "express": "^4.21.0",
         "helmet": "^8.0.0",
