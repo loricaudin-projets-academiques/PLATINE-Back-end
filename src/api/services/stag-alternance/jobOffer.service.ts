@@ -4,14 +4,21 @@ import { Prisma, Job_offer, Offer_type } from "@prisma/client"
 import logger from "@/utils/logger"
 
 export class JobOfferService {
+
+    async findAll(): Promise<Job_offer[]> {
+        return await prisma.job_offer.findMany({
+            include: {
+                company: true,
+            }
+        })
+    }
+
     async findById(id: string): Promise<Job_offer | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.job_offer.findUnique({
             where: { id_job_offer: id },
             include: {
                 company: true,
-                applications: true,
-                jobs: true
             }
         })
     }
