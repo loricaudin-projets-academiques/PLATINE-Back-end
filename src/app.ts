@@ -1,31 +1,23 @@
-import express, { Request, Response } from "express"
-import api from "./api/routes/index"
-import dotenv from "dotenv"
-import helmet from "helmet"
-import { ERROR_MESSAGES } from "@/constants/error-message"
-dotenv.config()
+import express from "express";
+import api from "@/routes/index";
+import dotenv from "dotenv";
+import helmet from "helmet";
 
-const port = 3001
+dotenv.config();
 
-const app = express()
-app.use(helmet()); // Add middleware
-app.disable('x-powered-by'); // Disable X-Powered-By (sonarqube security)
-app.use(express.json())
-app.use('/V1', api)
+const createApp = () => {
+    const app = express();
+    
+    app.use(helmet());
+    app.disable('x-powered-by');
+    
+    app.use(express.json());
+    
+    app.use('/v1', api);
+    
+    
+    return app;
+};
 
-app.get("/", (req: Request, res: Response) => {
-    res.status(200).json({ message: "Platine API works !" })
-})
-app.all("*", (req, res) => {
-    res.status(404).json({ error: ERROR_MESSAGES.API.ERROR_404 })
-});
-
-const server = app.listen(port, () => {
-    if (process.env.CURRENT_MODE === 'development') {
-        console.info(`   >> Using port: [${port}] | http://localhost:${port} `)
-    } else {
-        console.info(`   >> Using port: [${port}]`)
-    }
-})
-
-export default server
+export { createApp };
+export default createApp();

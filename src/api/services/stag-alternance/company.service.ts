@@ -4,6 +4,16 @@ import { Prisma, Company } from "@prisma/client"
 import logger from "@/utils/logger"
 
 export class CompanyService {
+
+    async findAll(): Promise<Company[]> {
+        return await prisma.company.findMany({
+            include: {
+                job_offers: true,
+                jobs: true
+            }
+        })
+    }
+
     async findById(id: string): Promise<Company | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.company.findUnique({
