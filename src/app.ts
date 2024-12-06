@@ -1,4 +1,4 @@
-import express from "express"
+import express, { Request, Response } from "express"
 import api from "./api/routes/index"
 import dotenv from "dotenv"
 import helmet from "helmet"
@@ -13,8 +13,11 @@ app.disable('x-powered-by'); // Disable X-Powered-By (sonarqube security)
 app.use(express.json())
 app.use('/V1', api)
 
+app.get("/", (req: Request, res: Response) => {
+    res.status(200).json({ message: "Platine API works !" })
+})
 app.all("*", (req, res) => {
-    res.status(404).json({error: ERROR_MESSAGES.API.ERROR_404})
+    res.status(404).json({ error: ERROR_MESSAGES.API.ERROR_404 })
 });
 
 const server = app.listen(port, () => {
