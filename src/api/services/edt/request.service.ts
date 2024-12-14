@@ -1,5 +1,5 @@
 import prisma from "@/libs/prisma";
-import { Prisma, status } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { error } from "console";
 
 export class RequestService {
@@ -31,6 +31,7 @@ export class RequestService {
             return false;
         }
     }
+
     async GetByUser(id: string ){
         try{
             const requests = await prisma.request.findMany({
@@ -82,58 +83,10 @@ export class RequestService {
                 return requests
             }
             else{
-                // throw new error();
+                throw new error();
             }
         }
         catch (error){
-            console.log(error);
-            throw error;
-        }
-    }
-    async UpdateStatus(id:string, status: status){
-        try{
-            const request = await prisma.request.update({
-                data:{
-                    status:status
-                },
-                where:{
-                    id_request: id
-                }   
-            })
-
-            if(request){
-                return true;
-            }
-            else{
-                return false;
-            }
-        }
-        catch (error){
-            console.log(error)
-            return false;
-        }
-    }
-    async GetForCreateTicket(id: string){
-        try{
-            
-            const res = await prisma.request.findUnique({ //TODO A tiper
-                select:{
-                    old_lesson_id: true,
-                    new_lesson_id: true,
-                    sender_id: true
-                },
-                where:{
-                    id_request: id
-                }
-            })
-            if(res){
-                return res;
-            }
-            else{
-                // throw new error();
-            }
-        }
-        catch(error){
             console.log(error);
             throw error;
         }

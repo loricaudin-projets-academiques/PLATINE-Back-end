@@ -21,12 +21,14 @@ model User {
   legal_guardian_firstname String?
   legal_guardian_lastname  String?
   id_group                 String?
+  id_group                 String?
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
-
+  created_by_user_id String?
   updated_by_user_id String?
 
+  created_by User? @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   // Created/Updated relations for other models
@@ -98,6 +100,7 @@ model User {
   created_availability               Availability[]              @relation("AvailabilityCreatedBy")
   updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
 
+  group Group? @relation(fields: [id_group], references: [id_group])
   group Group? @relation(fields: [id_group], references: [id_group])
 
   user_access          User_access[]
