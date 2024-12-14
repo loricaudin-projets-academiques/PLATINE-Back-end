@@ -23,7 +23,8 @@ export class ModificationTicketService {
                 return false
             }
         }
-        catch{
+        catch (error){
+            console.log(error)
             return false
         }
     }
@@ -99,4 +100,8 @@ export class ModificationTicketService {
             throw error;
         }
     }
+
+    // async GetByFiltre(){
+         
+    // }
 }

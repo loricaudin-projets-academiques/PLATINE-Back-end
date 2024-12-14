@@ -56,7 +56,7 @@ Interact with DB:
 
 ```bash
 docker compose exec api npx prisma db push
-```
+`
 
 ### Prisma studio - Manage data
 
