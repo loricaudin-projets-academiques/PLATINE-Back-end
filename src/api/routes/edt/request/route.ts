@@ -6,7 +6,6 @@ export const createRequestRouter = (controller: RequestController) => {
 
     routeur.post("/", controller.Create)
     routeur.get("/", controller.GetByUser)
-    routeur.put("/status", controller.UpdateStatus)
 
     return routeur
 }

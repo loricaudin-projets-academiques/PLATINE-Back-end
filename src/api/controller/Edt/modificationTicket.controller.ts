@@ -12,11 +12,10 @@ export class ModificationTicketController {
     ) {}
     ) {}
 
-    public async Create(req: Request, res: Response): Promise<void> {
+    Create = async (req: Request, res: Response): Promise<void> => {
         try {
             const newModificationTicket = req.body as Prisma.Ticket_modificationUncheckedCreateInput;
             const result = await this.modificationTicketService.Create(newModificationTicket);
-            
             if (result) {
                 res.status(200).json({ message: "Ticket created successfully" });
             } else {
@@ -27,7 +26,7 @@ export class ModificationTicketController {
         }
     }
 
-    public async Update(req: Request, res: Response): Promise<void> {
+    Update = async (req: Request, res: Response): Promise<void> => {
         try {
             const newModificationTicket = req.body as Prisma.Ticket_modificationUncheckedCreateInput;
             const result = await this.modificationTicketService.Update(newModificationTicket);
@@ -42,7 +41,7 @@ export class ModificationTicketController {
         }
     }
 
-    public async UpdateStatus(req: Request, res: Response): Promise<void> {
+    UpdateStatus = async (req: Request, res: Response): Promise<void> => {
         try {
             interface StatusUpdateRequest {
                 status: string;
@@ -84,4 +83,19 @@ export class ModificationTicketController {
             res.status(500).json({ error: 'EDT-MT-GA-001', message: "Error during getting all tickets" });
         }
     }
+    // GetByFiltre = async (req: Request, res: Response): Promise<void> => {
+    //     try{
+    //         interface StatusUpdateRequest {
+    //             status: string | undefined;
+    //             type: string;
+        
+    //         }
+
+    //         const { status }: StatusUpdateRequest = req.body;
+    //     }
+    //     catch(error){
+    //         console.log(error)
+    //         res.status(500).json({ error: 'EDT-MT-GF-001', message: "Internal server error" });
+    //     }
+    // }
 }
