@@ -3,11 +3,29 @@ import api from "./api/routes/index"
 import dotenv from "dotenv"
 import helmet from "helmet"
 import cors from "cors"
+import express from "express";
+import api from "@/routes/index";
+import dotenv from "dotenv";
+import helmet from "helmet";
 
 dotenv.config();
 
-const port = 3001;
+const createApp = () => {
+    const app = express();
+    
+    app.use(helmet());
+    app.disable('x-powered-by');
+    
+    app.use(express.json());
+    
+    app.use('/v1', api);
+    
+    
+    return app;
+};
 
+export { createApp };
+export default createApp();
 const app = express();
 app.use(cors());
 
