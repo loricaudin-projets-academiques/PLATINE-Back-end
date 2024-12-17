@@ -7,7 +7,7 @@ let server: Server | null = null;
 
 if (process.env.NODE_ENV !== 'test') {
     server = app.listen(port);
-    
+
     server.on('error', (error: Error) => {
         logger.error('Server error:', error);
         process.exit(1);
@@ -24,7 +24,7 @@ if (process.env.NODE_ENV !== 'test') {
 
 export const closeServer = async (): Promise<void> => {
     if (!server) return;
-    
+
     return new Promise((resolve, reject) => {
         server?.close((err) => {
             if (err) {
