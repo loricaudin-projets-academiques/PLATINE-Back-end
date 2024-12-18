@@ -1,5 +1,5 @@
 import prisma from "@/libs/prisma";
-import { Prisma } from "@prisma/client";
+import { Prisma, status } from "@prisma/client";
 import { error } from "console";
 
 export class RequestService {
@@ -31,7 +31,6 @@ export class RequestService {
             return false;
         }
     }
-
     async GetByUser(id: string ){
         try{
             const requests = await prisma.request.findMany({
