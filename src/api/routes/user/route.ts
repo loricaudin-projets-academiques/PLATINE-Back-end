@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-import {listUsers} from "../../controller/user/userController";
+import {listUsers} from "../../controller/user/user.controller";
 
 const router = Router();
 

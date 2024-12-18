@@ -1,6 +1,6 @@
 import express from "express"
 import api from "./api/routes/index"
-import userRoute from "./api/routes/user/route"
+import router from "./api/routes/index"
 import dotenv from "dotenv"
 import helmet from "helmet"
 
@@ -14,13 +14,7 @@ app.disable("x-powered-by"); // Désactiver l'en-tête X-Powered-By (sonarqube s
 app.use(express.json());
 app.use("/V1", api);
 
-const router = express.Router();
-router.get("/", async (req, res) => {
-    res.status(200).json({ message: "Platine api works !" });
-});
-
 app.use("/", router);
-app.use("/user", userRoute);
 
 const server = app.listen(port, () => {
     if (process.env.CURRENT_MODE === 'development') {
