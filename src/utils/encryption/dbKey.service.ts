@@ -1,7 +1,7 @@
 import { PrismaClient as KeysDB } from "../../../prisma/generated/keys-client";
 import * as crypto from "crypto";
 import prismaKey from "@/libs/prismaKey";
-import { IKeyProvider } from "@/types/EncryptionDataType";
+import { IKeyProvider } from "@/types/encryption.types";
 import logger from "@/utils/logger";
 
 interface KeyData {

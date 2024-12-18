@@ -1,7 +1,7 @@
 import { status } from "@prisma/client";
 
 
-class EnumService {
+export class EnumService {
     getStatus(): status[] {
         try {
             return Object.values(status);

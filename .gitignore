@@ -2,6 +2,7 @@ node_modules/
 coverage/
 package-lock.json
 
+
 # Build directory
 .build_output/
 
@@ -11,3 +12,5 @@ package-lock.json
 
 # Intellij
 .idea
+
+prisma/generated/*

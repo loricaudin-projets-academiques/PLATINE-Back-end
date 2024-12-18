@@ -213,3 +213,4 @@ path.join(process.cwd(), "prisma/generated/keys-client/query_engine-windows.dll.
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
 path.join(process.cwd(), "prisma/generated/keys-client/schema.prisma")
+
