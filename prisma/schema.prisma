@@ -24,10 +24,9 @@ model User {
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
-  created_by_user_id String?
+
   updated_by_user_id String?
 
-  created_by User? @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   // Created/Updated relations for other models
@@ -125,7 +124,6 @@ model User {
   jobs                 Job[]
   user_defense         User_defense[]
 
-  created_users User[] @relation("CreatedBy")
   updated_users User[] @relation("UpdatedBy")
 }
 
@@ -136,10 +134,10 @@ model Role {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   role_access Role_access[]
   user_role   User_role[]
@@ -153,10 +151,10 @@ model Access {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   user_access User_access[]
   role_access Role_access[]
@@ -171,10 +169,10 @@ model Group {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
   class        Class  @relation(fields: [class_id], references: [id_class])
@@ -191,10 +189,10 @@ model Class {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   semester Semester @relation(fields: [semester_id], references: [id_semester])
 
@@ -210,10 +208,10 @@ model Semester {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   classes Class[]
   summary Summary[]
@@ -231,10 +229,10 @@ model Lesson {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
-  created_by User @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User  @relation(fields: [teacher_id], references: [id_user])
   class   Class @relation(fields: [class_id], references: [id_class])
@@ -259,15 +257,15 @@ model Request {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   sender     User   @relation("RequestSender", fields: [sender_id], references: [id_user])
   receiver   User   @relation("RequestReceiver", fields: [receiver_id], references: [id_user])
   old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
   new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
 
-  created_by User @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Ticket_modification {
@@ -281,14 +279,14 @@ model Ticket_modification {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
   new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
   user       User   @relation(fields: [user_id], references: [id_user])
 
-  created_by User @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Curriculum {
@@ -299,12 +297,12 @@ model Curriculum {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   modules Module[]
 
-  created_by User @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Module {
@@ -323,15 +321,15 @@ model Module {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   curriculum    Curriculum     @relation(fields: [curriculum_id], references: [id_curriculum])
   module_skills Module_skill[]
   user_modules  User_module[]
   evaluations   Evaluation[]
 
-  created_by User @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Skill {
@@ -342,12 +340,12 @@ model Skill {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   module_skills Module_skill[]
 
-  created_by User @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Evaluation {
@@ -359,14 +357,14 @@ model Evaluation {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   module             Module              @relation(fields: [module_id], references: [id_module])
   grades             Grade[]
   extension_requests Extension_request[]
 
-  created_by User @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Grade {
@@ -378,14 +376,14 @@ model Grade {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
   student    User       @relation("Student", fields: [student_id], references: [id_user])
   teacher    User       @relation("Teacher", fields: [teacher_id], references: [id_user])
 
-  created_by User @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Extension_request {
@@ -400,13 +398,13 @@ model Extension_request {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user       User       @relation(fields: [teacher_id], references: [id_user])
   evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
 
-  created_by User @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Late_arrival {
@@ -420,13 +418,13 @@ model Late_arrival {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user   User   @relation(fields: [user_id], references: [id_user])
   lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
 
-  created_by User @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Absence {
@@ -440,14 +438,14 @@ model Absence {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user           User            @relation(fields: [user_id], references: [id_user])
   lesson         Lesson          @relation(fields: [lesson_id], references: [id_lesson])
   justifications Justification[]
 
-  created_by User @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Justification {
@@ -460,13 +458,13 @@ model Justification {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user    User    @relation(fields: [student_id], references: [id_user])
   absence Absence @relation(fields: [absence_id], references: [id_absence])
 
-  created_by User @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail {
@@ -482,7 +480,7 @@ model Mail {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   sender         User            @relation("MailSender", fields: [sender_id], references: [id_user])
   receiver       User            @relation("MailReceiver", fields: [receiver_id], references: [id_user])
@@ -491,8 +489,8 @@ model Mail {
   mail_receivers Mail_receiver[]
   child_mails    Mail[]          @relation("Parent")
 
-  created_by User @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail_receiver {
@@ -503,14 +501,14 @@ model Mail_receiver {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user                       User                        @relation(fields: [user_id], references: [id_user])
   mail                       Mail                        @relation(fields: [mail_id], references: [id_mail])
   mail_receiver_interactions Mail_receiver_interaction[]
 
-  created_by User @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Event {
@@ -520,12 +518,12 @@ model Event {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   mails Mail[]
 
-  created_by User @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail_receiver_interaction {
@@ -536,12 +534,12 @@ model Mail_receiver_interaction {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   mail_receiver Mail_receiver @relation(fields: [mail_receiver_id], references: [id_mail_receiver])
 
-  created_by User @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Summary {
@@ -551,12 +549,12 @@ model Summary {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   semester Semester @relation(fields: [semester_id], references: [id_semester])
 
-  created_by User @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Notification {
@@ -568,12 +566,12 @@ model Notification {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user User @relation(fields: [user_id], references: [id_user])
 
-  created_by User @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Company {
@@ -588,14 +586,14 @@ model Company {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   company_admin User        @relation(fields: [company_admin_id], references: [id_user])
   job_offers    Job_offer[]
   jobs          Job[]
 
-  created_by User @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Tutor {
@@ -607,13 +605,13 @@ model Tutor {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user User  @relation(fields: [user_id], references: [id_user])
   jobs Job[]
 
-  created_by User @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Application {
@@ -628,13 +626,13 @@ model Application {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user      User      @relation(fields: [user_id], references: [id_user])
   job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
 
-  created_by User @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Candidate_info {
@@ -645,12 +643,12 @@ model Candidate_info {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user User @relation(fields: [user_id], references: [id_user])
 
-  created_by User @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Job_offer {
@@ -668,14 +666,14 @@ model Job_offer {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   company      Company       @relation(fields: [company_id], references: [id_company])
   applications Application[]
   jobs         Job[]
 
-  created_by User @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Defense {
@@ -688,13 +686,13 @@ model Defense {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   job           Job            @relation(fields: [job_id], references: [id_job])
   user_defenses User_defense[]
 
-  created_by User @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model User_defense {
@@ -706,13 +704,13 @@ model User_defense {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   defense Defense @relation(fields: [defense_id], references: [id_defense])
   user    User    @relation(fields: [user_id], references: [id_user])
 
   created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  updated_by User? @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Availability {
@@ -743,7 +741,7 @@ model Job {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user      User      @relation(fields: [user_id], references: [id_user])
   company   Company   @relation(fields: [company_id], references: [id_company])
@@ -751,8 +749,8 @@ model Job {
   tutor     Tutor     @relation(fields: [tutor_id], references: [id_tutor])
   defenses  Defense[]
 
-  created_by User @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   @@id([user_id, company_id, job_offer_id, tutor_id])
 }
@@ -768,13 +766,13 @@ model User_module {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user   User   @relation(fields: [user_id], references: [id_user])
   module Module @relation(fields: [module_id], references: [id_module])
 
-  created_by User @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User  @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   @@id([user_id, module_id])
 }
@@ -787,7 +785,7 @@ model Module_skill {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   module Module @relation(fields: [module_id], references: [id_module])
   skill  Skill  @relation(fields: [skill_id], references: [id_skill])
@@ -802,7 +800,7 @@ model User_access {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user   User   @relation(fields: [user_id], references: [id_user])
   access Access @relation(fields: [access_id], references: [id_access])
@@ -817,7 +815,7 @@ model Role_access {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   access Access @relation(fields: [access_id], references: [id_access])
   role   Role   @relation(fields: [role_id], references: [id_role])
@@ -832,7 +830,7 @@ model User_role {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String
+  updated_by_user_id String?
 
   user User @relation(fields: [user_id], references: [id_user])
   role Role @relation(fields: [role_id], references: [id_role])

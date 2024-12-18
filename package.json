@@ -2,20 +2,22 @@
     "name": "platine-back",
     "version": "1.0.0",
     "description": "",
-    "main": "app.js",
+    "main": "server.js",
     "scripts": {
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon typescript",
-        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/app.ts\"",
+        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
         "build": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && tsc --build tsconfig.json && cp -r ./prisma .build/prisma",
-        "start": "node .build/src/app.js",
+        "start": "node .build/src/server.js",
         "test": "jest --coverage --detectOpenHandles --passWithNoTests",
+        "prisma:seed": "npx tsx ./scripts/seed.ts",
         "prisma:generate": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma",
         "build:full": "prisma db push && npm run db:migrate && npm run build",
-        "db:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
+        "prisma:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
+        "db:reset": "prisma migrate reset --force --schema=./prisma/schema-keys.prisma && prisma migrate reset --force",
         "db:push": "prisma db push && prisma db push --schema=./prisma/schema-keys.prisma",
         "prisma:all": "prisma format && prisma format --schema=./prisma/schema-keys.prisma && npm run prisma:generate "
     },
@@ -48,9 +50,11 @@
     },
     "dependencies": {
         "@prisma/client": "^5.20.0",
+        "bcrypt": "^5.1.1",
         "express": "^4.21.0",
         "helmet": "^8.0.0",
         "prisma": "^5.20.0",
-        "ts-jest": "^29.2.5"
+        "ts-jest": "^29.2.5",
+        "uuid": "^11.0.3"
     }
 }
