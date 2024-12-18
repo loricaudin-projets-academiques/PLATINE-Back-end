@@ -115,6 +115,7 @@ export class RequestService {
     }
     async GetForCreateTicket(id: string){
         try{
+            
             const res = await prisma.request.findUnique({ //TODO A tiper
                 select:{
                     old_lesson_id: true,
