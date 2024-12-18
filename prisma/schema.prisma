@@ -9,17 +9,38 @@ datasource db {
 
 model User {
   id_user String @id @default(uuid())
-  identifier String?
+  identifier String @unique
+  identifier_key_id String
+  identifier_key_version Int
   univ_email String?
+  univ_email_key_id String
+  univ_email_key_version Int
   password String
+  password_key_id String
+  password_key_version Int
   first_name String
+  first_name_key_id String
+  first_name_key_version Int
   last_name String
+  last_name_key_id String
+  last_name_key_version Int
   address String
+  address_key_id String
+  address_key_version Int
   phone_number String
+  phone_number_key_id String
+  phone_number_key_version Int
   birth_date DateTime
+  birth_date_key_id String
+  birth_date_key_version Int
   legal_guardian_phone String?
+  legal_guardian_phone_key_id String
+  legal_guardian_phone_key_version Int
   legal_guardian_firstname String?
+  legal_guardian_firstname_key_id String
   legal_guardian_lastname String?
+  legal_guardian_lastname_key_id String
+  legal_guardian_lastname_key_version Int
   id_group String
 
   created_date DateTime @default(now())

@@ -132,7 +132,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/app/prisma/generated/keys-client",
+      "value": "C:\\Users\\hugom\\BUT 2024-2025\\SAE\\back-end\\prisma\\generated\\keys-client",
       "fromEnvVar": null
     },
     "config": {
@@ -141,12 +141,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-3.0.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/app/prisma/schema-keys.prisma",
+    "sourceFilePath": "C:\\Users\\hugom\\BUT 2024-2025\\SAE\\back-end\\prisma\\schema-keys.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

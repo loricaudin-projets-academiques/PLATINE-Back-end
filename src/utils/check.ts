@@ -25,7 +25,7 @@ export const checkIsEmailValid = (string: string): boolean => {
     return emailRegex.test(string);
 }
 
-export const checkRoomTypeEnumsValid = (roomTypes: string[]): boolean => {
+/*export const checkRoomTypeEnumsValid = (roomTypes: string[]): boolean => {
     if (!checkStringsNotEmpty(roomTypes)) {
         return false
     }
@@ -35,4 +35,20 @@ export const checkRoomTypeEnumsValid = (roomTypes: string[]): boolean => {
         }
     }
     return true
+}*/
+
+export const checkIsUsernameValid = (string: string): boolean => {
+    if (!checkStringNotEmpty(string)) {
+        return false;
+    }
+    const UsernameRegex = /^[a-zA-Z1-9]{1,}$|^[a-zA-Z1-9]{1,}[a-zA-Z1-9_\-]{0,}[a-zA-Z1-9]{1,}$/;
+    return UsernameRegex.test(string)
+}
+
+export const checkIsPasswordValid = (string: string): boolean => {
+    if(checkStringNotEmpty(string)){
+        return false;
+    }
+    const PwdRegex = /^[a-zA-Z1-9@.$]{1,}$/;
+    return PwdRegex.test(string)
 }
