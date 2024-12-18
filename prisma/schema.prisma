@@ -273,7 +273,7 @@ model Ticket_modification {
   type                   String
   old_lesson_id          String
   new_lesson_id          String
-  user_id                String
+  user_id                 String
   status                 status @default(pending)
 
   created_date       DateTime @default(now())

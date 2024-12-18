@@ -15,7 +15,7 @@ const modificationTicketService = new ModificationTicketService()
 const requestService = new RequestService()
 
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService)
-const requestController = new RequestController(requestService)
+const requestController = new RequestController(requestService, modificationTicketService, enumService)
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController))
 router.use("/request", createRequestRouteur(requestController))

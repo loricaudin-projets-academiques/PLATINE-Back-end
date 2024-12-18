@@ -8,6 +8,7 @@ dotenv.config()
 const port = 3001
 
 const app = express()
+
 app.use(helmet()); // Ajout de middleware de sécurité
 app.disable('x-powered-by'); // Désactiver l'en-tête X-Powered-By (sonarqube security)
 app.use(express.json())
