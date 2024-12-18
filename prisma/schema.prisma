@@ -96,6 +96,8 @@ model User {
   updated_jobs                       Job[]                       @relation("JobUpdatedBy")
   created_user_modules               User_module[]               @relation("UserModuleCreatedBy")
   updated_user_modules               User_module[]               @relation("UserModuleUpdatedBy")
+  created_availability               Availability[]              @relation("AvailabilityCreatedBy")
+  updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
 
   group Group? @relation(fields: [id_group], references: [id_group])
 
@@ -713,6 +715,22 @@ model User_defense {
   updated_by User @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
+model Availability {
+  id_availability String @id @default(uuid())
+  status Availability_status
+  day DayWeek
+  hour String
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+}
+
 model Job {
   id_job       String   @unique @default(uuid())
   user_id      String
@@ -823,6 +841,7 @@ model User_role {
 }
 
 
+
 //Enum
 
 enum Event_type {
@@ -864,4 +883,20 @@ enum Defense_user_type {
   judge
   student
   tutor
+}
+
+enum Availability_status {
+  available
+  lowUnavailable
+  hightUnavailable
+}
+
+enum DayWeek {
+  Monday
+  Tuesday 
+  Wednesday 
+  Thursday 
+  Friday 
+  Saturday 
+  Sunday
 }
