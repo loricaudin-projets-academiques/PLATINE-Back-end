@@ -4,8 +4,8 @@
     "description": "",
     "main": "server.js",
     "scripts": {
-        "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon typescript",
-        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon  --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
+        "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon bcrypt @types/bcrypt jsonwebtoken @types/jsonwebtoken typescript",
+        "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
         "build": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && tsc --build tsconfig.json && cp -r ./prisma .build/prisma",
         "start": "node .build/src/server.js",
         "test": "jest --coverage --detectOpenHandles --passWithNoTests",
@@ -26,6 +26,7 @@
     },
     "type": "module",
     "devDependencies": {
+        "@types/bcrypt": "^5.0.2",
         "@types/cors": "^2.8.17",
         "@types/express": "^5.0.0",
         "@types/jest": "^29.5.13",

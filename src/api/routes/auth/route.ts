@@ -1,9 +1,14 @@
-import express from "express";
+import { Router } from "express";
 import { AuthController } from "@/controller/auth/auth.controller";
-import { createAuthRouter } from "@/routes/auth/auth/route";
 
-const router= express.Router();
+export const createAuthRouter = (Controller: AuthController) => {
+    const router = Router();
 
-const authController = new AuthController();
+    // router.post("/login", Controller.login);
+    router.post("/register", Controller.register);
 
-router.use("/", createAuthRouter(authController));
+    // router.post("/refresh", Controller.refreshToken);
+    // router.post("/logout", Controller.logout);
+
+    return router;
+}

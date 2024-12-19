@@ -17,7 +17,6 @@ const createApp = () => {
 
     app.use('/v1', api);
 
-
     return app;
 };
 

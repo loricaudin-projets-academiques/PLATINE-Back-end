@@ -1,10 +1,27 @@
 import { Request, Response } from "express";
+import { AuthService } from "@/api/services/auth/auth.service";
+import { Prisma } from "@prisma/client";
+
 
 export class AuthController {
-    constructor() {
+    constructor(
+        private authService: AuthService
+    ) {
     }
 
-    Register = async (req: Request, res: Response): Promise<void> => {
-        res.status(200).json({message: "Register works !"})
+    register = async (req: Request, res: Response): Promise<void> => {
+
+        let user : Prisma.UserUncheckedCreateInput = req.body as Prisma.UserUncheckedCreateInput;
+
+        try {
+            const newUser = await this.authService.Register(user);
+            res.json(newUser);
+        } catch (error) {
+            res.status(500).json({
+                error: error.message
+            });
+        }
     }
+
+
 }
