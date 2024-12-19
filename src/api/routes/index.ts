@@ -1,5 +1,6 @@
 import express from "express";
-
+import edtRoute from "./Edt/route"
+import stagAlt from "./stage-alternance/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";

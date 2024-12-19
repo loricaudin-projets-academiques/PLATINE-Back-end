@@ -19,7 +19,15 @@ export class CompanyService {
         return await prisma.company.findUnique({
             where: { id_company: id },
             include: {
-                company_admin: true,
+                company_admin: {
+                    select: {
+                        identifier: true,
+                        id_user: true,
+                        univ_email: true,
+                        first_name: true,
+                        last_name: true,
+                    }
+                },
                 job_offers: true,
                 jobs: true
             }
