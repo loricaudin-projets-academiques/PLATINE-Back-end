@@ -585,6 +585,7 @@ model Company {
   address          String
   email            String
   phone            String
+  blacklisted Boolean @default(false)
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())

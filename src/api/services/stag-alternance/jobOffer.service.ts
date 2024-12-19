@@ -40,6 +40,7 @@ export class JobOfferService {
             logger.info('Job offer created successfully')
             return true
         } catch (error) {
+            console.log("error", error)
             logger.error('Failed to create job offer', { error })
             return false
         }
