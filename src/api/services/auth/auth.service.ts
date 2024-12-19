@@ -68,7 +68,6 @@ export class AuthService {
             }
         }
 
-        // Hash the password
         const saltRounds = 10;
         const hashedPassword = await bcrypt.hash(create.password, saltRounds);
         
@@ -81,8 +80,8 @@ export class AuthService {
     }
 
     async Login(identifierOrEmail: string, password:string): Promise<{
-        token: string;
-        user: object;
+        accessToken: string;
+        refreshToken: string;
     }> {
 
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
@@ -103,18 +102,73 @@ export class AuthService {
             throw new Error("Invalid credentials");
         }
 
-        const token = jwt.sign({
+        console.log('platine api key', process.env.PLATINE_API_KEY);
+
+        const accessToken = jwt.sign({
             userId: user.id_user,
             email: user.univ_email,
-        }, process.env.JWT_SECRET || "secret", {
+        }, process.env.PLATINE_API_KEY || "secret", {
             expiresIn: "1h"
         });
 
-        const { password: _, ...userData } = user;
+        const refreshToken = jwt.sign(
+            {
+                userId: user.id_user,
+            },
+            process.env.PLATINE_API_KEY || "secret",
+            {
+                expiresIn: "7d",
+            }
+        );
+
+        await prisma.user.update({
+            where: {
+                id_user: user.id_user
+            },
+            data: {
+                refresh_token: refreshToken
+            }
+        })
+
 
         return {
-            token,
-            user: userData,
+            accessToken,
+            refreshToken,
+        }
+    }
+
+
+    async refreshToken(oldRefreshToken: string): Promise<{
+        accessToken: string;
+    }> {
+
+        try {
+            const decodedToken = jwt.verify(oldRefreshToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
+
+            console.log('decoded token', decodedToken);
+
+            const user = await prisma.user.findUnique({
+                where: {
+                    id_user: decodedToken.userId,
+                }
+            });
+
+            if (!user || user.refresh_token !== oldRefreshToken) {
+                throw new Error("Invalid refresh token");
+            }
+
+            const newAccessToken = jwt.sign({
+                userId: user.id_user,
+                email: user.univ_email,
+            }, process.env.PLATINE_API_KEY || "secret", {
+                expiresIn: "1h"
+            })
+
+            return {
+                accessToken: newAccessToken
+            }
+        } catch (error) {
+            throw new Error("Invalid or expired refresh token");
         }
     }
 

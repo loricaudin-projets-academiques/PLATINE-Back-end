@@ -43,5 +43,30 @@ export class AuthController {
         }
     }
 
+    refreshToken = async (req: Request, res: Response): Promise<void> => {
+        const {
+            refreshToken
+        } = req.body;
+
+        if (!refreshToken) {
+            res.status(400).json({
+                error: "Refresh token is required"
+            });
+
+            return;
+        }
+
+        try {
+            const result = await this.authService.refreshToken(refreshToken);
+            res.json(result);
+        } catch (error) {
+            if (error instanceof Error) {
+                res.status(500).json({
+                    error: error.message
+                });
+            }
+        }
+    }
+
 
 }
