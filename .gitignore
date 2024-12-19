@@ -13,5 +13,6 @@ package-lock.json
 .idea
 
 prisma/generated
+prisma/generated
 prisma/generated/*
 prisma/migrations/migration_lock.toml

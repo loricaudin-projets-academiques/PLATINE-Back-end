@@ -69,14 +69,6 @@
         "ts-jest": "^29.2.5",
         "uuid": "^11.0.3",
         "zod": "^3.24.1"
-    },
-    "_moduleAliases": {
-        "@": "./.build/src",
-        "@/config": "./.build/src/config",
-        "@/constants": "./.build/src/constants",
-        "@/controller": "./.build/src/api/controller",
-        "@/routes": "./.build/src/api/routes",
-        "@/api": "./.build/src/api"
     }
 }
 
