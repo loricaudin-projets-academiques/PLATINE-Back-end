@@ -43,27 +43,19 @@ export class AuthController {
         }
     }
 
-    refreshToken = async (req: Request, res: Response): Promise<void> => {
-        const {
-            refreshToken
-        } = req.body;
-
+    refreshTokenFromCookie = async (req: Request, res: Response): Promise<void> => {
+        const refreshToken = req.cookies.refreshToken;
         if (!refreshToken) {
-            res.status(400).json({
-                error: "Refresh token is required"
-            });
-
+            res.status(400).json({ error: "Refresh token not provided." });
             return;
         }
 
         try {
-            const result = await this.authService.refreshToken(refreshToken);
-            res.json(result);
+            const newAccessToken = await this.authService.refreshTokenFromCookie(req);
+            res.status(200).json({ accessToken: newAccessToken });
         } catch (error) {
             if (error instanceof Error) {
-                res.status(500).json({
-                    error: error.message
-                });
+                res.status(401).json({ error: error.message });
             }
         }
     }

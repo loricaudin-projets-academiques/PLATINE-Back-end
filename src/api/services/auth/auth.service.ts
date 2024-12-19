@@ -174,42 +174,23 @@ export class AuthService {
         }
     }
 
-
-    async refreshToken(oldRefreshToken: string): Promise<{
-        accessToken: string;
-    }> {
-
-        try {
-            const decodedToken = jwt.verify(oldRefreshToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
-
-            console.log('decoded token', decodedToken);
-
-            const user = await prisma.user.findUnique({
-                where: {
-                    id_user: decodedToken.userId,
-                }
-            });
-
-            if (!user || user.refresh_token !== oldRefreshToken) {
-                throw new Error("Invalid refresh token");
+    async Logout(userId: string, res: Response): Promise<void> {
+        await prisma.user.update({
+            where: {
+                id_user: userId
+            },
+            data: {
+                refresh_token: null
             }
+        });
 
-            const newAccessToken = jwt.sign({
-                userId: user.id_user,
-                email: user.univ_email,
-            }, process.env.PLATINE_API_KEY || "secret", {
-                expiresIn: "1h"
-            })
+        res.clearCookie("refreshToken", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+        });
 
-            return {
-                accessToken: newAccessToken
-            }
-        } catch (error) {
-            throw new Error("Invalid or expired refresh token");
-        }
     }
-
-    
 
 
 
