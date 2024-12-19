@@ -61,6 +61,18 @@ async function clear() {
         logger.info("Deleting semesters...");
         await prisma.semester.deleteMany();
 
+        // Delete user modules
+        logger.info("Deleting user modules...");
+        await prisma.user_module.deleteMany();
+
+        // Delete modules
+        logger.info("Deleting modules...");
+        await prisma.module.deleteMany();
+
+        // Delete curriculum
+        logger.info("Deleting curriculum...");
+        await prisma.curriculum.deleteMany();
+
         // Now we can safely delete users
         logger.info("Deleting users...");
         await prisma.user.deleteMany();

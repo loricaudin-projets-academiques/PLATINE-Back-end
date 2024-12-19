@@ -273,6 +273,56 @@ async function seed() {
         };
         await summaryService.create(summaryData);
 
+        // Create curriculum
+        logger.info("Creating curriculum...");
+        const curriculum = await prisma.curriculum.create({
+            data: {
+                title: 'Réalisation d\'application',
+                type: 'Alternance',
+                created_by_user_id: adminUser.id_user,
+            }
+        });
+
+        // Create module
+        logger.info("Creating module...");
+        const module = await prisma.module.create({
+            data: {
+                title: 'Développement Web',
+                code: 'R5.01',
+                semester: 4,
+                apogee_code: 'UE-A6BR51B1',
+                curriculum_id: curriculum.id_curriculum,
+                td_hours: 20,
+                tp_hours: 20,
+                cm_hours: 0,
+                pe_hours: 0,
+                created_by_user_id: adminUser.id_user,
+            }
+        });
+
+        // Create user module
+        logger.info("Creating user module...");
+        const userModule = await prisma.user_module.create({
+            data: {
+                user_id: adminUser.id_user,
+                module_id: module.id_module,
+                created_by_user_id: adminUser.id_user,
+                td_hours: 20,
+                tp_hours: 20,
+                cm_hours: 0,
+                pe_hours: 0,
+            }
+        });
+
+        // Create evaluation
+        logger.info("Creating evaluation...");
+        const evaluationData = {
+            module_id: module.id_module,
+            evaluation_date: new Date("2024-11-15"),
+            grade_deadline: new Date("2024-11-30"),
+            created_by_user_id: adminUser.id_user,
+        }
+
         logger.success("Seed completed successfully!");
     } catch (error) {
         logger.error("Error during seeding:", error);
