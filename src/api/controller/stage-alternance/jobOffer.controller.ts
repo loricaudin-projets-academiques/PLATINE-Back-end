@@ -28,10 +28,13 @@ export class JobOfferController {
     setOffer = async (req: Request, res: Response) => {
         try {
             const model = JobOfferSchema.parse(req.body) as Prisma.Job_offerUncheckedCreateInput;
-            await this.jobOfferService.create(model);
+            const result = await this.jobOfferService.create(model)
+            if (!result) {
+                throw new Error("Error while creating offer");
+            }
             res.status(201).json({ message: "Offer created !" });
         } catch (error) {
-            console.error("Error while creating offer : " + error);
+            console.error("Error while creating offer " + error);
             res.status(500).json({ error: error });
         }
 
