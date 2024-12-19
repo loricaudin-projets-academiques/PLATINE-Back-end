@@ -1,7 +1,7 @@
 import { status } from "@prisma/client";
 
 
-class EnumService {
+export class EnumService {
     getStatus(): status[] {
         try {
             return Object.values(status);
@@ -20,6 +20,61 @@ class EnumService {
             return false;
         }
     }
+    IsValidated(stat: string ): boolean{
+        try{
+            if(this.isValidstatus(stat)){
+                if(stat === status.validated){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                return false;
+            }
+        }
+        catch{
+            return false;
+        }
+    }
+    IsRefused(stat: string ): boolean{
+        try{
+            if(this.isValidstatus(stat)){
+                if(stat === status.refused){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                return false;
+            }
+        }
+        catch{
+            return false;
+        }
+    }
+    IsPending(stat: string ): boolean{
+        try{
+            if(this.isValidstatus(stat)){
+                if(stat === status.pending){
+                    return true;
+                }
+                else{
+                    return false;
+                }
+            }
+            else{
+                return false;
+            }
+        }
+        catch{
+            return false;
+        }
+    }
+    
 }
 
 export default new EnumService();
