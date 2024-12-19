@@ -8,6 +8,8 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import { UserController } from "../controller/user/user.controler";
+import { createUserRouter } from "./user/route";
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -24,8 +26,10 @@ const companyService = new CompanyService()
 const alternanceController = new AlternanceController(jobOfferService)
 const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
+const userController = new UserController()
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
+router.use("/user",createUserRouter(userController)) 
 
 export default router;
