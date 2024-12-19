@@ -1,35 +1,17 @@
 import { Prisma } from "@prisma/client";
 import prisma from "@/libs/prisma";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+
+dotenv.config();
+
 
 export class AuthService {
     async Register(create: Prisma.UserUncheckedCreateInput) {
         if (!create.univ_email || !create.password) {
             throw new Error("Email and password are required");
         }
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(create.univ_email)) {
-            throw new Error("Invalid email format");
-        }
-
-        if (create.password.length < 8) {
-            throw new Error("Password must be at least 8 characters long");
-        }
-
-        const hasUpperCase = /[A-Z]/.test(create.password);
-        const hasLowerCase = /[a-z]/.test(create.password);
-        const hasNumber = /\d/.test(create.password);
-        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(create.password);
-
-        if (!hasUpperCase || !hasLowerCase || !hasNumber || !hasSpecialChar) {
-            throw new Error("Password must contain at least one uppercase letter, lowercase letter, number, and special character");
-        }
-
-        // Hash the password
-        const saltRounds = 10;
-        const hashedPassword = await bcrypt.hash(create.password, saltRounds);
 
         if (create.identifier) {
             const userExists = await prisma.user.findUnique({
@@ -55,6 +37,25 @@ export class AuthService {
             }
         }
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(create.univ_email)) {
+            throw new Error("Invalid email format");
+        }
+
+        if (create.password.length < 8) {
+            throw new Error("Password must be at least 8 characters long");
+        }
+
+        const hasUpperCase = /[A-Z]/.test(create.password);
+        const hasLowerCase = /[a-z]/.test(create.password);
+        const hasNumber = /\d/.test(create.password);
+        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(create.password);
+
+        if (!hasUpperCase || !hasLowerCase || !hasNumber || !hasSpecialChar) {
+            throw new Error("Password must contain at least one uppercase letter, lowercase letter, number, and special character");
+        }
+
         if (create.id_group) {
             const groupExists = await prisma.group.findUnique({
                 where: {
@@ -67,6 +68,10 @@ export class AuthService {
             }
         }
 
+        // Hash the password
+        const saltRounds = 10;
+        const hashedPassword = await bcrypt.hash(create.password, saltRounds);
+        
         return prisma.user.create({
             data: {
                 ...create,
@@ -74,6 +79,45 @@ export class AuthService {
             },
         });
     }
+
+    async Login(identifierOrEmail: string, password:string): Promise<{
+        token: string;
+        user: object;
+    }> {
+
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
+
+        const user = await prisma.user.findUnique({
+            where: isEmail
+                ? { univ_email: identifierOrEmail }
+                : { identifier: identifierOrEmail },
+        });
+
+        if (!user) {
+            throw new Error("Invalid credentials");
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if (!isPasswordValid) {
+            throw new Error("Invalid credentials");
+        }
+
+        const token = jwt.sign({
+            userId: user.id_user,
+            email: user.univ_email,
+        }, process.env.JWT_SECRET || "secret", {
+            expiresIn: "1h"
+        });
+
+        const { password: _, ...userData } = user;
+
+        return {
+            token,
+            user: userData,
+        }
+    }
+
 
 
 }

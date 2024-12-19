@@ -6,6 +6,7 @@ export const createAuthRouter = (Controller: AuthController) => {
 
     // router.post("/login", Controller.login);
     router.post("/register", Controller.register);
+    router.post("/login", Controller.login);
 
     // router.post("/refresh", Controller.refreshToken);
     // router.post("/logout", Controller.logout);

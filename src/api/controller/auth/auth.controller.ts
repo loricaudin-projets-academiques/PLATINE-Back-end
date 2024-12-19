@@ -24,5 +24,24 @@ export class AuthController {
         }
     }
 
+    login = async (req: Request, res: Response): Promise<void> => {
+        const {
+            identifierOrEmail,
+            password
+        } = req.body;
+
+
+        try {
+            const result =  await this.authService.Login(identifierOrEmail, password);
+            res.json(result);
+        } catch (error) {
+            if (error instanceof Error) {
+                res.status(500).json({
+                    error: error.message
+                });
+            }
+        }
+    }
+
 
 }
