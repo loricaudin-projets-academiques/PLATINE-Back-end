@@ -10,7 +10,7 @@ datasource db {
 model User {
   id_user                  String   @id @default(uuid())
   identifier               String   @unique
-  univ_email               String?
+  univ_email               String?  @unique 
   password                 String
   first_name               String
   last_name                String
@@ -125,6 +125,8 @@ model User {
   user_defense         User_defense[]
 
   updated_users User[] @relation("UpdatedBy")
+
+  Availability Availability[]
 }
 
 model Role {
@@ -225,6 +227,7 @@ model Lesson {
   teacher_id String
   class_id   String
   module_id  String
+  type LessonType
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -236,6 +239,7 @@ model Lesson {
 
   teacher User  @relation(fields: [teacher_id], references: [id_user])
   class   Class @relation(fields: [class_id], references: [id_class])
+  module Module @relation(fields: [module_id], references: [id_module])
 
   old_lesson_requests             Request[]             @relation("OldLesson")
   new_lesson_requests             Request[]             @relation("NewLesson")
@@ -309,7 +313,7 @@ model Module {
   id_module     String @id @default(uuid())
   title         String
   code          String
-  type          String
+  // type          String
   semester      Int
   td_hours      Int
   tp_hours      Int
@@ -330,6 +334,8 @@ model Module {
 
   created_by User  @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  Lesson Lesson[]
 }
 
 model Skill {
@@ -717,8 +723,12 @@ model User_defense {
 model Availability {
   id_availability String @id @default(uuid())
   status Availability_status
+  priority Int?
   day DayWeek
-  hour String
+  start_hour   DateTime
+  end_hour     DateTime
+  user_id String
+
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -727,6 +737,7 @@ model Availability {
 
   created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  user User       @relation(fields: [user_id], references: [id_user])
 
 }
 
@@ -898,4 +909,12 @@ enum DayWeek {
   Friday 
   Saturday 
   Sunday
+}
+
+enum LessonType {
+  CM
+  TP
+  TD
+  PE
+  DS
 }
