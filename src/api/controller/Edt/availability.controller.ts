@@ -12,7 +12,7 @@ export class AvailabilityController {
 
     Create = async (req: Request, res: Response) => {
         try {
-            const newAvailability = req.body as Prisma.AvailabilityCreateInput;
+            const newAvailability = req.body as Prisma.AvailabilityUncheckedCreateInput;
             if(!this.enumService.isValidAvailibilityStatus(newAvailability.status)){
                 res.status(400).json({ error: 'EDT-A-C-001', message: "Status not valid" });
             }
@@ -26,11 +26,48 @@ export class AvailabilityController {
                 res.status(200).json({ message: "Availability created successfully" });
             }
             else{
-                res.status(400).json({ error: 'EDT-MT-U-001', message: "Error during creating Availability" });
+                res.status(400).json({ error: 'EDT-A-C-003', message: "Error during creating Availability" });
             }
         }
         catch (error) {
-            res.status(500).json({ error: 'EDT-A-C-002', message: "Internal server error" });
+            res.status(500).json({ error: 'EDT-A-C-004', message: "Internal server error" });
+        }
+    }
+
+    CreateMany = async (req: Request, res: Response) => {
+        try {
+            const newAvailabilityList = req.body as Prisma.AvailabilityUncheckedCreateInput[];
+            
+            newAvailabilityList.forEach(newAvailability => {
+                if(!this.enumService.isValidAvailibilityStatus(newAvailability.status)){
+                    res.status(400).json({ error: 'EDT-A-CM-001', message: "Status not valid" });
+                }
+                if(!this.enumService.isValidDayWeek(newAvailability.day)){
+                    res.status(400).json({ error: 'EDT-A-CM-002', message: "Day of the week not valid" });
+                }
+            });
+
+            const result = await this.availabilityService.CreateMany(newAvailabilityList);
+
+            if(result){
+                res.status(200).json({ message: "Availability list created successfully" });
+            }
+            else{
+                res.status(400).json({ error: 'EDT-A-CM-003', message: "Error during creating Availability" });
+            }
+        }
+        catch (error) {
+            res.status(500).json({ error: 'EDT-A-CM-004', message: "Internal server error" });
+        }
+    }
+
+    GetByUser = async (req: Request, res: Response) =>{
+        try{
+            const id = req.query.userid as string;
+            
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-A-GU-004', message: "Internal server error" });
         }
     }
 }

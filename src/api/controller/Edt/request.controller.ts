@@ -57,7 +57,7 @@ export class RequestController {
             if (result) {
                 if (this.enumService.IsValidated(status)) {
                     let modifTicket: Prisma.Ticket_modificationUncheckedCreateInput;
-                    this.requestService.GetForCreateTicket(id).then((res) => {
+                    await this.requestService.GetForCreateTicket(id).then(async (res) => {
                         modifTicket = {
                             type: "",
                             old_lesson_id: res.old_lesson_id,
@@ -67,22 +67,24 @@ export class RequestController {
                             updated_by_user_id: res.sender_id
                         }
 
+
                     })
-                    const modifTicketCreate = this.modificationTicketService.Create(modifTicket)
+                    const modifTicketCreate = await this.modificationTicketService.Create(modifTicket!)
+
                     if (modifTicketCreate) {
                         res.status(200).json({ message: "Status updated and modificationTicket created successfully" });
                     }
-                    else{
+                    else {
                         res.status(400).json({ error: 'EDT-R-US-002', message: "Error during creating ticket" });
 
                     }
 
                 }
-                else{
+                else {
                     res.status(200).json({ message: "Status updated successfully" });
                 }
 
-                
+
             } else {
                 res.status(400).json({ error: 'EDT-R-US-003', message: "Error during updating ticket status" });
             }
