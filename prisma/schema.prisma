@@ -238,6 +238,7 @@ model Lesson {
   teacher User  @relation(fields: [teacher_id], references: [id_user])
   class   Class @relation(fields: [class_id], references: [id_class])
   module Module @relation(fields: [module_id], references: [id_module])
+
   old_lesson_requests             Request[]             @relation("OldLesson")
   new_lesson_requests             Request[]             @relation("NewLesson")
   old_lesson_ticket_modifications Ticket_modification[] @relation("OldLesson")
@@ -310,7 +311,7 @@ model Module {
   id_module     String @id @default(uuid())
   title         String
   code          String
-  type          String
+  // type          String
   semester      Int
   td_hours      Int
   tp_hours      Int
@@ -908,4 +909,6 @@ enum LessonType {
   CM
   TP
   TD
+  PE
+  DS
 }
