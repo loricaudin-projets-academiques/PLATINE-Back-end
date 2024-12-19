@@ -22,8 +22,8 @@ model User {
   legal_guardian_lastname  String?
   id_group                 String?
 
-  created_date DateTime @default(now())
-  updated_date DateTime @default(now())
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
 
   updated_by_user_id String?
 
@@ -300,7 +300,7 @@ model Ticket_modification {
   type                   String
   old_lesson_id          String
   new_lesson_id          String
-  user_id                String
+  user_id                 String
   status                 status @default(pending)
 
   created_date       DateTime @default(now())
@@ -658,6 +658,7 @@ model Company {
   email            String
   phone            String
   blacklisted Boolean @default(false)
+  blacklisted Boolean @default(false)
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -804,16 +805,15 @@ model User_defense {
   defense Defense @relation(fields: [defense_id], references: [id_defense])
   user    User    @relation(fields: [user_id], references: [id_user])
 
-  created_by User  @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  created_by User  @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Availability {
-  id_availability String              @id @default(uuid())
-  status          Availability_status
-  day             DayWeek
-  hour            String
+  id_availability String @id @default(uuid())
+  status Availability_status
+  day DayWeek
+  hour String
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -822,6 +822,7 @@ model Availability {
 
   created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
 }
 
 model Job {
@@ -943,6 +944,8 @@ model User_role {
   @@id([role_id, user_id])
 }
 
+
+
 //Enum
 
 enum Event_type {
@@ -994,11 +997,11 @@ enum Availability_status {
 
 enum DayWeek {
   Monday
-  Tuesday
-  Wednesday
-  Thursday
-  Friday
-  Saturday
+  Tuesday 
+  Wednesday 
+  Thursday 
+  Friday 
+  Saturday 
   Sunday
 }
 
