@@ -3,9 +3,7 @@ import prisma from "@/libs/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-
-dotenv.config();
-
+import { Response, Request } from "express";
 
 export class AuthService {
     async Register(create: Prisma.UserUncheckedCreateInput) {
@@ -79,9 +77,8 @@ export class AuthService {
         });
     }
 
-    async Login(identifierOrEmail: string, password:string): Promise<{
+    async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
         accessToken: string;
-        refreshToken: string;
     }> {
 
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
@@ -130,10 +127,50 @@ export class AuthService {
             }
         })
 
+        res.cookie("refreshToken", refreshToken, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+        })
+
 
         return {
             accessToken,
-            refreshToken,
+        }
+    }
+
+    async refreshTokenFromCookie(req: Request): Promise<{ accessToken: string }> {
+        const { refreshToken } = req.cookies;
+
+        if (!refreshToken) {
+            throw new Error("No refresh token provided");
+        }
+
+        try {
+            const decodedToken = jwt.verify(refreshToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
+            const user = await prisma.user.findUnique({
+                where: {
+                    id_user: decodedToken.userId,
+                }
+            });
+
+            if (!user || user.refresh_token !== refreshToken) {
+                throw new Error("Invalid refresh token");
+            }
+
+            const newAccessToken = jwt.sign({
+                userId: user.id_user,
+                email: user.univ_email,
+            }, process.env.PLATINE_API_KEY || "secret", {
+                expiresIn: "1h"
+            });
+
+            return {
+                accessToken: newAccessToken
+            }
+        } catch (error) {
+            throw new Error("Invalid or expired refresh token");
         }
     }
 
@@ -171,6 +208,8 @@ export class AuthService {
             throw new Error("Invalid or expired refresh token");
         }
     }
+
+    
 
 
 
