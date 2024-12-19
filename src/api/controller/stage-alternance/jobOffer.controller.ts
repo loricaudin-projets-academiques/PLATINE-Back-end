@@ -50,7 +50,7 @@ export class JobOfferController {
 
             res.status(201).json({ message: "Offer created !" });
         } catch (error) {
-            console.error("Error while creating offer : " + error);
+            console.error("Error while creating offer " + error);
             res.status(500).json({ error: error });
         }
 
