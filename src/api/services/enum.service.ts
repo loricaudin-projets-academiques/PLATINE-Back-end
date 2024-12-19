@@ -1,4 +1,4 @@
-import { status } from "@prisma/client";
+import { Availability_status, status } from "@prisma/client";
 
 
 export class EnumService {
@@ -71,6 +71,25 @@ export class EnumService {
             }
         }
         catch{
+            return false;
+        }
+    }
+
+    getAvailibilityStatus(): Availability_status[]{
+        try{
+            return Object.values(Availability_status)
+        }
+        catch(error){
+            return []
+        }
+    }
+
+    isValidAvailibilitystatus(stat: string): boolean{
+        try {
+            return this.getAvailibilityStatus().includes(stat as Availability_status);
+        } catch (error) {
+            // logger.error('Failed to validate room type', { error });
+            //todo ajout log erreur
             return false;
         }
     }

@@ -19,7 +19,15 @@ export class CompanyService {
         return await prisma.company.findUnique({
             where: { id_company: id },
             include: {
-                company_admin: true,
+                company_admin: {
+                    select: {
+                        identifier: true,
+                        id_user: true,
+                        univ_email: true,
+                        first_name: true,
+                        last_name: true,
+                    }
+                },
                 job_offers: true,
                 jobs: true
             }
@@ -98,6 +106,37 @@ export class CompanyService {
                 job_offers: true
             }
         })
+    }
+    async blackListCompany(id: string): Promise<boolean>{
+        if (!checkStringNotEmpty(id)) return false
+        try {
+            await prisma.company.update({
+                where: { id_company: id },
+                data: {
+                    blacklisted: true
+                }
+            })
+            return true
+        } catch (error) {
+            logger.error('Failed to update company', { error })
+            return false
+        }
+    }
+
+    async unblackListCompany(id: string): Promise<boolean>{
+        if (!checkStringNotEmpty(id)) return false
+        try {
+            await prisma.company.update({
+                where: { id_company: id },
+                data: {
+                    blacklisted: false
+                }
+            })
+            return true
+        } catch (error) {
+            logger.error('Failed to update company', { error })
+            return false
+        }
     }
 }
 

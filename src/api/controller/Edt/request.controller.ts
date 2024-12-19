@@ -57,7 +57,7 @@ export class RequestController {
             if (result) {
                 if (this.enumService.IsValidated(status)) {
                     let modifTicket: Prisma.Ticket_modificationUncheckedCreateInput;
-                    this.requestService.GetForCreateTicket(id).then((res) => {
+                    await this.requestService.GetForCreateTicket(id).then((res) => {
                         modifTicket = {
                             type: "",
                             old_lesson_id: res.old_lesson_id,
@@ -68,7 +68,7 @@ export class RequestController {
                         }
 
                     })
-                    const modifTicketCreate = this.modificationTicketService.Create(modifTicket)
+                    const modifTicketCreate = this.modificationTicketService.Create(modifTicket!)
                     if (modifTicketCreate) {
                         res.status(200).json({ message: "Status updated and modificationTicket created successfully" });
                     }

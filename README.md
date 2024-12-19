@@ -73,5 +73,5 @@ docker compose exec api npx prisma migrate dev
 ### Apply a migration
 
 ```bash
-docker-compose exec api npx prisma migrate deploy
+docker compose exec api npx prisma migrate deploy
 ```
