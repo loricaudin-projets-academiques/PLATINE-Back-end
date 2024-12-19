@@ -21,7 +21,7 @@ export class CandidateInfoService {
         })
     }
 
-    async create(candidateInfo: Prisma.Candidate_infoCreateInput): Promise<boolean> {
+    async create(candidateInfo: Prisma.Candidate_infoUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.candidate_info.create({ data: candidateInfo })
             logger.info('Candidate info created successfully')
