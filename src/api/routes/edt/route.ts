@@ -6,6 +6,9 @@ import { ModificationTicketController } from "@/api/controller/Edt/modificationT
 import { RequestService } from "@/api/services/edt/request.service";
 import { RequestController } from "@/api/controller/Edt/request.controller";
 import { createRequestRouteur } from "./request/route";
+import { AvailabilityService } from "@/api/services/edt/availability.service";
+import { AvailabilityController } from "@/api/controller/Edt/availability.controller";
+import { createAvailabilityRouteur } from "./availability/route";
 
 
 const router = express.Router();
@@ -13,11 +16,13 @@ const router = express.Router();
 const enumService = new EnumService()
 const modificationTicketService = new ModificationTicketService()
 const requestService = new RequestService()
+const availabilityService = new AvailabilityService()
 
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService)
 const requestController = new RequestController(requestService, modificationTicketService, enumService)
+const availabilityController = new AvailabilityController(availabilityService, enumService);
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController))
 router.use("/request", createRequestRouteur(requestController))
-
+router.use("/availability", createAvailabilityRouteur(availabilityController))
 export default router;
