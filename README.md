@@ -56,7 +56,7 @@ Interact with DB:
 
 ```bash
 docker compose exec api npx prisma db push
-```
+`
 
 ### Prisma studio - Manage data
 
@@ -73,5 +73,5 @@ docker compose exec api npx prisma migrate dev
 ### Apply a migration
 
 ```bash
-docker-compose exec api npx prisma migrate deploy
+docker compose exec api npx prisma migrate deploy
 ```

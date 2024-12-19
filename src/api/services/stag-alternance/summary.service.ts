@@ -3,7 +3,7 @@ import { Prisma, Summary } from "@prisma/client"
 import logger from "@/utils/logger"
 
 export class SummaryService {
-    async create(summary: Prisma.SummaryCreateInput): Promise<boolean> {
+    async create(summary: Prisma.SummaryUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.summary.create({ data: summary })
             return true

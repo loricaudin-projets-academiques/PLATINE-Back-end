@@ -4,12 +4,30 @@ import { Prisma, Company } from "@prisma/client"
 import logger from "@/utils/logger"
 
 export class CompanyService {
+
+    async findAll(): Promise<Company[]> {
+        return await prisma.company.findMany({
+            include: {
+                job_offers: true,
+                jobs: true
+            }
+        })
+    }
+
     async findById(id: string): Promise<Company | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.company.findUnique({
             where: { id_company: id },
             include: {
-                company_admin: true,
+                company_admin: {
+                    select: {
+                        identifier: true,
+                        id_user: true,
+                        univ_email: true,
+                        first_name: true,
+                        last_name: true,
+                    }
+                },
                 job_offers: true,
                 jobs: true
             }
@@ -27,7 +45,7 @@ export class CompanyService {
         })
     }
 
-    async create(company: Prisma.CompanyCreateInput): Promise<boolean> {
+    async create(company: Prisma.CompanyUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.company.create({ data: company })
             logger.info('Company created successfully')

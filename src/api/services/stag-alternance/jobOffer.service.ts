@@ -4,14 +4,21 @@ import { Prisma, Job_offer, Offer_type } from "@prisma/client"
 import logger from "@/utils/logger"
 
 export class JobOfferService {
+
+    async findAll(): Promise<Job_offer[]> {
+        return await prisma.job_offer.findMany({
+            include: {
+                company: true,
+            }
+        })
+    }
+
     async findById(id: string): Promise<Job_offer | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.job_offer.findUnique({
             where: { id_job_offer: id },
             include: {
                 company: true,
-                applications: true,
-                jobs: true
             }
         })
     }
@@ -27,12 +34,13 @@ export class JobOfferService {
         })
     }
 
-    async create(jobOffer: Prisma.Job_offerCreateInput): Promise<boolean> {
+    async create(jobOffer: Prisma.Job_offerUncheckedCreateInput): Promise<boolean> {
         try {
             await prisma.job_offer.create({ data: jobOffer })
             logger.info('Job offer created successfully')
             return true
         } catch (error) {
+            console.log("error", error)
             logger.error('Failed to create job offer', { error })
             return false
         }
