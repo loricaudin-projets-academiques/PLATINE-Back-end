@@ -19,6 +19,12 @@ CREATE TYPE "status" AS ENUM ('refused', 'validated', 'pending');
 -- CreateEnum
 CREATE TYPE "Defense_user_type" AS ENUM ('judge', 'student', 'tutor');
 
+-- CreateEnum
+CREATE TYPE "Availability_status" AS ENUM ('available', 'lowUnavailable', 'hightUnavailable');
+
+-- CreateEnum
+CREATE TYPE "DayWeek" AS ENUM ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
+
 -- CreateTable
 CREATE TABLE "User" (
     "id_user" TEXT NOT NULL,
@@ -33,10 +39,10 @@ CREATE TABLE "User" (
     "legal_guardian_phone" TEXT,
     "legal_guardian_firstname" TEXT,
     "legal_guardian_lastname" TEXT,
-    "id_group" TEXT NOT NULL,
+    "id_group" TEXT,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id_user")
 );
@@ -48,7 +54,7 @@ CREATE TABLE "Role" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Role_pkey" PRIMARY KEY ("id_role")
 );
@@ -61,7 +67,7 @@ CREATE TABLE "Access" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Access_pkey" PRIMARY KEY ("id_access")
 );
@@ -75,7 +81,7 @@ CREATE TABLE "Group" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Group_pkey" PRIMARY KEY ("id_group")
 );
@@ -88,7 +94,7 @@ CREATE TABLE "Class" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Class_pkey" PRIMARY KEY ("id_class")
 );
@@ -101,7 +107,7 @@ CREATE TABLE "Semester" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Semester_pkey" PRIMARY KEY ("id_semester")
 );
@@ -118,7 +124,7 @@ CREATE TABLE "Lesson" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Lesson_pkey" PRIMARY KEY ("id_lesson")
 );
@@ -135,7 +141,7 @@ CREATE TABLE "Request" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Request_pkey" PRIMARY KEY ("id_request")
 );
@@ -151,7 +157,7 @@ CREATE TABLE "Ticket_modification" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Ticket_modification_pkey" PRIMARY KEY ("id_ticket_modification")
 );
@@ -164,7 +170,7 @@ CREATE TABLE "Curriculum" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Curriculum_pkey" PRIMARY KEY ("id_curriculum")
 );
@@ -185,7 +191,7 @@ CREATE TABLE "Module" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Module_pkey" PRIMARY KEY ("id_module")
 );
@@ -198,7 +204,7 @@ CREATE TABLE "Skill" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Skill_pkey" PRIMARY KEY ("id_skill")
 );
@@ -212,7 +218,7 @@ CREATE TABLE "Evaluation" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Evaluation_pkey" PRIMARY KEY ("id_evaluation")
 );
@@ -226,7 +232,7 @@ CREATE TABLE "Grade" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Grade_pkey" PRIMARY KEY ("id_grade")
 );
@@ -243,7 +249,7 @@ CREATE TABLE "Extension_request" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Extension_request_pkey" PRIMARY KEY ("id_extension_request")
 );
@@ -259,7 +265,7 @@ CREATE TABLE "Late_arrival" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Late_arrival_pkey" PRIMARY KEY ("id_late_arrival")
 );
@@ -275,7 +281,7 @@ CREATE TABLE "Absence" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Absence_pkey" PRIMARY KEY ("id_absence")
 );
@@ -290,7 +296,7 @@ CREATE TABLE "Justification" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Justification_pkey" PRIMARY KEY ("id_justification")
 );
@@ -308,7 +314,7 @@ CREATE TABLE "Mail" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Mail_pkey" PRIMARY KEY ("id_mail")
 );
@@ -321,7 +327,7 @@ CREATE TABLE "Mail_receiver" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Mail_receiver_pkey" PRIMARY KEY ("id_mail_receiver")
 );
@@ -333,7 +339,7 @@ CREATE TABLE "Event" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Event_pkey" PRIMARY KEY ("id_event")
 );
@@ -346,7 +352,7 @@ CREATE TABLE "Mail_receiver_interaction" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Mail_receiver_interaction_pkey" PRIMARY KEY ("id_mail_receiver_interaction")
 );
@@ -358,7 +364,7 @@ CREATE TABLE "Summary" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Summary_pkey" PRIMARY KEY ("id_summary")
 );
@@ -372,7 +378,7 @@ CREATE TABLE "Notification" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Notification_pkey" PRIMARY KEY ("id_notification")
 );
@@ -389,7 +395,7 @@ CREATE TABLE "Company" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Company_pkey" PRIMARY KEY ("id_company")
 );
@@ -403,7 +409,7 @@ CREATE TABLE "Tutor" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Tutor_pkey" PRIMARY KEY ("id_tutor")
 );
@@ -420,7 +426,7 @@ CREATE TABLE "Application" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Application_pkey" PRIMARY KEY ("id_application")
 );
@@ -433,7 +439,7 @@ CREATE TABLE "Candidate_info" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Candidate_info_pkey" PRIMARY KEY ("id_candidate_info")
 );
@@ -453,7 +459,7 @@ CREATE TABLE "Job_offer" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Job_offer_pkey" PRIMARY KEY ("id_job_offer")
 );
@@ -468,7 +474,7 @@ CREATE TABLE "Defense" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Defense_pkey" PRIMARY KEY ("id_defense")
 );
@@ -482,9 +488,23 @@ CREATE TABLE "User_defense" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "User_defense_pkey" PRIMARY KEY ("id_user_defense")
+);
+
+-- CreateTable
+CREATE TABLE "Availability" (
+    "id_availability" TEXT NOT NULL,
+    "status" "Availability_status" NOT NULL,
+    "day" "DayWeek" NOT NULL,
+    "hour" TEXT NOT NULL,
+    "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "created_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT NOT NULL,
+
+    CONSTRAINT "Availability_pkey" PRIMARY KEY ("id_availability")
 );
 
 -- CreateTable
@@ -499,7 +519,7 @@ CREATE TABLE "Job" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Job_pkey" PRIMARY KEY ("user_id","company_id","job_offer_id","tutor_id")
 );
@@ -515,7 +535,7 @@ CREATE TABLE "User_module" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "User_module_pkey" PRIMARY KEY ("user_id","module_id")
 );
@@ -528,7 +548,7 @@ CREATE TABLE "Module_skill" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Module_skill_pkey" PRIMARY KEY ("module_id","skill_id")
 );
@@ -540,7 +560,7 @@ CREATE TABLE "User_access" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "User_access_pkey" PRIMARY KEY ("access_id","user_id")
 );
@@ -552,7 +572,7 @@ CREATE TABLE "Role_access" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "Role_access_pkey" PRIMARY KEY ("access_id","role_id")
 );
@@ -564,7 +584,7 @@ CREATE TABLE "User_role" (
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
 
     CONSTRAINT "User_role_pkey" PRIMARY KEY ("role_id","user_id")
 );
@@ -576,28 +596,28 @@ CREATE UNIQUE INDEX "User_identifier_key" ON "User"("identifier");
 CREATE UNIQUE INDEX "Job_id_job_key" ON "Job"("id_job");
 
 -- AddForeignKey
-ALTER TABLE "User" ADD CONSTRAINT "User_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "User" ADD CONSTRAINT "User_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "User" ADD CONSTRAINT "User_id_group_fkey" FOREIGN KEY ("id_group") REFERENCES "Group"("id_group") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "User" ADD CONSTRAINT "User_id_group_fkey" FOREIGN KEY ("id_group") REFERENCES "Group"("id_group") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Role" ADD CONSTRAINT "Role_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Role" ADD CONSTRAINT "Role_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Role" ADD CONSTRAINT "Role_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Access" ADD CONSTRAINT "Access_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Access" ADD CONSTRAINT "Access_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Access" ADD CONSTRAINT "Access_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Group" ADD CONSTRAINT "Group_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Group" ADD CONSTRAINT "Group_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Group" ADD CONSTRAINT "Group_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Group" ADD CONSTRAINT "Group_parent_group_id_fkey" FOREIGN KEY ("parent_group_id") REFERENCES "Group"("id_group") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -609,7 +629,7 @@ ALTER TABLE "Group" ADD CONSTRAINT "Group_class_id_fkey" FOREIGN KEY ("class_id"
 ALTER TABLE "Class" ADD CONSTRAINT "Class_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Class" ADD CONSTRAINT "Class_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Class" ADD CONSTRAINT "Class_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Class" ADD CONSTRAINT "Class_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id_semester") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -618,13 +638,13 @@ ALTER TABLE "Class" ADD CONSTRAINT "Class_semester_id_fkey" FOREIGN KEY ("semest
 ALTER TABLE "Semester" ADD CONSTRAINT "Semester_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Semester" ADD CONSTRAINT "Semester_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Semester" ADD CONSTRAINT "Semester_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -648,7 +668,7 @@ ALTER TABLE "Request" ADD CONSTRAINT "Request_new_lesson_id_fkey" FOREIGN KEY ("
 ALTER TABLE "Request" ADD CONSTRAINT "Request_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Request" ADD CONSTRAINT "Request_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Request" ADD CONSTRAINT "Request_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Ticket_modification" ADD CONSTRAINT "Ticket_modification_old_lesson_id_fkey" FOREIGN KEY ("old_lesson_id") REFERENCES "Lesson"("id_lesson") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -663,13 +683,13 @@ ALTER TABLE "Ticket_modification" ADD CONSTRAINT "Ticket_modification_user_id_fk
 ALTER TABLE "Ticket_modification" ADD CONSTRAINT "Ticket_modification_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Ticket_modification" ADD CONSTRAINT "Ticket_modification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Ticket_modification" ADD CONSTRAINT "Ticket_modification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Curriculum" ADD CONSTRAINT "Curriculum_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Curriculum" ADD CONSTRAINT "Curriculum_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Curriculum" ADD CONSTRAINT "Curriculum_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Module" ADD CONSTRAINT "Module_curriculum_id_fkey" FOREIGN KEY ("curriculum_id") REFERENCES "Curriculum"("id_curriculum") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -678,13 +698,13 @@ ALTER TABLE "Module" ADD CONSTRAINT "Module_curriculum_id_fkey" FOREIGN KEY ("cu
 ALTER TABLE "Module" ADD CONSTRAINT "Module_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Module" ADD CONSTRAINT "Module_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Module" ADD CONSTRAINT "Module_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Skill" ADD CONSTRAINT "Skill_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Skill" ADD CONSTRAINT "Skill_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Skill" ADD CONSTRAINT "Skill_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Evaluation" ADD CONSTRAINT "Evaluation_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id_module") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -693,7 +713,7 @@ ALTER TABLE "Evaluation" ADD CONSTRAINT "Evaluation_module_id_fkey" FOREIGN KEY 
 ALTER TABLE "Evaluation" ADD CONSTRAINT "Evaluation_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Evaluation" ADD CONSTRAINT "Evaluation_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Evaluation" ADD CONSTRAINT "Evaluation_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Grade" ADD CONSTRAINT "Grade_evaluation_id_fkey" FOREIGN KEY ("evaluation_id") REFERENCES "Evaluation"("id_evaluation") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -708,7 +728,7 @@ ALTER TABLE "Grade" ADD CONSTRAINT "Grade_teacher_id_fkey" FOREIGN KEY ("teacher
 ALTER TABLE "Grade" ADD CONSTRAINT "Grade_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Grade" ADD CONSTRAINT "Grade_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Grade" ADD CONSTRAINT "Grade_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Extension_request" ADD CONSTRAINT "Extension_request_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -720,7 +740,7 @@ ALTER TABLE "Extension_request" ADD CONSTRAINT "Extension_request_evaluation_id_
 ALTER TABLE "Extension_request" ADD CONSTRAINT "Extension_request_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Extension_request" ADD CONSTRAINT "Extension_request_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Extension_request" ADD CONSTRAINT "Extension_request_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Late_arrival" ADD CONSTRAINT "Late_arrival_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -732,7 +752,7 @@ ALTER TABLE "Late_arrival" ADD CONSTRAINT "Late_arrival_lesson_id_fkey" FOREIGN 
 ALTER TABLE "Late_arrival" ADD CONSTRAINT "Late_arrival_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Late_arrival" ADD CONSTRAINT "Late_arrival_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Late_arrival" ADD CONSTRAINT "Late_arrival_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Absence" ADD CONSTRAINT "Absence_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -744,7 +764,7 @@ ALTER TABLE "Absence" ADD CONSTRAINT "Absence_lesson_id_fkey" FOREIGN KEY ("less
 ALTER TABLE "Absence" ADD CONSTRAINT "Absence_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Absence" ADD CONSTRAINT "Absence_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Absence" ADD CONSTRAINT "Absence_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Justification" ADD CONSTRAINT "Justification_student_id_fkey" FOREIGN KEY ("student_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -756,7 +776,7 @@ ALTER TABLE "Justification" ADD CONSTRAINT "Justification_absence_id_fkey" FOREI
 ALTER TABLE "Justification" ADD CONSTRAINT "Justification_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Justification" ADD CONSTRAINT "Justification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Justification" ADD CONSTRAINT "Justification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Mail" ADD CONSTRAINT "Mail_sender_id_fkey" FOREIGN KEY ("sender_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -774,7 +794,7 @@ ALTER TABLE "Mail" ADD CONSTRAINT "Mail_event_id_fkey" FOREIGN KEY ("event_id") 
 ALTER TABLE "Mail" ADD CONSTRAINT "Mail_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Mail" ADD CONSTRAINT "Mail_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Mail" ADD CONSTRAINT "Mail_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Mail_receiver" ADD CONSTRAINT "Mail_receiver_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -786,13 +806,13 @@ ALTER TABLE "Mail_receiver" ADD CONSTRAINT "Mail_receiver_mail_id_fkey" FOREIGN 
 ALTER TABLE "Mail_receiver" ADD CONSTRAINT "Mail_receiver_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Mail_receiver" ADD CONSTRAINT "Mail_receiver_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Mail_receiver" ADD CONSTRAINT "Mail_receiver_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Event" ADD CONSTRAINT "Event_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Event" ADD CONSTRAINT "Event_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Event" ADD CONSTRAINT "Event_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Mail_receiver_interaction" ADD CONSTRAINT "Mail_receiver_interaction_mail_receiver_id_fkey" FOREIGN KEY ("mail_receiver_id") REFERENCES "Mail_receiver"("id_mail_receiver") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -801,7 +821,7 @@ ALTER TABLE "Mail_receiver_interaction" ADD CONSTRAINT "Mail_receiver_interactio
 ALTER TABLE "Mail_receiver_interaction" ADD CONSTRAINT "Mail_receiver_interaction_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Mail_receiver_interaction" ADD CONSTRAINT "Mail_receiver_interaction_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Mail_receiver_interaction" ADD CONSTRAINT "Mail_receiver_interaction_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Summary" ADD CONSTRAINT "Summary_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id_semester") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -810,7 +830,7 @@ ALTER TABLE "Summary" ADD CONSTRAINT "Summary_semester_id_fkey" FOREIGN KEY ("se
 ALTER TABLE "Summary" ADD CONSTRAINT "Summary_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Summary" ADD CONSTRAINT "Summary_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Summary" ADD CONSTRAINT "Summary_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Notification" ADD CONSTRAINT "Notification_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -819,7 +839,7 @@ ALTER TABLE "Notification" ADD CONSTRAINT "Notification_user_id_fkey" FOREIGN KE
 ALTER TABLE "Notification" ADD CONSTRAINT "Notification_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Notification" ADD CONSTRAINT "Notification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Notification" ADD CONSTRAINT "Notification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Company" ADD CONSTRAINT "Company_company_admin_id_fkey" FOREIGN KEY ("company_admin_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -828,7 +848,7 @@ ALTER TABLE "Company" ADD CONSTRAINT "Company_company_admin_id_fkey" FOREIGN KEY
 ALTER TABLE "Company" ADD CONSTRAINT "Company_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Company" ADD CONSTRAINT "Company_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Company" ADD CONSTRAINT "Company_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Tutor" ADD CONSTRAINT "Tutor_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -837,7 +857,7 @@ ALTER TABLE "Tutor" ADD CONSTRAINT "Tutor_user_id_fkey" FOREIGN KEY ("user_id") 
 ALTER TABLE "Tutor" ADD CONSTRAINT "Tutor_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Tutor" ADD CONSTRAINT "Tutor_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Tutor" ADD CONSTRAINT "Tutor_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Application" ADD CONSTRAINT "Application_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -849,7 +869,7 @@ ALTER TABLE "Application" ADD CONSTRAINT "Application_job_offer_id_fkey" FOREIGN
 ALTER TABLE "Application" ADD CONSTRAINT "Application_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Application" ADD CONSTRAINT "Application_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Application" ADD CONSTRAINT "Application_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Candidate_info" ADD CONSTRAINT "Candidate_info_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -858,7 +878,7 @@ ALTER TABLE "Candidate_info" ADD CONSTRAINT "Candidate_info_user_id_fkey" FOREIG
 ALTER TABLE "Candidate_info" ADD CONSTRAINT "Candidate_info_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Candidate_info" ADD CONSTRAINT "Candidate_info_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Candidate_info" ADD CONSTRAINT "Candidate_info_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_company_id_fkey" FOREIGN KEY ("company_id") REFERENCES "Company"("id_company") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -867,7 +887,7 @@ ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_company_id_fkey" FOREIGN KEY (
 ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Defense" ADD CONSTRAINT "Defense_job_id_fkey" FOREIGN KEY ("job_id") REFERENCES "Job"("id_job") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -876,7 +896,7 @@ ALTER TABLE "Defense" ADD CONSTRAINT "Defense_job_id_fkey" FOREIGN KEY ("job_id"
 ALTER TABLE "Defense" ADD CONSTRAINT "Defense_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Defense" ADD CONSTRAINT "Defense_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Defense" ADD CONSTRAINT "Defense_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_defense_id_fkey" FOREIGN KEY ("defense_id") REFERENCES "Defense"("id_defense") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -888,7 +908,13 @@ ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_user_id_fkey" FOREIGN KE
 ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Availability" ADD CONSTRAINT "Availability_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Availability" ADD CONSTRAINT "Availability_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Job" ADD CONSTRAINT "Job_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -906,7 +932,7 @@ ALTER TABLE "Job" ADD CONSTRAINT "Job_tutor_id_fkey" FOREIGN KEY ("tutor_id") RE
 ALTER TABLE "Job" ADD CONSTRAINT "Job_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Job" ADD CONSTRAINT "Job_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Job" ADD CONSTRAINT "Job_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "User_module" ADD CONSTRAINT "User_module_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -918,7 +944,7 @@ ALTER TABLE "User_module" ADD CONSTRAINT "User_module_module_id_fkey" FOREIGN KE
 ALTER TABLE "User_module" ADD CONSTRAINT "User_module_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "User_module" ADD CONSTRAINT "User_module_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "User_module" ADD CONSTRAINT "User_module_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Module_skill" ADD CONSTRAINT "Module_skill_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id_module") ON DELETE RESTRICT ON UPDATE CASCADE;
