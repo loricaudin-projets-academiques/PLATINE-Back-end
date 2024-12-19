@@ -244,6 +244,7 @@ model Lesson {
   class_id   String
   module_id  String
   type LessonType
+  type LessonType
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -259,7 +260,6 @@ model Lesson {
   teacher User  @relation(fields: [teacher_id], references: [id_user])
   class   Class @relation(fields: [class_id], references: [id_class])
   module Module @relation(fields: [module_id], references: [id_module])
-
   old_lesson_requests             Request[]             @relation("OldLesson")
   new_lesson_requests             Request[]             @relation("NewLesson")
   old_lesson_ticket_modifications Ticket_modification[] @relation("OldLesson")
@@ -363,6 +363,8 @@ model Module {
 
   created_by User  @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+  Lesson Lesson[]
 }
 
 model Skill {
@@ -805,6 +807,23 @@ model User_defense {
   updated_by User? @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
+model Availability {
+  id_availability String @id @default(uuid())
+  status Availability_status
+  priority Int?
+  day DayWeek
+  hour String
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+}
+
 model Job {
   id_job       String   @unique @default(uuid())
   user_id      String
@@ -981,4 +1000,10 @@ enum DayWeek {
   Friday 
   Saturday 
   Sunday
+}
+
+enum LessonType {
+  CM
+  TP
+  TD
 }

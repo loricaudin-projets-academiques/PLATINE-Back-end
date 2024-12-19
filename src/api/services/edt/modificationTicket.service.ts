@@ -104,9 +104,17 @@ export class ModificationTicketService {
                             room: true,
                             start_date: true,
                             end_date: true,
+                            teacher: {
+                                select:{
+                                    id_user: true,
+                                    first_name: true,
+                                    last_name: true 
+                                }
+                            },
                             class:{
                                 select:{
                                     id_class: true,
+
                                     groups: {
                                         select:{
                                             group_name: true
@@ -128,6 +136,13 @@ export class ModificationTicketService {
                             start_date: true,
                             end_date: true,
                             room: true,
+                            teacher: {
+                                select:{
+                                    id_user: true,
+                                    first_name: true,
+                                    last_name: true 
+                                }
+                            },
                             class:{
                                 select:{
                                     id_class: true,
