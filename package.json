@@ -17,7 +17,6 @@
         "start": "node .build/src/server.js",
         "test": "jest --coverage --detectOpenHandles --passWithNoTests",
         "prisma:seed": "npx tsx ./scripts/seed.ts",
-        "prisma:clear": "npx tsx ./scripts/clear.ts",
         "prisma:generate": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma",
         "build:full": "prisma db push && npm run db:migrate && npm run build",
         "prisma:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
