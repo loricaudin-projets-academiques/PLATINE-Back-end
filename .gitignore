@@ -13,4 +13,5 @@ package-lock.json
 # Intellij
 .idea
 
+prisma/generated
 prisma/generated/*
