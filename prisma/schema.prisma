@@ -734,7 +734,7 @@ model Job {
   id_job       String   @unique @default(uuid())
   user_id      String
   company_id   String
-  job_offer_id String
+  job_offer_id String?
   tutor_id     String
   start_date   DateTime
   end_date     DateTime
@@ -746,14 +746,14 @@ model Job {
 
   user      User      @relation(fields: [user_id], references: [id_user])
   company   Company   @relation(fields: [company_id], references: [id_company])
-  job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
+  job_offer Job_offer? @relation(fields: [job_offer_id], references: [id_job_offer])
   tutor     Tutor     @relation(fields: [tutor_id], references: [id_tutor])
   defenses  Defense[]
 
   created_by User  @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-  @@id([user_id, company_id, job_offer_id, tutor_id])
+  @@id([user_id, company_id, tutor_id])
 }
 
 model User_module {

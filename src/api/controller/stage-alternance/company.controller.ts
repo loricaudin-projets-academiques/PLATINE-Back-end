@@ -20,6 +20,12 @@ export class CompanyController {
     }
 
     blacklist = async (req: Request, res: Response) => {
-        
+        const { id } = req.params
+        const blacklisted = await this.companyService.blackListCompany(id)
+        if(!blacklisted){
+            res.status(400).json({error: 'Cannot blacklist'})
+            return
+        }
+        res.status(200).json({success: true})
     }
 }
