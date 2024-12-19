@@ -125,6 +125,8 @@ model User {
   user_defense         User_defense[]
 
   updated_users User[] @relation("UpdatedBy")
+
+  Availability Availability[]
 }
 
 model Role {
@@ -723,7 +725,10 @@ model Availability {
   status Availability_status
   priority Int?
   day DayWeek
-  hour String
+  start_hour   DateTime
+  end_hour     DateTime
+  user_id String
+
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -732,6 +737,7 @@ model Availability {
 
   created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  user User       @relation(fields: [user_id], references: [id_user])
 
 }
 
