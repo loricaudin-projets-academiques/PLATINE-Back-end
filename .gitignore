@@ -14,3 +14,4 @@ package-lock.json
 
 prisma/generated/*
 prisma/migrations/migration_lock.toml
+prisma/migrations/migration_lock.toml
