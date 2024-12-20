@@ -6,6 +6,12 @@ export class UserService {
         
         const users: User[] = await prisma.user.findMany({});
 
+        for(let user of users) {
+            user.password = ""
+        }
+
         return users;
     }
+
+    
 }
