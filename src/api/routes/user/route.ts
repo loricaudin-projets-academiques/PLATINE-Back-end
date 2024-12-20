@@ -1,10 +1,10 @@
 
-import { UserController } from "@/api/controller/user/user.controler";
+import { RoleController } from "@/api/controller/user/role.controler";
 import { Router } from "express";
 
-export const createUserRouter = (userController: UserController) => {
+export const createUserRouter = (userController: RoleController) => {
     const router = Router();
 
-    //router.get("/login", authController.Login)
+    router.post("/createrole", userController.CreateRole);
     return router
 }

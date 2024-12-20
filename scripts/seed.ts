@@ -12,6 +12,7 @@ import logger from "@/utils/logger";
 import { Defense_user_type, Offer_type, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
+import { RoleService } from "@/api/services/user/role.service";
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -27,6 +28,7 @@ async function seed() {
     const defenseService = new DefenseService();
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
+    const roleService=new RoleService();
 
     try {
         logger.info("Starting seed process...");
@@ -272,6 +274,16 @@ async function seed() {
             updated_by_user_id: adminUser.id_user
         };
         await summaryService.create(summaryData);
+
+        // Create summary
+        logger.info("Creating access...");
+        const accessData = {
+            access_name: "edtAdmin",
+            description:"tu tournes",
+            created_by_user_id:adminUser.id_user,
+            updated_by_user_id:adminUser.id_user
+        };
+        await accessService.create(accessData);
 
         logger.success("Seed completed successfully!");
     } catch (error) {
