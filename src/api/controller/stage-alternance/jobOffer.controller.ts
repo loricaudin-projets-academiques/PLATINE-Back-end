@@ -21,7 +21,7 @@ export class JobOfferController {
         res.status(200).json(jobOfferFound)
     }
 
-    setOffer = async (req: Request, res: Response) => {
+    addOffer = async (req: Request, res: Response) => {
         try {
             const model = JobOfferSchema.parse(req.body) as Prisma.Job_offerUncheckedCreateInput;
             const result = await this.jobOfferService.create(model)
