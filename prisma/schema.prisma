@@ -663,12 +663,12 @@ model Job_offer {
   id_job_offer String     @id @default(uuid())
   company_id   String
   name         String
-  description  String
-  address      String
-  status       String
+  description  String?
+  address      String?
+  status       Job_Offer_Status @default(open)
   type         Offer_type
-  start_date   DateTime
-  end_date     DateTime
+  start_date   DateTime?
+  end_date     DateTime?
   tags         String[]
 
   created_date       DateTime @default(now())
@@ -676,7 +676,7 @@ model Job_offer {
   created_by_user_id String
   updated_by_user_id String?
 
-  company      Company       @relation(fields: [company_id], references: [id_company])
+  company      Company?       @relation(fields: [company_id], references: [id_company])
   applications Application[]
   jobs         Job[]
 
@@ -747,7 +747,7 @@ model Job {
   id_job       String   @unique @default(uuid())
   user_id      String
   company_id   String
-  job_offer_id String?
+  job_offer_id String
   tutor_id     String
   start_date   DateTime
   end_date     DateTime
@@ -853,6 +853,11 @@ model User_role {
 }
 
 //Enum
+
+enum Job_Offer_Status {
+  open
+  close
+}
 
 enum Event_type {
   registration

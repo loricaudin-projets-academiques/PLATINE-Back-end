@@ -42,7 +42,7 @@ export const JobOfferSchema = z.object({
 export const JobSchema = z.object({
     user_id: z.string().nonempty("User ID is required"),
     company_id: z.string().nonempty("Company ID is required"),
-    job_offer_id: z.string().nonempty("Job Offer ID is required"),
+    job_offer_id: z.string().optional(),
     tutor_id: z.string().nonempty("Tutor ID is required"),
     start_date: z
         .string()

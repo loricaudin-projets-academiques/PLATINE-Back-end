@@ -1,12 +1,13 @@
 import { JobService } from "@/api/services/stag-alternance/job.service";
 import { JobSchema } from "@/types/stag-alt/job.shema";
+import { CreateJobRequest } from "@/types/stag-alt/job.types";
 import { Job, Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 
 export class JobController {
     constructor(private jobService: JobService) { }
 
-    addJob = async (req: Request, res: Response) => {
+    addJob = async (req: Request<{}, {}, CreateJobRequest>, res: Response) => {
 
         try {
             const job = JobSchema.parse(req.body);

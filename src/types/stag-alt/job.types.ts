@@ -1,0 +1,20 @@
+import { Offer_type } from "@prisma/client"
+
+export interface CreateJobRequest {
+    user_id: string
+    company_id: string
+    job_offer_id?: string
+    tutor_id: string
+    start_date: Date
+    end_date: Date
+    created_by_user_id: string
+    updated_by_user_id: string
+    job_offer?: {
+        name: string
+        description?: string
+        address?: string
+        status: "close"
+        offer_type: Offer_type
+        tags: []
+    }
+}
