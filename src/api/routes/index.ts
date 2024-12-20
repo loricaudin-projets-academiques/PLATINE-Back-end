@@ -8,6 +8,11 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import {ModuleService} from '@/api/services/grade/module.service';
+import {ModuleController} from '@/controller/grade/module.controller';
+import { EvaluationController} from '@/controller/grade/evaluation.controller';
+import {createGradeRouter} from '@/routes/grade';
+import {EvaluationService} from '@/api/services/grade/evaluation.service';
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -19,12 +24,17 @@ router.get("/", async (req, res) => {
 //Service
 const jobOfferService = new JobOfferService()
 const companyService = new CompanyService()
+const moduleService = new ModuleService()
+const evaluationService = new EvaluationService()
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
+const moduleController = new ModuleController(moduleService)
+const evaluationController = new EvaluationController(evaluationService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobOfferController, companyController))
+router.use("/grade", createGradeRouter(moduleController, evaluationController))
 
 export default router;
