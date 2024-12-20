@@ -217,6 +217,8 @@ model Semester {
 
   classes Class[]
   summary Summary[]
+
+  Availability Availability[]
 }
 
 model Lesson {
@@ -720,13 +722,14 @@ model User_defense {
 }
 
 model Availability {
-  id_availability String              @id @default(uuid())
-  status          Availability_status
-  priority        Int?
-  day             DayWeek
-  start_hour      DateTime
-  end_hour        DateTime
-  user_id         String
+  id_availability String @id @default(uuid())
+  semester_id String
+  status Availability_status
+  priority Int?
+  day DayWeek
+  start_hour   DateTime
+  end_hour     DateTime
+  user_id String
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
@@ -735,7 +738,9 @@ model Availability {
 
   created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  user       User @relation(fields: [user_id], references: [id_user])
+  user User       @relation(fields: [user_id], references: [id_user])
+  semester Semester @relation(fields: [semester_id], references: [id_semester])
+
 }
 
 model Job {
