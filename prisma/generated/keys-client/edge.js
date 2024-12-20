@@ -132,7 +132,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\hugom\\BUT 2024-2025\\SAE\\back-end\\prisma\\generated\\keys-client",
+      "value": "/app/prisma/generated/keys-client",
       "fromEnvVar": null
     },
     "config": {
@@ -141,12 +141,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "debian-openssl-3.0.x",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\hugom\\BUT 2024-2025\\SAE\\back-end\\prisma\\schema-keys.prisma",
+    "sourceFilePath": "/app/prisma/schema-keys.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -191,5 +191,4 @@ if (typeof globalThis !== 'undefined' && globalThis['DEBUG'] || typeof process !
 const PrismaClient = getPrismaClient(config)
 exports.PrismaClient = PrismaClient
 Object.assign(exports, Prisma)
-
 

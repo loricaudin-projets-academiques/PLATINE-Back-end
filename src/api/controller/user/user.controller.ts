@@ -14,4 +14,15 @@ export class UserController {
         res.status(200).json(users);
         
     }
+
+    getUser = async (req: Request, res: Response): Promise<void> => {
+        const idUser: string = req.params["id"];
+        try {
+            const user: User = await this.userService.GetUser(idUser);
+            res.status(200).json(user);
+        }
+        catch(e) {
+            res.status(404).json(e)
+        }
+    }
 }

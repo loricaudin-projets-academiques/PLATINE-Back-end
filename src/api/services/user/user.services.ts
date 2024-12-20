@@ -13,5 +13,19 @@ export class UserService {
         return users;
     }
 
-    
+    async GetUser(idUser: string) {
+        
+        const user: User | null = await prisma.user.findUnique({
+            where: {
+                id_user: idUser
+            }
+        })
+
+        if(user != null) {
+            return user;
+        } else {
+            throw "L'utilisateur est introuvable"
+        }
+    }
+
 }
