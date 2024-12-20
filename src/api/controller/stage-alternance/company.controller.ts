@@ -18,4 +18,8 @@ export class CompanyController {
         }
         res.status(200).json(jobOfferFound)
     }
+
+    blacklist = async (req: Request, res: Response) => {
+        
+    }
 }

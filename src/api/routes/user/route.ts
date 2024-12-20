@@ -1,9 +1,10 @@
 import { Router } from "express";
+import { UserController } from "@/controller/user/user.controller";
 
-import {listUsers} from "../../controller/user/user.controller";
+export const createUserRouter = (Controller: UserController) => {
+    const router = Router();
 
-const router = Router();
+    router.get("/list", Controller.listUsers);
 
-router.get("/list", listUsers);
-
-export default router;
+    return router;
+}

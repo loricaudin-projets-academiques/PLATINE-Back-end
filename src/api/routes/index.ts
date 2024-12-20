@@ -1,33 +1,42 @@
 import express from "express";
-
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { AlternanceController } from "../controller/stage-alternance/alternance.controller";
 import edtRouteur from "@/routes/edt/route"
-import userRouter from "@/routes/user/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import { AuthService } from "@/api/services/auth/auth.service";
+import { createUserRouter } from "@/routes/user/route";
+import { createAuthRouter } from "@/routes/auth/route";
+import { AuthController } from "@/controller/auth/auth.controller";
+import { UserService } from "../services/user/user.services";
+import { UserController } from "../controller/user/user.controller";
 const router = express.Router();
 
-router.use(authorizationMiddleware)
+// router.use(authorizationMiddleware)
 
-router.get("/", async (req, res) => {
+router.get("/", authorizationMiddleware, async (req, res) => {
     res.status(200).json({message: "Platine api works !"})
-})
+}) 
 
 //Service
 const jobOfferService = new JobOfferService()
 const companyService = new CompanyService()
+const authService = new AuthService()
+const userService = new UserService()
 
 //Controller
 const alternanceController = new AlternanceController(jobOfferService)
 const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
+const authController = new AuthController(authService)
+const userController = new UserController(userService)
 
-router.use("/edt", edtRouteur)
-router.use("/stag-alt", createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
-router.use("/user", userRouter)
+router.use("/edt", authorizationMiddleware, edtRouteur)
+router.use("/stag-alt", authorizationMiddleware, createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
+router.use("/auth", createAuthRouter(authController))
+router.use("/user", createUserRouter(userController))
 
 export default router;
