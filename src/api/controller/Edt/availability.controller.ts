@@ -61,13 +61,43 @@ export class AvailabilityController {
         }
     }
 
-    GetByUser = async (req: Request, res: Response) =>{
+    GetByUserSemestre = async (req: Request, res: Response) =>{
         try{
             const id = req.query.userid as string;
+            const semester = req.query.semesterid as string;
+            const result = await this.availabilityService.GetByUserSemestre(id, semester);
+
             
+            if(result){
+                res.status(200).json(result);
+            }
+            else{
+                res.status(400).json({ error: 'EDT-A-GUS-001', message: "Error during getting availability" });
+            }
+
         }
         catch(error){
-            res.status(500).json({ error: 'EDT-A-GU-004', message: "Internal server error" });
+            res.status(500).json({ error: 'EDT-A-GUS-002', message: "Internal server error" });
+        }
+    }
+    GetBySemestre = async (req: Request, res: Response) => {
+        try{
+            const semester = req.query.semesterid as string;
+            console.log(semester)
+            if(!semester || semester === ""){
+                res.status(400).json({ error: 'EDT-A-GS-001', message: "Semester id not valid" });
+            }
+            const result = await this.availabilityService.GetBySemestre(semester);
+
+            if(result){
+                res.status(200).json(result);
+            }
+            else{
+                res.status(400).json({ error: 'EDT-A-GS-002', message: "Error during getting availability" });
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-A-GS-003', message: "Internal server error" });
         }
     }
 }

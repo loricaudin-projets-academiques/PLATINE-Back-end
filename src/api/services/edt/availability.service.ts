@@ -4,18 +4,8 @@ import { Prisma } from "@prisma/client";
 export class AvailabilityService {
     async Create(create: Prisma.AvailabilityUncheckedCreateInput): Promise<Boolean>{
         try{
-            console.log(create)
             const newAvailibility = await prisma.availability.create({
-                data: {
-                 status: create.status,
-                 start_hour: create.start_hour,
-                 end_hour: create.end_hour,
-                 priority: create.priority,
-                 day: create.day,
-                 user_id: create.user_id,
-                 created_by_user_id: create.created_by_user_id,
-                 updated_by_user_id: create.updated_by_user_id
-                }
+                data: create
             })
             if(newAvailibility){
                 return true;
@@ -31,7 +21,6 @@ export class AvailabilityService {
     }
     async CreateMany(create: Prisma.AvailabilityUncheckedCreateInput[]): Promise<Boolean>{
         try{
-            console.log(create)
             const newAvailibility = await prisma.availability.createMany({
                 data: create
             })
@@ -48,11 +37,81 @@ export class AvailabilityService {
         }
     }
 
-    async GetByUser(id: string){
+    async GetByUserSemestre(user_id: string, semester_id: string){
         try{
-            const request = await prisma.availability.findMany({
-                
+            const availabilityList = await prisma.availability.findMany({
+                select:{
+                    id_availability: true,
+                    status: true,
+                    priority: true,
+                    day: true,
+                    start_hour: true,
+                    end_hour: true
+                },
+                where:{
+                    user_id: user_id,
+                    semester_id: semester_id
+                }
             })
+            if(availabilityList){
+                return availabilityList
+            }
+            else{
+                return []
+            }
+        }
+        catch(error){
+            throw error;
+        }
+    }
+
+    async GetBySemestre(semester_id: string) {
+        try{
+            const availabilityList = await prisma.availability.findMany({
+                select:{
+                    id_availability: true,
+                    status: true,
+                    priority: true,
+                    day: true,
+                    start_hour: true,
+                    end_hour: true,
+                    user:{
+                        select:{
+                            id_user: true,
+                            last_name: true,
+                            first_name: true
+                        }
+                    }
+                },
+                where:{
+                    semester_id: semester_id
+                },
+                orderBy: [
+                    {
+                        user:{
+                            last_name: 'asc',
+                        }
+                    },
+                    {
+                        user:{
+                            first_name: 'asc'
+                        }
+                    },
+                    {
+                        day: 'asc'
+                    },
+                    {
+                        start_hour: 'asc'
+                    }
+                ]               
+               
+            })
+            if(availabilityList){
+                return availabilityList
+            }
+            else{
+                return []
+            }
         }
         catch(error){
             throw error;

@@ -108,6 +108,13 @@ export class ModificationTicketService {
                                     last_name: true 
                                 }
                             },
+                            module:{
+                                select:{
+                                    id_module: true,
+                                    title: true,
+                                    code: true
+                                }
+                            },
                             class:{
                                 select:{
                                     id_class: true,
@@ -138,6 +145,13 @@ export class ModificationTicketService {
                                     id_user: true,
                                     first_name: true,
                                     last_name: true 
+                                }
+                            },
+                            module:{
+                                select:{
+                                    id_module: true, 
+                                    title: true,
+                                    code: true
                                 }
                             },
                             class:{

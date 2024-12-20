@@ -70,7 +70,7 @@ export class RequestController {
 
                     })
                     const modifTicketCreate = this.modificationTicketService.Create(modifTicket!)
-                    if (modifTicketCreate) {
+                    if (await modifTicketCreate) {
                         res.status(200).json({ message: "Status updated and modificationTicket created successfully" });
                     }
                     else {
