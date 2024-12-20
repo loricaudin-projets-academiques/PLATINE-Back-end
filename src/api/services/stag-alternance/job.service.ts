@@ -24,6 +24,7 @@ export class JobService {
             logger.info('Job created successfully')
             return true
         } catch (error) {
+            console.log(error)
             logger.error('Failed to create job', { error })
             return false
         }

@@ -1,4 +1,4 @@
-import { JobOfferSchema, JobSchema } from "@/types/stag-alt/joboffer.shema";
+import { JobOfferSchema, JobSchema } from "@/types/stag-alt/job.shema";
 import { NextFunction, Request, Response } from "express";
 import { v4 as uuidv4, validate } from 'uuid';
 import { ZodError } from "zod";

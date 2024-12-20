@@ -40,20 +40,20 @@ export const JobOfferSchema = z.object({
 
 
 export const JobSchema = z.object({
-  id_job: z.string().nonempty("Job ID is required"),
-  user_id: z.string().nonempty("User ID is required"),
-  company_id: z.string().nonempty("Company ID is required"),
-  job_offer_id: z.string().nonempty("Job Offer ID is required"),
-  tutor_id: z.string().nonempty("Tutor ID is required"),
-  start_date: z
-    .string()
-    .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
-  end_date: z
-    .string()
-    .regex(isoDateRegex, "Invalid end date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
-  created_by_user_id: z.string().nonempty("Created By User ID is required"),
-  updated_by_user_id: z.union([z.string(), z.null()]).optional(),
+    user_id: z.string().nonempty("User ID is required"),
+    company_id: z.string().nonempty("Company ID is required"),
+    job_offer_id: z.string().nonempty("Job Offer ID is required"),
+    tutor_id: z.string().nonempty("Tutor ID is required"),
+    start_date: z
+        .string()
+        .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+    end_date: z
+        .string()
+        .regex(isoDateRegex, "Invalid end date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+    created_by_user_id: z.string().nonempty("Created By User ID is required"),
+    updated_by_user_id: z.union([z.string(), z.null()]).optional(),
 });
+
 
 
 

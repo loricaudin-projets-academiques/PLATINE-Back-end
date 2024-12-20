@@ -1,5 +1,5 @@
 import { JobOfferService } from "@/api/services/stag-alternance/jobOffer.service";
-import { JobOfferSchema } from "@/types/stag-alt/joboffer.shema";
+import { JobOfferSchema } from "@/types/stag-alt/job.shema";
 import { Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 
