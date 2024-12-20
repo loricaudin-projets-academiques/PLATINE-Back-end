@@ -117,4 +117,33 @@ export class AvailabilityService {
             throw error;
         }
     }
+
+    async Update(update: Prisma.AvailabilityUncheckedUpdateInput){
+        try{
+            const updateAvailability = await prisma.availability.update({
+                data:{
+                    semester_id: update.semester_id,
+                    status: update.status,
+                    priority: update.priority,
+                    day: update.day,
+                    start_hour: update.start_hour,
+                    end_hour: update.end_hour,
+                    updated_by_user_id : update.updated_by_user_id,
+                    updated_date: new Date()
+                },
+                where:{
+                    id_availability: update.id_availability as string
+                }
+            })
+            if(updateAvailability){
+                return true
+            }
+            else{
+                return false
+            }
+        }
+        catch {
+            return false
+        }
+    }
 }

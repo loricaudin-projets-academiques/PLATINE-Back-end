@@ -38,7 +38,7 @@ export class ModificationTicketService {
                         new_lesson_id: modif.new_lesson_id,
                         status: modif.status,
       
-                        updated_by_user_id : modif.created_by_user_id,
+                        updated_by_user_id : modif.updated_by_user_id,
                         updated_date: new Date()
                     },
                     where:{

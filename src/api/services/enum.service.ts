@@ -78,7 +78,7 @@ export class EnumService {
     //#endregion
 
     //#region Availability
-    getAvailibilityStatus(): Availability_status[] {
+    getAvailabilityStatus(): Availability_status[] {
         try {
             return Object.values(Availability_status)
         }
@@ -86,9 +86,9 @@ export class EnumService {
             return []
         }
     }
-    isValidAvailibilityStatus(stat: string): boolean {
+    isValidAvailabilityStatus(stat: string): boolean {
         try {
-            return this.getAvailibilityStatus().includes(stat as Availability_status);
+            return this.getAvailabilityStatus().includes(stat as Availability_status);
         } catch (error) {
             // logger.error('Failed to validate room type', { error });
             //todo ajout log erreur

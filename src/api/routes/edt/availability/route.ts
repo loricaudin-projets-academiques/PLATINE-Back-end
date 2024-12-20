@@ -8,6 +8,7 @@ export const createAvailabilityRouteur = (controller: AvailabilityController) =>
     routeur.post("/list", controller.CreateMany) 
     routeur.get("/semester", controller.GetBySemestre)
     routeur.get("/", controller.GetByUserSemestre)
+    routeur.put("/", controller.Update)
 
     return routeur
 }
