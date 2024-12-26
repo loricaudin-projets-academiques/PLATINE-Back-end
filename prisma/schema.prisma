@@ -21,6 +21,7 @@ model User {
   legal_guardian_firstname String?
   legal_guardian_lastname  String?
   id_group                 String?
+  refresh_token            String?
 
   created_date DateTime @default(now())
   updated_date DateTime @default(now())
