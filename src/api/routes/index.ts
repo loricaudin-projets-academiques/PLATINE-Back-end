@@ -1,4 +1,5 @@
 import express from "express";
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
@@ -92,5 +93,6 @@ router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
+router.use("ress",ress)
 
 export default router;
