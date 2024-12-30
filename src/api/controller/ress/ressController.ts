@@ -6,7 +6,6 @@ export class ProfRessourcesController {
 
     async getAll(req: Request, res: Response) {
         res.status(200).json({ message: "Test" })
-        return;
     }
 
 }
