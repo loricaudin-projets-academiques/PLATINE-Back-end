@@ -1,5 +1,7 @@
 import express from "express";
-
+import edtRoute from "./Edt/route"
+import stagAlt from "./stage-alternance/index"
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
@@ -28,5 +30,6 @@ const companyController = new CompanyController(companyService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
+router.use("ress",ress)
 
 export default router;
