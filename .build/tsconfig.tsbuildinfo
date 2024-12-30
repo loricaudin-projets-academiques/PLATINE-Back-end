@@ -1,0 +1,1 @@
+{"root":["../jest.config.ts","../__tests__/routes/hello.test.ts","../src/app.ts","../src/libs/prisma.ts","../src/routes/index.ts","../src/routes/hello/hello.ts"],"version":"5.6.3"}
