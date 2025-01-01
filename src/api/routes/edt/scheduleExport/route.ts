@@ -4,7 +4,7 @@ import express, { Router } from 'express';
 export const createScheduleExportRouter = (controller: ScheduleExportController ) => {
     const router = Router();
     
-    router.get("/", controller.Create)
+    router.post("/", controller.Create)
 
     return router;
 }

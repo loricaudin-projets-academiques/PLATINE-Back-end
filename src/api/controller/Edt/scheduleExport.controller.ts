@@ -10,10 +10,10 @@ export class ScheduleExportController {
 
     Create = async (req: Request, res: Response): Promise<void> => {
         try {
-            console.log("EXPORT EXPORT EXPORT")
-            const newExport = req.body;
-            console.log("EXPORT je teste des trucs au secours ", newExport)
-            const result = await this.schedExportService.Create()
+            console.log("EXPORT EXPORT EXPORT");
+            const { resourceCodes } = req.body;
+            console.log("EXPORT je teste des trucs au secours ", req.body)
+            const result = await this.schedExportService.Create(resourceCodes)
 
             if (result) {
                 res.status(200).json({ message: "Schedule(s) fetched !", schedule: result });
