@@ -10,9 +10,7 @@ export class ScheduleExportController {
 
     Create = async (req: Request, res: Response): Promise<void> => {
         try {
-            console.log("EXPORT EXPORT EXPORT");
             const { resourceCodes } = req.body;
-            console.log("EXPORT je teste des trucs au secours ", req.body)
             const result = await this.schedExportService.Create(resourceCodes)
 
             if (result) {
@@ -20,7 +18,6 @@ export class ScheduleExportController {
             } else {
                 res.status(400).json({ error: 'EDT-SE-C-001', message: "Error during exporting of schedule(s)" });
             }
-
         } catch(error) {
             res.status(500).json({ error: 'EDT-SE-C-002', message: "Internal server error" });
         }
