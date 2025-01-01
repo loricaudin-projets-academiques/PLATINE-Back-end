@@ -1,10 +1,10 @@
-import { ResourceListService } from "@/api/services/edt/resourceList.service";
+import { ScheduleExportService } from "@/api/services/edt/scheduleExport.service";
 import { EnumService } from "@/api/services/enum.service";
 import { Request, Response } from 'express';
 
-export class ResourceListController {
+export class ScheduleExportController {
     constructor(
-        private resourceListService: ResourceListService,
+        private schedExportService: ScheduleExportService,
         private enumService: EnumService
     ) {}
 
@@ -13,13 +13,12 @@ export class ResourceListController {
             console.log("EXPORT EXPORT EXPORT")
             const newExport = req.body;
             console.log("EXPORT je teste des trucs au secours ", newExport)
-            const result = await this.resourceListService.Create()
+            const result = await this.schedExportService.Create()
 
             if (result) {
-                res.status(200).json({ message: "Resource list fetched !" });
-                res.send(result)
+                res.status(200).json({ message: "Schedule(s) fetched !", schedule: result });
             } else {
-                res.status(400).json({ error: 'EDT-SE-C-001', message: "Error during fetching of resource list" });
+                res.status(400).json({ error: 'EDT-SE-C-001', message: "Error during exporting of schedule(s)" });
             }
 
         } catch(error) {

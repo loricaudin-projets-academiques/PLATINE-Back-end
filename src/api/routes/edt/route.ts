@@ -9,9 +9,9 @@ import { createRequestRouteur } from "./request/route";
 import { AvailabilityService } from "@/api/services/edt/availability.service";
 import { AvailabilityController } from "@/api/controller/Edt/availability.controller";
 import { createAvailabilityRouteur } from "./availability/route";
-import { ResourceListService } from "@/api/services/edt/resourceList.service";
-import { ResourceListController } from "@/api/controller/Edt/resourceList.controller";
-import { createResourceListRouter } from "./resourceList/route";
+import { ScheduleExportService } from "@/api/services/edt/scheduleExport.service";
+import { ScheduleExportController } from "@/api/controller/Edt/scheduleExport.controller";
+import { createScheduleExportRouter } from "./scheduleExport/route";
 
 
 const router = express.Router();
@@ -20,16 +20,16 @@ const enumService = new EnumService();
 const modificationTicketService = new ModificationTicketService();
 const requestService = new RequestService();
 const availabilityService = new AvailabilityService();
-const resourceListService = new ResourceListService();
+const schedExportService = new ScheduleExportService();
 
-const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService)
-const requestController = new RequestController(requestService, modificationTicketService, enumService)
+const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService);
+const requestController = new RequestController(requestService, modificationTicketService, enumService);
 const availabilityController = new AvailabilityController(availabilityService, enumService);
-const resourceListController = new ResourceListController(resourceListService, enumService);
+const schedExportController = new ScheduleExportController(schedExportService, enumService);
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController));
 router.use("/request", createRequestRouteur(requestController));
 router.use("/availability", createAvailabilityRouteur(availabilityController));
-router.use("/resourceList", createResourceListRouter(resourceListController));
+router.use("/scheduleExport", createScheduleExportRouter(schedExportController));
 
 export default router;
