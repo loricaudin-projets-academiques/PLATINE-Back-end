@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
-const index_1 = __importDefault(require("./routes/index"));
+const index_1 = __importDefault(require("./api/routes/index"));
 const dotenv_1 = __importDefault(require("dotenv"));
 const helmet_1 = __importDefault(require("helmet"));
 dotenv_1.default.config();
@@ -20,7 +20,7 @@ router.get("/", async (req, res) => {
 });
 app.use("/", router);
 const server = app.listen(port, () => {
-    if (process.env.CURRENT_MODE === "development") {
+    if (process.env.CURRENT_MODE === 'development') {
         console.info(`   >> Using port: [${port}] | http://localhost:${port} `);
     }
     else {

@@ -2,22 +2,22 @@ import express from "express";
 import api from "@/routes/index";
 import dotenv from "dotenv";
 import helmet from "helmet";
-import cors from 'cors';
+import cors from "cors"
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
 const createApp = () => {
     const app = express();
 
-    app.use(cors());
-
+    app.use(cors())
     app.use(helmet());
+    app.use(cookieParser());
     app.disable('x-powered-by');
-    
+
     app.use(express.json());
-    
+
     app.use('/v1', api);
-    
     return app;
 };
 

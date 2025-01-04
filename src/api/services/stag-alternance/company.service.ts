@@ -107,6 +107,37 @@ export class CompanyService {
             }
         })
     }
+    async blackListCompany(id: string): Promise<boolean>{
+        if (!checkStringNotEmpty(id)) return false
+        try {
+            await prisma.company.update({
+                where: { id_company: id },
+                data: {
+                    blacklisted: true
+                }
+            })
+            return true
+        } catch (error) {
+            logger.error('Failed to update company', { error })
+            return false
+        }
+    }
+
+    async unblackListCompany(id: string): Promise<boolean>{
+        if (!checkStringNotEmpty(id)) return false
+        try {
+            await prisma.company.update({
+                where: { id_company: id },
+                data: {
+                    blacklisted: false
+                }
+            })
+            return true
+        } catch (error) {
+            logger.error('Failed to update company', { error })
+            return false
+        }
+    }
 }
 
 export default new CompanyService()
