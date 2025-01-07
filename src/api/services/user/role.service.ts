@@ -1,9 +1,9 @@
 import prisma from "@/libs/prisma";
-import { User } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 
 export class RoleService {
     constructor(){}
-    async createRole(name:string,creatorid:string,access:Array<string>):Promise<void>{
+    async createRole(name:string,creatorid:string,access: Prisma):Promise<void>{
         let createdrole=await prisma.role.create({
             data: {
                 role_name: name,
@@ -21,8 +21,9 @@ export class RoleService {
             })
         });
         console.info(data);
+        let newroleList: 
         await prisma.role_access.createMany({
-            data
+            data:
         })
 
         /*access.forEach(element => {
