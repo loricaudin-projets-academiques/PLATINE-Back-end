@@ -730,6 +730,7 @@ model Availability {
   status Availability_status
   priority Int?
   day DayWeek
+  comment String?
   start_hour   DateTime
   end_hour     DateTime
   user_id String
