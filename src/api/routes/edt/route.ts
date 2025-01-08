@@ -12,6 +12,9 @@ import { createAvailabilityRouteur } from "./availability/route";
 import { ScheduleExportService } from "@/api/services/edt/scheduleExport.service";
 import { ScheduleExportController } from "@/api/controller/Edt/scheduleExport.controller";
 import { createScheduleExportRouter } from "./scheduleExport/route";
+import { createRessourceRouteur } from "./ressource/route";
+import { RessourceController } from "@/api/controller/Edt/ressource.controller";
+import { RessourceService } from "@/api/services/edt/ressource.service";
 
 
 const router = express.Router();
@@ -21,15 +24,18 @@ const modificationTicketService = new ModificationTicketService();
 const requestService = new RequestService();
 const availabilityService = new AvailabilityService();
 const schedExportService = new ScheduleExportService();
+const ressourceService = new RessourceService();
 
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService);
 const requestController = new RequestController(requestService, modificationTicketService, enumService);
 const availabilityController = new AvailabilityController(availabilityService, enumService);
 const schedExportController = new ScheduleExportController(schedExportService, enumService);
+const ressourceController = new RessourceController(ressourceService);
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController));
 router.use("/request", createRequestRouteur(requestController));
 router.use("/availability", createAvailabilityRouteur(availabilityController));
 router.use("/scheduleExport", createScheduleExportRouter(schedExportController));
+router.use("/ressource", createRessourceRouteur(ressourceController));
 
 export default router;
