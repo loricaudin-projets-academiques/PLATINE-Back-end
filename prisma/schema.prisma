@@ -8,958 +8,817 @@ datasource db {
 }
 
 model User {
-  id_user                  String   @id @default(uuid())
-  identifier               String   @unique
-  univ_email               String?  @unique 
-  password                 String
-  first_name               String
-  last_name                String
-  address                  String
-  phone_number             String
-  birth_date               DateTime
-  legal_guardian_phone     String?
+  id_user String @id @default(uuid())
+  identifier String?
+  univ_email String?
+  password String
+  first_name String
+  last_name String
+  address String
+  phone_number String
+  birth_date DateTime
+  legal_guardian_phone String?
   legal_guardian_firstname String?
-  legal_guardian_lastname  String?
-  id_group                 String?
+  legal_guardian_lastname String?
+  id_group String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
 
-  updated_by_user_id String?
-
-  updated_by User? @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
-
+  created_by User @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  
   // Created/Updated relations for other models
-  created_roles     Role[]     @relation("RoleCreatedBy")
-  updated_roles     Role[]     @relation("RoleUpdatedBy")
-  created_access    Access[]   @relation("AccessCreatedBy")
-  updated_access    Access[]   @relation("AccessUpdatedBy")
-  created_groups    Group[]    @relation("GroupCreatedBy")
-  updated_groups    Group[]    @relation("GroupUpdatedBy")
-  created_classes   Class[]    @relation("ClassCreatedBy")
-  updated_classes   Class[]    @relation("ClassUpdatedBy")
+    created_roles Role[] @relation("RoleCreatedBy")
+  updated_roles Role[] @relation("RoleUpdatedBy")
+  created_access Access[] @relation("AccessCreatedBy")
+  updated_access Access[] @relation("AccessUpdatedBy")
+  created_groups Group[] @relation("GroupCreatedBy")
+  updated_groups Group[] @relation("GroupUpdatedBy")
+  created_classes Class[] @relation("ClassCreatedBy")
+  updated_classes Class[] @relation("ClassUpdatedBy")
   created_semesters Semester[] @relation("SemesterCreatedBy")
   updated_semesters Semester[] @relation("SemesterUpdatedBy")
-  created_courses   Lesson[]   @relation("LessonCreatedBy")
-  updated_courses   Lesson[]   @relation("LessonUpdatedBy")
+    created_courses Lesson[] @relation("LessonCreatedBy")
+  updated_courses Lesson[] @relation("LessonUpdatedBy")
 
-  created_requests                   Request[]                   @relation("RequestCreatedBy")
-  updated_requests                   Request[]                   @relation("RequestUpdatedBy")
-  created_ticket_modifications       Ticket_modification[]       @relation("TicketModificationCreatedBy")
-  updated_ticket_modifications       Ticket_modification[]       @relation("TicketModificationUpdatedBy")
-  created_curriculums                Curriculum[]                @relation("CurriculumCreatedBy")
-  updated_curriculums                Curriculum[]                @relation("CurriculumUpdatedBy")
-  created_modules                    Module[]                    @relation("ModuleCreatedBy")
-  updated_modules                    Module[]                    @relation("ModuleUpdatedBy")
-  created_skills                     Skill[]                     @relation("SkillCreatedBy")
-  updated_skills                     Skill[]                     @relation("SkillUpdatedBy")
-  created_evaluations                Evaluation[]                @relation("EvaluationCreatedBy")
-  updated_evaluations                Evaluation[]                @relation("EvaluationUpdatedBy")
-  created_grades                     Grade[]                     @relation("GradeCreatedBy")
-  updated_grades                     Grade[]                     @relation("GradeUpdatedBy")
-  created_extension_requests         Extension_request[]         @relation("ExtensionRequestCreatedBy")
-  updated_extension_requests         Extension_request[]         @relation("ExtensionRequestUpdatedBy")
-  created_late_arrivals              Late_arrival[]              @relation("LateArrivalCreatedBy")
-  updated_late_arrivals              Late_arrival[]              @relation("LateArrivalUpdatedBy")
-  created_absences                   Absence[]                   @relation("AbsenceCreatedBy")
-  updated_absences                   Absence[]                   @relation("AbsenceUpdatedBy")
-  created_justifications             Justification[]             @relation("JustificationCreatedBy")
-  updated_justifications             Justification[]             @relation("JustificationUpdatedBy")
-  created_mails                      Mail[]                      @relation("MailCreatedBy")
-  updated_mails                      Mail[]                      @relation("MailUpdatedBy")
-  created_mail_receivers             Mail_receiver[]             @relation("MailReceiverCreatedBy")
-  updated_mail_receivers             Mail_receiver[]             @relation("MailReceiverUpdatedBy")
-  created_events                     Event[]                     @relation("EventCreatedBy")
-  updated_events                     Event[]                     @relation("EventUpdatedBy")
+  created_requests Request[] @relation("RequestCreatedBy")
+  updated_requests Request[] @relation("RequestUpdatedBy")
+  created_ticket_modifications Ticket_modification[] @relation("TicketModificationCreatedBy")
+  updated_ticket_modifications Ticket_modification[] @relation("TicketModificationUpdatedBy")
+  created_curriculums Curriculum[] @relation("CurriculumCreatedBy")
+  updated_curriculums Curriculum[] @relation("CurriculumUpdatedBy")
+  created_modules Module[] @relation("ModuleCreatedBy")
+  updated_modules Module[] @relation("ModuleUpdatedBy")
+  created_skills Skill[] @relation("SkillCreatedBy")
+  updated_skills Skill[] @relation("SkillUpdatedBy")
+  created_evaluations Evaluation[] @relation("EvaluationCreatedBy")
+  updated_evaluations Evaluation[] @relation("EvaluationUpdatedBy")
+  created_grades Grade[] @relation("GradeCreatedBy")
+  updated_grades Grade[] @relation("GradeUpdatedBy")
+  created_extension_requests Extension_request[] @relation("ExtensionRequestCreatedBy")
+  updated_extension_requests Extension_request[] @relation("ExtensionRequestUpdatedBy")
+  created_late_arrivals Late_arrival[] @relation("LateArrivalCreatedBy")
+  updated_late_arrivals Late_arrival[] @relation("LateArrivalUpdatedBy")
+  created_absences Absence[] @relation("AbsenceCreatedBy")
+  updated_absences Absence[] @relation("AbsenceUpdatedBy")
+  created_justifications Justification[] @relation("JustificationCreatedBy")
+  updated_justifications Justification[] @relation("JustificationUpdatedBy")
+  created_mails Mail[] @relation("MailCreatedBy")
+  updated_mails Mail[] @relation("MailUpdatedBy")
+  created_mail_receivers Mail_receiver[] @relation("MailReceiverCreatedBy")
+  updated_mail_receivers Mail_receiver[] @relation("MailReceiverUpdatedBy")
+  created_events Event[] @relation("EventCreatedBy")
+  updated_events Event[] @relation("EventUpdatedBy")
   created_mail_receiver_interactions Mail_receiver_interaction[] @relation("MailReceiverInteractionCreatedBy")
   updated_mail_receiver_interactions Mail_receiver_interaction[] @relation("MailReceiverInteractionUpdatedBy")
-  created_summaries                  Summary[]                   @relation("SummaryCreatedBy")
-  updated_summaries                  Summary[]                   @relation("SummaryUpdatedBy")
-  created_notifications              Notification[]              @relation("NotificationCreatedBy")
-  updated_notifications              Notification[]              @relation("NotificationUpdatedBy")
-  created_companies                  Company[]                   @relation("CompanyCreatedBy")
-  updated_companies                  Company[]                   @relation("CompanyUpdatedBy")
-  created_tutors                     Tutor[]                     @relation("TutorCreatedBy")
-  updated_tutors                     Tutor[]                     @relation("TutorUpdatedBy")
-  created_applications               Application[]               @relation("ApplicationCreatedBy")
-  updated_applications               Application[]               @relation("ApplicationUpdatedBy")
-  created_candidate_infos            Candidate_info[]            @relation("CandidateInfoCreatedBy")
-  updated_candidate_infos            Candidate_info[]            @relation("CandidateInfoUpdatedBy")
-  created_job_offers                 Job_offer[]                 @relation("JobOfferCreatedBy")
-  updated_job_offers                 Job_offer[]                 @relation("JobOfferUpdatedBy")
-  created_defenses                   Defense[]                   @relation("DefenseCreatedBy")
-  updated_defenses                   Defense[]                   @relation("DefenseUpdatedBy")
-  created_user_defenses              User_defense[]              @relation("UserDefenseCreatedBy")
-  updated_user_defenses              User_defense[]              @relation("UserDefenseUpdatedBy")
-  created_jobs                       Job[]                       @relation("JobCreatedBy")
-  updated_jobs                       Job[]                       @relation("JobUpdatedBy")
-  created_user_modules               User_module[]               @relation("UserModuleCreatedBy")
-  updated_user_modules               User_module[]               @relation("UserModuleUpdatedBy")
-  created_availability               Availability[]              @relation("AvailabilityCreatedBy")
-  updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
-  created_availability               Availability[]              @relation("AvailabilityCreatedBy")
-  updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
+  created_summaries Summary[] @relation("SummaryCreatedBy")
+  updated_summaries Summary[] @relation("SummaryUpdatedBy")
+  created_notifications Notification[] @relation("NotificationCreatedBy")
+  updated_notifications Notification[] @relation("NotificationUpdatedBy")
+  created_companies Company[] @relation("CompanyCreatedBy")
+  updated_companies Company[] @relation("CompanyUpdatedBy")
+  created_tutors Tutor[] @relation("TutorCreatedBy")
+  updated_tutors Tutor[] @relation("TutorUpdatedBy")
+  created_applications Application[] @relation("ApplicationCreatedBy")
+  updated_applications Application[] @relation("ApplicationUpdatedBy")
+  created_candidate_infos Candidate_info[] @relation("CandidateInfoCreatedBy")
+  updated_candidate_infos Candidate_info[] @relation("CandidateInfoUpdatedBy")
+  created_job_offers Job_offer[] @relation("JobOfferCreatedBy")
+  updated_job_offers Job_offer[] @relation("JobOfferUpdatedBy")
+  created_defenses Defense[] @relation("DefenseCreatedBy")
+  updated_defenses Defense[] @relation("DefenseUpdatedBy")
+  created_user_defenses User_defense[] @relation("UserDefenseCreatedBy")
+  updated_user_defenses User_defense[] @relation("UserDefenseUpdatedBy")
+  created_jobs Job[] @relation("JobCreatedBy")
+  updated_jobs Job[] @relation("JobUpdatedBy")
+  created_user_modules User_module[] @relation("UserModuleCreatedBy")
+  updated_user_modules User_module[] @relation("UserModuleUpdatedBy")
 
-  group Group? @relation(fields: [id_group], references: [id_group])
+  group Group @relation(fields: [id_group], references: [id_group])
 
-  user_access          User_access[]
-  user_role            User_role[]
-  lessons              Lesson[]
-  sender_requests      Request[]             @relation("RequestSender")
-  receiver_requests    Request[]             @relation("RequestReceiver")
+  user_access User_access[]
+  user_role User_role[]
+  lessons Lesson[]
+  sender_requests Request[] @relation("RequestSender")
+  receiver_requests Request[] @relation("RequestReceiver")
   ticket_modifications Ticket_modification[]
-  user_module          User_module[]
-  student_grades       Grade[]               @relation("Student")
-  teacher_grades       Grade[]               @relation("Teacher")
-  extension_requests   Extension_request[]
-  late_arrivals        Late_arrival[]
-  absences             Absence[]
-  justifications       Justification[]
-  sent_mails           Mail[]                @relation("MailSender")
-  received_mails       Mail[]                @relation("MailReceiver")
-  mail_receivers       Mail_receiver[]
-  notifications        Notification[]
-  companies            Company[]
-  tutors               Tutor[]
-  applications         Application[]
-  candidate_info       Candidate_info[]
-  jobs                 Job[]
-  user_defense         User_defense[]
-
+  user_module User_module[]
+  student_grades Grade[] @relation("Student")
+  teacher_grades Grade[] @relation("Teacher")
+  extension_requests Extension_request[]
+  late_arrivals Late_arrival[]
+  absences Absence[]
+  justifications Justification[]
+  sent_mails Mail[] @relation("MailSender")
+  received_mails Mail[] @relation("MailReceiver")
+  mail_receivers Mail_receiver[]
+  notifications Notification[]
+  companies Company[]
+  tutors Tutor[]
+  applications Application[]
+  candidate_info Candidate_info[]
+  jobs Job[]
+  user_defense User_defense[]
+  
+  created_users User[] @relation("CreatedBy")
   updated_users User[] @relation("UpdatedBy")
-
-  Availability Availability[]
 }
 
 model Role {
-  id_role   String @id @default(uuid())
-  role_name String
+  id_role String @id @default(uuid())
+  role_name String 
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("RoleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("RoleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   role_access Role_access[]
-  user_role   User_role[]
+  user_role User_role[]
 }
 
 model Access {
-  id_access   String @id @default(uuid())
+  id_access String @id @default(uuid())
   access_name String
   description String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("AccessCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AccessUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   user_access User_access[]
   role_access Role_access[]
 }
 
 model Group {
-  id_group        String  @id @default(uuid())
-  group_name      String
-  class_id        String
+  id_group String @id @default(uuid())
+  group_name String
+  class_id String 
   parent_group_id String?
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("GroupCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
-  class        Class  @relation(fields: [class_id], references: [id_class])
+  class Class @relation(fields: [class_id], references: [id_class])
 
-  users             User[]
+  users User[]
   all_parent_groups Group[] @relation("ParentChild")
 }
 
 model Class {
-  id_class    String @id @default(uuid())
-  class_name  String
+  id_class String @id @default(uuid())
+  class_name String 
   semester_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   semester Semester @relation(fields: [semester_id], references: [id_semester])
 
-  groups  Group[]
+  groups Group[]
   lessons Lesson[]
 }
 
 model Semester {
-  id_semester     String @id @default(uuid())
-  semester_number String
-  academic_year   Int
+  id_semester String @id @default(uuid())
+  semester_number String 
+  academic_year Int
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   classes Class[]
   summary Summary[]
 }
 
 model Lesson {
-  id_lesson  String   @id @default(uuid())
-  room       String
+  id_lesson String @id @default(uuid())
+  room String
   start_date DateTime
-  end_date   DateTime
+  end_date DateTime
   teacher_id String
-  class_id   String
-  module_id  String
-  type LessonType
-  type LessonType
+  class_id String
+  module_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  created_by User  @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-  teacher User  @relation(fields: [teacher_id], references: [id_user])
-  class   Class @relation(fields: [class_id], references: [id_class])
-  module Module @relation(fields: [module_id], references: [id_module])
+  teacher User @relation(fields: [teacher_id], references: [id_user])
+  class Class @relation(fields: [class_id], references: [id_class])
 
-  old_lesson_requests             Request[]             @relation("OldLesson")
-  new_lesson_requests             Request[]             @relation("NewLesson")
+  old_lesson_requests Request[] @relation("OldLesson")
+  new_lesson_requests Request[] @relation("NewLesson")
   old_lesson_ticket_modifications Ticket_modification[] @relation("OldLesson")
   new_lesson_ticket_modifications Ticket_modification[] @relation("NewLesson")
-  late_arrivals                   Late_arrival[]
-  absences                        Absence[]
+  late_arrivals Late_arrival[]
+  absences Absence[]
 }
 
 model Request {
-  id_request    String @id @default(uuid())
-  sender_id     String
-  receiver_id   String
+  id_request String @id @default(uuid())
+  sender_id String
+  receiver_id String
   old_lesson_id String
   new_lesson_id String
-  message       String
-  status        status @default(pending)
+  message String
+  status status @default(pending)
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  sender     User   @relation("RequestSender", fields: [sender_id], references: [id_user])
-  receiver   User   @relation("RequestReceiver", fields: [receiver_id], references: [id_user])
+  sender User @relation("RequestSender", fields: [sender_id], references: [id_user])
+  receiver User @relation("RequestReceiver", fields: [receiver_id], references: [id_user])
   old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
   new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
 
-  created_by User  @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("RequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("RequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Ticket_modification {
   id_ticket_modification String @id @default(uuid())
-  type                   String
-  old_lesson_id          String
-  new_lesson_id          String
-  user_id                 String
-  user_id                 String
-  status                 status @default(pending)
+  type String
+  old_lesson_id String
+  new_lesson_id String
+  user_id String
+  status status @default(pending)
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   old_lesson Lesson @relation("OldLesson", fields: [old_lesson_id], references: [id_lesson])
   new_lesson Lesson @relation("NewLesson", fields: [new_lesson_id], references: [id_lesson])
-  user       User   @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
 
-  created_by User  @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("TicketModificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("TicketModificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Curriculum {
   id_curriculum String @id @default(uuid())
-  title         String
-  type          String
+  title String
+  type String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   modules Module[]
 
-  created_by User  @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("CurriculumCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CurriculumUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Module {
-  id_module     String @id @default(uuid())
-  title         String
-  code          String
-  // type          String
-  semester      Int
-  td_hours      Int
-  tp_hours      Int
-  cm_hours      Int
-  pe_hours      Int
-  apogee_code   String
+  id_module String @id @default(uuid())
+  title String
+  code String
+  type String
+  semester Int
+  td_hours Int
+  tp_hours Int
+  cm_hours Int
+  pe_hours Int
+  apogee_code String
   curriculum_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  curriculum    Curriculum     @relation(fields: [curriculum_id], references: [id_curriculum])
+  curriculum Curriculum @relation(fields: [curriculum_id], references: [id_curriculum])
   module_skills Module_skill[]
-  user_modules  User_module[]
-  evaluations   Evaluation[]
+  user_modules User_module[]
+  evaluations Evaluation[]
 
-  created_by User  @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-
-  Lesson Lesson[]
+  created_by User @relation("ModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Skill {
-  id_skill    String @id @default(uuid())
-  title       String
+  id_skill String @id @default(uuid())
+  title String
   description String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   module_skills Module_skill[]
 
-  created_by User  @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("SkillCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SkillUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Evaluation {
-  id_evaluation   String   @id @default(uuid())
-  module_id       String
+  id_evaluation String @id @default(uuid())
+  module_id String
   evaluation_date DateTime
-  grade_deadline  DateTime
+  grade_deadline DateTime
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  module             Module              @relation(fields: [module_id], references: [id_module])
-  grades             Grade[]
+  module Module @relation(fields: [module_id], references: [id_module])
+  grades Grade[]
   extension_requests Extension_request[]
 
-  created_by User  @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("EvaluationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("EvaluationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Grade {
-  id_grade      String @id @default(uuid())
-  teacher_id    String
-  student_id    String
+  id_grade String @id @default(uuid())
+  teacher_id String
+  student_id String
   evaluation_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
-  student    User       @relation("Student", fields: [student_id], references: [id_user])
-  teacher    User       @relation("Teacher", fields: [teacher_id], references: [id_user])
+  student User @relation("Student", fields: [student_id], references: [id_user])
+  teacher User @relation("Teacher", fields: [teacher_id], references: [id_user])
 
-  created_by User  @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("GradeCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("GradeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Extension_request {
-  id_extension_request String   @id @default(uuid())
-  teacher_id           String
-  reason               String
-  evaluation_id        String
-  request_date         DateTime
-  request_status       status   @default(pending)
-  extension            Int
+  id_extension_request String @id @default(uuid())
+  teacher_id String
+  reason String
+  evaluation_id String
+  request_date DateTime
+  request_status status @default(pending)
+  extension Int
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user       User       @relation(fields: [teacher_id], references: [id_user])
+  user User @relation(fields: [teacher_id], references: [id_user])
   evaluation Evaluation @relation(fields: [evaluation_id], references: [id_evaluation])
 
-  created_by User  @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("ExtensionRequestCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ExtensionRequestUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Late_arrival {
   id_late_arrival String @id @default(uuid())
-  reason          String
-  lesson_id       String
-  delay           Int
-  resource_id     String
-  user_id         String
+  reason String
+  lesson_id String
+  delay Int
+  resource_id String
+  user_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user   User   @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
   lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
 
-  created_by User  @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("LateArrivalCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("LateArrivalUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Absence {
-  id_absence  String @id @default(uuid())
-  reason      String
-  lesson_id   String
+  id_absence String @id @default(uuid())
+  reason String
+  lesson_id String
   resource_id String
-  user_id     String
-  summary_id  String
+  user_id String
+  summary_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user           User            @relation(fields: [user_id], references: [id_user])
-  lesson         Lesson          @relation(fields: [lesson_id], references: [id_lesson])
+  user User @relation(fields: [user_id], references: [id_user])
+  lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
   justifications Justification[]
 
-  created_by User  @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("AbsenceCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("AbsenceUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Justification {
-  id_justification String  @id @default(uuid())
-  file_name        String
-  is_justified     Boolean
-  student_id       String
-  absence_id       String
+  id_justification String @id @default(uuid())
+  file_name String 
+  is_justified Boolean
+  student_id String
+  absence_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user    User    @relation(fields: [student_id], references: [id_user])
+  user User @relation(fields: [student_id], references: [id_user])
   absence Absence @relation(fields: [absence_id], references: [id_absence])
 
-  created_by User  @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("JustificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JustificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail {
-  id_mail        String  @id @default(uuid())
-  sender_id      String
-  receiver_id    String
-  subject        String
-  message        String
+  id_mail String @id @default(uuid())
+  sender_id String
+  receiver_id String
+  subject String
+  message String
   parent_mail_id String
-  is_sent        Boolean
-  event_id       String
+  is_sent Boolean
+  event_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  sender         User            @relation("MailSender", fields: [sender_id], references: [id_user])
-  receiver       User            @relation("MailReceiver", fields: [receiver_id], references: [id_user])
-  parent_mail    Mail            @relation("Parent", fields: [parent_mail_id], references: [id_mail])
-  event          Event           @relation(fields: [event_id], references: [id_event])
+  sender User @relation("MailSender", fields: [sender_id], references: [id_user])  
+  receiver User @relation("MailReceiver", fields: [receiver_id], references: [id_user])  
+  parent_mail Mail @relation("Parent", fields: [parent_mail_id], references: [id_mail])
+  event Event @relation(fields: [event_id], references: [id_event])
   mail_receivers Mail_receiver[]
-  child_mails    Mail[]          @relation("Parent")
+  child_mails Mail[] @relation("Parent")
 
-  created_by User  @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("MailCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail_receiver {
   id_mail_receiver String @id @default(uuid())
-  mail_id          String
-  user_id          String
+  mail_id String 
+  user_id String 
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user                       User                        @relation(fields: [user_id], references: [id_user])
-  mail                       Mail                        @relation(fields: [mail_id], references: [id_mail])
+  user User @relation(fields: [user_id], references: [id_user])
+  mail Mail @relation(fields: [mail_id], references: [id_mail])
   mail_receiver_interactions Mail_receiver_interaction[]
 
-  created_by User  @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("MailReceiverCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailReceiverUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Event {
-  id_event String     @id @default(uuid())
-  type     Event_type
+  id_event String @id @default(uuid())
+  type Event_type
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   mails Mail[]
 
-  created_by User  @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("EventCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("EventUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Mail_receiver_interaction {
-  id_mail_receiver_interaction String           @id @default(uuid())
-  mail_receiver_id             String
-  type                         Interaction_type
+  id_mail_receiver_interaction String @id @default(uuid())
+  mail_receiver_id String
+  type Interaction_type
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   mail_receiver Mail_receiver @relation(fields: [mail_receiver_id], references: [id_mail_receiver])
 
-  created_by User  @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("MailReceiverInteractionCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("MailReceiverInteractionUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Summary {
-  id_summary  String @id @default(uuid())
+  id_summary String @id @default(uuid())
   semester_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   semester Semester @relation(fields: [semester_id], references: [id_semester])
 
-  created_by User  @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("SummaryCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("SummaryUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Notification {
-  id_notification String              @id @default(uuid())
-  user_id         String
-  type            Notification_type
-  status          Notification_status
+  id_notification String @id @default(uuid())
+  user_id String
+  type Notification_type 
+  status Notification_status
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   user User @relation(fields: [user_id], references: [id_user])
 
-  created_by User  @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("NotificationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("NotificationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Company {
-  id_company       String @id @default(uuid())
+  id_company String @id @default(uuid())
   company_admin_id String
-  name             String
-  naf_code         String
-  address          String
-  email            String
-  phone            String
-  blacklisted Boolean @default(false)
+  name String
+  naf_code String
+  address String
+  email String
+  phone String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  company_admin User        @relation(fields: [company_admin_id], references: [id_user])
-  job_offers    Job_offer[]
-  jobs          Job[]
+  company_admin User @relation(fields: [company_admin_id], references: [id_user])
+  job_offers Job_offer[]
+  jobs Job[]
 
-  created_by User  @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Tutor {
-  id_tutor                String   @id @default(uuid())
-  user_id                 String
-  location_preferences    String[]
+  id_tutor String @id @default(uuid())
+  user_id String 
+  location_preferences String[]
   max_students_preference Int
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user User  @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
   jobs Job[]
 
-  created_by User  @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("TutorCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("TutorUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Application {
-  id_application           String @id @default(uuid())
-  job_offer_id             String
-  user_id                  String
-  cover_letter             String
-  cover_letter_key_id      String
-  cover_letter_key_version Int
-  status                   String
+  id_application String @id @default(uuid())
+  job_offer_id String
+  user_id String
+  cover_letter String
+  status String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user      User      @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
   job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
 
-  created_by User  @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("ApplicationCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("ApplicationUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Candidate_info {
   id_candidate_info String @id @default(uuid())
-  user_id           String
-  cv                String
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
-
-  user User @relation(fields: [user_id], references: [id_user])
-
-  created_by User  @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-}
-
-model Job_offer {
-  id_job_offer String     @id @default(uuid())
-  company_id   String
-  name         String
-  description  String
-  address      String
-  status       String
-  type         Offer_type
-  start_date   DateTime
-  end_date     DateTime
-  tags         String[]
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
-
-  company      Company       @relation(fields: [company_id], references: [id_company])
-  applications Application[]
-  jobs         Job[]
-
-  created_by User  @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-}
-
-model Defense {
-  id_defense String   @id @default(uuid())
-  job_id     String
-  jury_id    String
-  date       DateTime
-  duration   Int
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
-
-  job           Job            @relation(fields: [job_id], references: [id_job])
-  user_defenses User_defense[]
-
-  created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-}
-
-model User_defense {
-  id_user_defense String            @id @default(uuid())
-  user_id         String
-  defense_id      String
-  type            Defense_user_type
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
-
-  defense Defense @relation(fields: [defense_id], references: [id_defense])
-  user    User    @relation(fields: [user_id], references: [id_user])
-
-  created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-}
-
-model Availability {
-  id_availability String @id @default(uuid())
-  status Availability_status
-  day DayWeek
-  hour String
-  id_availability String @id @default(uuid())
-  status Availability_status
-  day DayWeek
-  start_hour   DateTime
-  end_hour     DateTime
   user_id String
+  cv String
 
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
   updated_by_user_id String
 
-  created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  user User       @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
 
+  created_by User @relation("CandidateInfoCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("CandidateInfoUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
 
+model Job_offer {
+  id_job_offer String @id @default(uuid())
+  company_id String
+  name String
+  description String
+  address String
+  status String
+  type Offer_type
+  start_date DateTime
+  end_date DateTime
+  tags String[]
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  company Company @relation(fields: [company_id], references: [id_company])
+  applications Application[]
+  jobs Job[]
+
+  created_by User @relation("JobOfferCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JobOfferUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Defense {
+  id_defense String @id @default(uuid())
+  job_id String
+  jury_id String
+  date DateTime
+  duration Int
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  job Job @relation(fields: [job_id], references: [id_job])
+  user_defenses User_defense[]
+
+  created_by User @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model User_defense {
+  id_user_defense String @id @default(uuid())
+  user_id String
+  defense_id String
+  type Defense_user_type
+
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String
+
+  defense Defense @relation(fields: [defense_id], references: [id_defense])
+  user User @relation(fields: [user_id], references: [id_user])
+
+  created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Job {
-  id_job       String   @unique @default(uuid())
-  user_id      String
-  company_id   String
+  id_job String @unique @default(uuid())
+  user_id String
+  company_id String
   job_offer_id String
-  tutor_id     String
-  start_date   DateTime
-  end_date     DateTime
+  tutor_id String
+  start_date DateTime
+  end_date DateTime
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user      User      @relation(fields: [user_id], references: [id_user])
-  company   Company   @relation(fields: [company_id], references: [id_company])
+  user User @relation(fields: [user_id], references: [id_user])
+  company Company @relation(fields: [company_id], references: [id_company])
   job_offer Job_offer @relation(fields: [job_offer_id], references: [id_job_offer])
-  tutor     Tutor     @relation(fields: [tutor_id], references: [id_tutor])
-  defenses  Defense[]
+  tutor Tutor @relation(fields: [tutor_id], references: [id_tutor])
+  defenses Defense[]
 
-  created_by User  @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   @@id([user_id, company_id, job_offer_id, tutor_id])
 }
 
 model User_module {
-  user_id   String
-  module_id String
-  td_hours  Int
-  tp_hours  Int
-  cm_hours  Int
-  pe_hours  Int
+  user_id String 
+  module_id String 
+  td_hours Int
+  tp_hours Int
+  cm_hours Int
+  pe_hours Int
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user   User   @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
   module Module @relation(fields: [module_id], references: [id_module])
 
-  created_by User  @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  created_by User @relation("UserModuleCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User @relation("UserModuleUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   @@id([user_id, module_id])
 }
 
 model Module_skill {
-  module_id   String
-  skill_id    String
+  module_id String
+  skill_id String
   coefficient Int
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   module Module @relation(fields: [module_id], references: [id_module])
-  skill  Skill  @relation(fields: [skill_id], references: [id_skill])
+  skill Skill @relation(fields: [skill_id], references: [id_skill])
 
   @@id([module_id, skill_id])
 }
 
 model User_access {
-  access_id String
-  user_id   String
+  access_id String 
+  user_id String 
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
-  user   User   @relation(fields: [user_id], references: [id_user])
+  user User @relation(fields: [user_id], references: [id_user])
   access Access @relation(fields: [access_id], references: [id_access])
 
   @@id([access_id, user_id])
 }
 
 model Role_access {
-  access_id String
-  role_id   String
+  access_id String 
+  role_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   access Access @relation(fields: [access_id], references: [id_access])
-  role   Role   @relation(fields: [role_id], references: [id_role])
+  role Role @relation(fields: [role_id], references: [id_role])
 
   @@id([access_id, role_id])
 }
 
 model User_role {
-  role_id String
-  user_id String
+  role_id String 
+  user_id String 
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
+  created_date DateTime @default(now())
+  updated_date DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
-  updated_by_user_id String?
+  updated_by_user_id String
 
   user User @relation(fields: [user_id], references: [id_user])
   role Role @relation(fields: [role_id], references: [id_role])
 
   @@id([role_id, user_id])
 }
-
-
-
-
 
 //Enum
 
@@ -988,8 +847,8 @@ enum Interaction_type {
 }
 
 enum Offer_type {
-  internship
-  alternation
+    internship
+    alternation
 }
 
 enum status {
@@ -1002,33 +861,4 @@ enum Defense_user_type {
   judge
   student
   tutor
-}
-
-enum Availability_status {
-  available
-  lowUnavailable
-  hightUnavailable
-}
-
-enum DayWeek {
-  Monday
-  Tuesday 
-  Wednesday 
-  Thursday 
-  Friday 
-  Saturday 
-  Tuesday 
-  Wednesday 
-  Thursday 
-  Friday 
-  Saturday 
-  Sunday
-}
-
-enum LessonType {
-  CM
-  TP
-  TD
-  PE
-  DS
 }
