@@ -38,7 +38,7 @@ export class RoleController{
             const result = this.roleService.delRole(role_id);
 
             if(result){
-                res.status(200).json({message:"Role deletes" + role_id})
+                res.status(200).json({message:"Role deletes"})
             }
             else{
                 res.status(400).json({ error: 'USR-CR-001', message: "Error during deleting role" });
