@@ -4,6 +4,7 @@ package-lock.json
 
 # Build directory
 .build_output/
+.build/
 
 # Env
 .env*.local
@@ -12,4 +13,4 @@ package-lock.json
 # Intellij
 .idea
 
-prisma/generated
+prisma/generated/
