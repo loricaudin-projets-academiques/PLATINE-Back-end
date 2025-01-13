@@ -49,4 +49,30 @@ export class RoleController{
             res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
         }
     }
+
+    UpdateRole = async(req: Request, res: Response) => {
+        try{
+            interface updateRoleInterface {
+                role_id: string;
+                role_name: string;
+                userid: string;
+                delete_access: string[];
+                new_access: string[];
+            }
+            const { role_id, role_name, userid, delete_access, new_access}: updateRoleInterface = req.body
+        
+            const result = this.roleService.updateRole(role_id,role_name,userid,delete_access,new_access);
+
+            if(result){
+                res.status(200).json({message:"Role updates"})
+            }
+            else{
+                res.status(400).json({ error: 'USR-CR-001', message: "Error during updating role" });
+            }
+        }
+        catch(error){
+            console.log(error);
+            res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
+        }
+    }
 }

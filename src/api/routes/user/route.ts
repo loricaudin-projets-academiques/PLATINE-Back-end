@@ -7,5 +7,6 @@ export const createUserRouter = (userController: RoleController) => {
 
     router.post("/createrole", userController.CreateRole);
     router.post("/deleterole", userController.DeleteRole);
+    router.post("/updaterole", userController.UpdateRole);
     return router
 }
