@@ -3,7 +3,6 @@
     "version": "1.0.0",
     "description": "",
     "main": "server.js",
-    "main": "server.js",
     "scripts": {
         "init": "npm install -D @types/node autoprefixer eslint eslint-config-next nodemon bcrypt @types/bcrypt cookie-parser @types/cookie-parser jsonwebtoken @types/jsonwebtoken typescript",
         "dev": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma && nodemon --watch . --ext js,json,hbs,html,ts --exec \"npx tsx ./src/server.ts\"",
@@ -66,8 +65,7 @@
         "mongoose": "^8.9.0",
         "prisma": "^5.22.0",
         "ts-jest": "^29.2.5",
-        "uuid": "^11.0.3",
+        "uuid": "^11.0.5",
         "zod": "^3.24.1"
     }
 }
-
