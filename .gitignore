@@ -5,6 +5,7 @@ package-lock.json
 
 # Build directory
 .build_output/
+.build/
 
 # Env
 .env*.local
@@ -13,6 +14,4 @@ package-lock.json
 # Intellij
 .idea
 
-prisma/generated/*
-prisma/migrations/migration_lock.toml
-prisma/migrations/migration_lock.toml
+prisma/generated/
