@@ -1,4 +1,4 @@
-import { EncryptedData, IKeyProvider } from '@/types/encryption.types';
+import { EncryptedData, IKeyProvider } from '@/types/EncryptionDataType';
 import * as crypto from 'crypto';
 import logger from '@/utils/logger';
 

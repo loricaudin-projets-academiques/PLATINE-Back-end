@@ -17,10 +17,12 @@ model User {
   address                  String
   phone_number             String
   birth_date               DateTime
+  ressourceCode            Int?
   legal_guardian_phone     String?
   legal_guardian_firstname String?
   legal_guardian_lastname  String?
   id_group                 String?
+  refresh_token            String?
 
   created_date DateTime @default(now())
   updated_date DateTime @default(now())
@@ -166,6 +168,7 @@ model Group {
   id_group        String  @id @default(uuid())
   group_name      String
   class_id        String
+  resourceCode    Int?
   parent_group_id String?
 
   created_date       DateTime @default(now())
@@ -727,6 +730,7 @@ model Availability {
   status Availability_status
   priority Int?
   day DayWeek
+  comment String?
   start_hour   DateTime
   end_hour     DateTime
   user_id String
