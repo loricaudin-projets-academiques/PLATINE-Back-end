@@ -33,5 +33,27 @@ export class RoleService {
         
     }
     
+    async delRole(id_role_todelete: string): Promise<boolean> {
+        try{
+            await prisma.$transaction(async (prisma) => {
+                await prisma.role_access.deleteMany({
+                    where: {
+                        role_id: id_role_todelete,
+                    },
+                }),
+
+                await prisma.role.delete({
+                    where: {
+                        id_role: id_role_todelete,
+                    },
+                })
+            });
+
+            return true;
+        }
+        catch{
+            return false
+        }
+    }
 }
     
