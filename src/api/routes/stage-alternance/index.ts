@@ -12,6 +12,7 @@ export const createStagAlternanceRouter = (jobController: JobController, jobOffe
 
     router.post("/job-offer/add", validateJobOfferCreation, jobOfferController.addOffer)
     router.post("/job/add", validateJobCreation, jobController.addJob)
+    router.get("/job/:id", jobController.getJobById)
     router.get("/job-offer", jobOfferController.getAll)
     router.get("/job-offer/:id", validateJobOfferGetByIdRequest, jobOfferController.getById)
     router.get("/company", companyController.getAll)

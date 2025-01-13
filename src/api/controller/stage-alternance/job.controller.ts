@@ -21,6 +21,18 @@ export class JobController {
         }
     }
 
+    getJobById = async (req: Request<{ id: string }, {}, {}>, res: Response) => {
+        try {
+            const job = await this.jobService.findJobById(req.params.id);
+            if (!job)
+                throw new Error("Job not found");
+
+            res.status(200).json(job);
+        } catch (error) {
+            res.status(400).json({ error: error });
+        }
+    }
+
 }
 
 
