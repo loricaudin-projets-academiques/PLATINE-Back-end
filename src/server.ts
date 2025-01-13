@@ -2,7 +2,7 @@ import app from './app';
 import { Server } from 'http';
 import logger from './utils/logger';
 
-const port = process.env.PORT || 3001;
+const port = process.env.PORT || 3002;
 let server: Server | null = null;
 
 if (process.env.NODE_ENV !== 'test') {
