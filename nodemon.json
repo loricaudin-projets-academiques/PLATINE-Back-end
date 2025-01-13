@@ -6,6 +6,6 @@
     "ignore": [],
     "exec": "npx tsx ./src/server.ts",
     "events": {
-        "restart": "lsof -t -i:3002 | xargs -r kill -9"
+        "restart": "lsof -t -i:3001 | xargs -r kill -9"
     }
 }
