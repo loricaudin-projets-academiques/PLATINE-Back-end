@@ -18,6 +18,6 @@ const companyService = new CompanyService()
 
 //Controller
 
-router.use("ress",ress)
+router.use("/ress",ress)
 
 export default router;
