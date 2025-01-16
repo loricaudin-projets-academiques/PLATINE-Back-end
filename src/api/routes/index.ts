@@ -7,23 +7,18 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { UserController } from "../controller/user/user.controler";
-import { createUserRouter } from "./user/route";
-=======
+
+import { UserController } from "@/controller/user/user.controller";
+
 import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
 import { UserService } from "../services/user/user.services";
-import { UserController } from "../controller/user/user.controller";
->>>>>>> 8ebd3c98e47fc99e09830d70c55ae1b1b06d4bbe
-=======
-import { RoleController } from "../controller/user/role.controler";
-import { createUserRouter } from "./user/route";
-import { RoleService,} from "../services/user/role.service";
->>>>>>> feat/createrole
+
+import { RoleController } from "@/controller/user/role.controller";
+import { RoleService } from "../services/user/role.service";
+
 const router = express.Router();
 
 // router.use(authorizationMiddleware)
@@ -50,6 +45,6 @@ const roleController = new RoleController(roleService)
 router.use("/edt", authorizationMiddleware, edtRouteur)
 router.use("/stag-alt", authorizationMiddleware, createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
 router.use("/auth", createAuthRouter(authController))
-router.use("/user", createUserRouter(userController))
+router.use("/user", createUserRouter(userController, roleController))
 
 export default router;
