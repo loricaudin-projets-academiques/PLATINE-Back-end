@@ -35,23 +35,17 @@ router.get("/", authorizationMiddleware, async (req, res) => {
 //Service
 const jobOfferService = new JobOfferService()
 const companyService = new CompanyService()
-<<<<<<< HEAD
 const authService = new AuthService()
 const userService = new UserService()
-=======
 const roleService = new RoleService()
->>>>>>> feat/createrole
 
 //Controller
 const alternanceController = new AlternanceController(jobOfferService)
 const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
-<<<<<<< HEAD
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
-=======
-const userController = new RoleController(roleService)
->>>>>>> feat/createrole
+const roleController = new RoleController(roleService)
 
 router.use("/edt", authorizationMiddleware, edtRouteur)
 router.use("/stag-alt", authorizationMiddleware, createStagAlternanceRouter(alternanceController, jobOfferController, companyController))
