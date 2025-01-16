@@ -1,4 +1,6 @@
-import enumService from "@/api/services/enum.service";
+import enumService from "@/services/enum.service";
+
+
 
 
 export const checkStringNotEmpty = (string: string): boolean => {
