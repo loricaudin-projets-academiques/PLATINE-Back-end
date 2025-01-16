@@ -3,6 +3,7 @@ import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import mail from "./mail/index"
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -19,5 +20,6 @@ const companyService = new CompanyService()
 //Controller
 
 router.use("/ress",ress)
+router.use("/mail",mail)
 
 export default router;
