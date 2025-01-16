@@ -2,8 +2,10 @@ import { User } from "@prisma/client";
 import prisma from "@/libs/prisma";
 
 export class UserService {
-    async GetListUsers() {
+    async GetListUsers(filter: any) {
         
+        console.log("Filtre des utilisateurs (pas encore fonctionnel) : " + filter);
+
         const users: User[] = await prisma.user.findMany({});
 
         for(let user of users) {
@@ -27,5 +29,4 @@ export class UserService {
             throw "L'utilisateur est introuvable"
         }
     }
-
 }

@@ -9,7 +9,7 @@ export class UserController {
     }
 
     listUsers = async (req: Request, res: Response): Promise<void> => {
-        const users: User[] = await this.userService.GetListUsers();
+        const users: User[] = await this.userService.GetListUsers(req.query);
         
         res.status(200).json(users);
         
