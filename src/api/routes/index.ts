@@ -1,5 +1,4 @@
 import express from "express";
-import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
