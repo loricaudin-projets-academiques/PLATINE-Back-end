@@ -1,4 +1,5 @@
 import express from "express";
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { CompanyService } from "../services/stag-alternance/company.service";
@@ -17,5 +18,6 @@ const companyService = new CompanyService()
 
 //Controller
 
+router.use("/ress",ress)
 
 export default router;
