@@ -1,4 +1,5 @@
 import express from "express";
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
@@ -84,6 +85,7 @@ const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
 
+router.use("/ress",ress)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
