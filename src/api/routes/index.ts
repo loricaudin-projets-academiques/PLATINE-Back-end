@@ -8,6 +8,7 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import mail from "./mail/index"
 
 import { UserController } from "@/controller/user/user.controller";
 
@@ -94,5 +95,6 @@ router.use("/grade", createGradeRouter(moduleController, evaluationController, e
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("ress",ress)
+router.use("/mail",mail)
 
 export default router;
