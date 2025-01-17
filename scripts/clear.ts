@@ -9,6 +9,17 @@ async function clear() {
         logger.info("Deleting summaries...");
         await prisma.summary.deleteMany();
 
+        // Delete mentor and tutor disponibilities first as they reference defense ranges
+        logger.info("Deleting mentor disponibilities...");
+        await prisma.mentor_Disponibility.deleteMany();
+
+        logger.info("Deleting tutor disponibilities...");
+        await prisma.tutor_Disponibility.deleteMany();
+
+        // Delete defense ranges before jobs
+        logger.info("Deleting defense ranges...");
+        await prisma.defense_Range.deleteMany();
+
         // Delete user defenses as they reference both users and defenses
         logger.info("Deleting user defenses...");
         await prisma.user_defense.deleteMany();
@@ -41,6 +52,26 @@ async function clear() {
         logger.info("Deleting companies...");
         await prisma.company.deleteMany();
 
+        // Delete user modules
+        logger.info("Deleting user modules...");
+        await prisma.user_module.deleteMany();
+
+        // Delete evaluations
+        logger.info("Deleting evaluations...");
+        await prisma.evaluation.deleteMany();
+
+        // Delete modules
+        logger.info("Deleting modules...");
+        await prisma.module.deleteMany();
+
+        // Delete curriculum
+        logger.info("Deleting curriculum...");
+        await prisma.curriculum.deleteMany();
+
+        // Delete student availabilities
+        logger.info("Deleting availabilities...");
+        await prisma.availability.deleteMany();
+
         // Delete students from groups first (to avoid circular references)
         logger.info("Updating users to remove group references...");
         await prisma.user.updateMany({
@@ -61,23 +92,24 @@ async function clear() {
         logger.info("Deleting semesters...");
         await prisma.semester.deleteMany();
 
-        // Delete user modules
-        logger.info("Deleting user modules...");
-        await prisma.user_module.deleteMany();
+        // Delete user accesses and roles
+        logger.info("Deleting user accesses...");
+        await prisma.user_access.deleteMany();
 
-        // Delete evaluations
-        logger.info("Deleting evaluations...");
-        await prisma.evaluation.deleteMany();
+        logger.info("Deleting user roles...");
+        await prisma.user_role.deleteMany();
 
-        // Delete modules
-        logger.info("Deleting modules...");
-        await prisma.module.deleteMany();
+        logger.info("Deleting role accesses...");
+        await prisma.role_access.deleteMany();
 
-        // Delete curriculum
-        logger.info("Deleting curriculum...");
-        await prisma.curriculum.deleteMany();
+        // Delete roles and accesses
+        logger.info("Deleting roles...");
+        await prisma.role.deleteMany();
 
-        // Now we can safely delete users
+        logger.info("Deleting accesses...");
+        await prisma.access.deleteMany();
+
+        // Finally delete users
         logger.info("Deleting users...");
         await prisma.user.deleteMany();
 
