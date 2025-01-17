@@ -90,11 +90,12 @@ export class TutorController {
 
             job.tutor_id = tutorId
 
-            var result = await this.jobService.updateJob(jobId,job);
+            var result = await this.jobService.updateJob(jobId,{ tutor_id: tutorId });
             if (!result) throw new Error("Failed to add tutor on Job");
 
             res.status(200).json("Add tutor to job");
         } catch (error) {
+            console.error("Error adding tutor to job:", error);
             res.status(400).json({ error: error });
         }
     };
