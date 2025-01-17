@@ -4,7 +4,13 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN apt-get update && apt-get install -y lsof
+
+RUN npm install --legacy-peer-deps
+
+RUN npm install jsonwebtoken
+
+RUN npm rebuild bcrypt --build-from-source
 
 RUN npm install -g prisma
 
@@ -14,3 +20,4 @@ RUN npx prisma generate
 
 EXPOSE 3001
 
+CMD ["npm", "run", "dev"]

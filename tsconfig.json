@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "strict": true,
     "lib": [
       "ES2020",
       "ESNext"
@@ -11,6 +12,30 @@
     "types": [
       "node",
       "jest"
-    ]
+    ],
+    "typeRoots": [
+      "./node_modules/@types",
+      "./types"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@/config/*": [
+        "./src/config/*"
+      ],
+      "@/constants/*": [
+        "./src/constants/*"
+      ],
+      "@/controller/*": [
+        "./src/api/controller/*"
+      ],
+      "@/routes/*": [
+        "./src/api/routes/*"
+      ],
+      "@/api/*": [
+        "./src/api/*"
+      ]
+    }
   },
 }
