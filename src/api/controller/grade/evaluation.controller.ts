@@ -31,4 +31,15 @@ export class EvaluationController {
             res.status(500).json({ error: 'Failed to retrieve evaluations' });
         }
     }
+
+    create = async (req: Request, res: Response) => {
+        const evaluationData = req.body;
+
+        try {
+            const newEvaluation = await this.evaluationService.create(evaluationData);
+            res.status(200).json(newEvaluation);
+        } catch (error) {
+            res.status(500).json({ error: 'Failed to create evaluation' });
+        }
+    }
 }

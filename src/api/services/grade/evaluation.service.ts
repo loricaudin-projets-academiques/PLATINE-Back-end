@@ -47,4 +47,24 @@ export class EvaluationService {
             return [];
         }
     }
+
+    async create(evaluationData: any): Promise<any> {
+        if (!evaluationData) {
+            return null;
+        }
+
+        try {
+            const evaluationDate = new Date(evaluationData.evaluation_date);
+            evaluationData.grade_deadline = new Date(evaluationDate.getTime() + 3 * 7 * 24 * 60 * 60 * 1000); // Add 3 weeks
+
+            const newEvaluation = await prisma.evaluation.create({
+                data: evaluationData
+            });
+
+            return newEvaluation;
+        } catch (error) {
+            logger.error('Error creating evaluation:', {error, evaluationData});
+            return null;
+        }
+    }
 }

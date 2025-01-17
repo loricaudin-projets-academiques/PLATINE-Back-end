@@ -11,5 +11,6 @@ export const createGradeRouter = (moduleController: ModuleController, evaluation
     router.get("/evaluation", evaluationController.getAll)
     router.get("/evaluation/module/:moduleId", evaluationController.getEvaluationsByModuleId)
     router.get("/evaluation/:id", evaluationController.getById)
+    router.post("/evaluation", evaluationController.create)
     return router
 }
