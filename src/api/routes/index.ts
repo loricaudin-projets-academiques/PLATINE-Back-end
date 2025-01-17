@@ -14,6 +14,8 @@ import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
 import { UserService } from "../services/user/user.services";
 import { UserController } from "../controller/user/user.controller";
+import { TutorController } from "../controller/stage-alternance/tutor.controller";
+import { TutorService } from "../services/stag-alternance/tutor.service";
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -28,6 +30,7 @@ const companyService = new CompanyService()
 const authService = new AuthService()
 const userService = new UserService()
 const jobService = new JobService()
+const tutorService = new TutorService()
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService)
@@ -35,9 +38,10 @@ const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
+const tutorController = new TutorController(tutorService)
 
 router.use("/edt", edtRouteur)
-router.use("/stag-alt", createStagAlternanceRouter(jobController,jobOfferController, companyController))
+router.use("/stag-alt", createStagAlternanceRouter(jobController,jobOfferController, companyController, tutorController))
 router.use("/auth", createAuthRouter(authController))
 router.use("/user", createUserRouter(userController))
 

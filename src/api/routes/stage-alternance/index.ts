@@ -7,8 +7,10 @@ import { validateJobOfferCreation } from "@/api/middlewares/stag-alt/jobOffer.va
 import { validateJobCreation } from "@/api/middlewares/stag-alt/job.validation.middleware";
 
 import { Router } from "express";
+import { TutorController } from "@/api/controller/stage-alternance/tutor.controller";
+import { validateTutorCreation } from "@/api/middlewares/stag-alt/tutor.validation.middleware";
 
-export const createStagAlternanceRouter = (jobController: JobController, jobOfferController: JobOfferController, companyController: CompanyController) => {
+export const createStagAlternanceRouter = (jobController: JobController, jobOfferController: JobOfferController, companyController: CompanyController, tutorController: TutorController) => {
     const router = Router();
 
     router.post("/job-offer/add", validateJobOfferCreation, jobOfferController.addOffer)
@@ -19,6 +21,7 @@ export const createStagAlternanceRouter = (jobController: JobController, jobOffe
     router.get("/company", companyController.getAll)
     router.get("/company/:id", validateCompanyGetByIdRequest, companyController.getById)
     router.get("/company/:id/blacklist", validateCompanyGetByIdRequest, companyController.blacklist)
+    router.post("/tutor/create", validateTutorCreation, tutorController.createTutor)
     return router
 }
 

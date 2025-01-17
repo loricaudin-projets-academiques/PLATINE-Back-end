@@ -23,9 +23,9 @@ services:
                       - node_modules/
                 - action: rebuild
                   path: package.json
-        #volumes:
-            #- .:/app
-            #- /app/node_modules
+        volumes:
+            - .:/app
+            - /app/node_modules
 
     db:
         image: postgres:13
