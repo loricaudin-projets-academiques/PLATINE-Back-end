@@ -63,7 +63,6 @@ router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/auth", createAuthRouter(authController))
 router.use("/user", createUserRouter(userController))
-router.use("/stag-alt", createStagAlternanceRouter(jobOfferController, companyController))
 router.use("/grade", createGradeRouter(moduleController, evaluationController))
 
 export default router;
