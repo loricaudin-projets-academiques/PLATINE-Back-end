@@ -172,6 +172,9 @@ export class ModificationTicketService {
                             }
                         }
                     }
+                },
+                where: {
+                    status: "pending"
                 }
             })
             return tickets

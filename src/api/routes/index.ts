@@ -14,7 +14,7 @@ import { UserService } from "../services/user/user.services";
 import { UserController } from "../controller/user/user.controller";
 const router = express.Router();
 
-router.use(authorizationMiddleware)
+// router.use(authorizationMiddleware)
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" })
