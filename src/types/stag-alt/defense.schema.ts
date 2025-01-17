@@ -2,7 +2,9 @@ import { z } from "zod";
 
 export const CreateDefenseSchema = z.object({
     job_id: z.string().uuid("Invalid job ID format"),
-    jury_id: z.string().uuid("Invalid jury ID format"),
+    tuteur_id: z.string().uuid("Invalid tuteur ID format"),
+    candid_id: z.string().uuid("Invalid candidat ID format"),
+    mentor: z.string().min(1, "Mentor name is required"),
     date: z.string().datetime("Invalid date format"),
     duration: z.number().min(1, "Duration must be at least 1 minute")
 });

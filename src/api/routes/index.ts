@@ -21,6 +21,11 @@ import { DefenseService } from "../services/stag-alternance/defense.service";
 import { DefenseRangeService } from "../services/stag-alternance/defenseRange.service";
 import { TutorDisponibilityService } from "../services/stag-alternance/tutorDisponibility.service";
 import { MentorDisponibilityService } from "../services/stag-alternance/mentorDisponibility.service";
+import {ModuleService} from '@/api/services/grade/module.service';
+import {ModuleController} from '@/controller/grade/module.controller';
+import { EvaluationController} from '@/controller/grade/evaluation.controller';
+import {createGradeRouter} from '@/routes/grade';
+import { EvaluationService } from "../services/grade/evaluation.service";
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -40,6 +45,8 @@ const defenseService = new DefenseService()
 const defenseRangeService = new DefenseRangeService()
 const tutorDisponibilityService = new TutorDisponibilityService()
 const mentorDisponilityService = new MentorDisponibilityService()
+const moduleService = new ModuleService()
+const evaluationService = new EvaluationService()
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService)
@@ -49,10 +56,13 @@ const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
 const tutorController = new TutorController(tutorService)
 const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
+const moduleController = new ModuleController(moduleService)
+const evaluationController = new EvaluationController(evaluationService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/auth", createAuthRouter(authController))
 router.use("/user", createUserRouter(userController))
+router.use("/grade", createGradeRouter(moduleController, evaluationController))
 
 export default router;

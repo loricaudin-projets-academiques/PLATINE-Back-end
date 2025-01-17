@@ -9,7 +9,7 @@ import { UserDefenseService } from "@/api/services/stag-alternance/userDefense.s
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import prisma from "@/libs/prisma";
 import logger from "@/utils/logger";
-import { Defense_user_type, Offer_type, status } from "@prisma/client";
+import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
 
@@ -159,19 +159,20 @@ async function seed() {
 
         // Create a job offer
         logger.info("Creating job offer...");
-        const jobOfferData = {
+        const jobOfferData: Prisma.Job_offerUncheckedCreateInput = {
             company_id: company.id_company,
             name: "Full Stack Developer Intern",
             description: "Looking for a passionate developer intern",
             address: "123 Tech Street",
-            status: status.pending,
-            type: Offer_type.internship,
+            status: "open", // Utilisez "open" au lieu de status.pending
+            type: "internship", // Utilisez "internship" au lieu de Offer_type.internship
             start_date: new Date("2024-09-01"),
             end_date: new Date("2025-08-31"),
             tags: ["javascript", "react", "node"],
             created_by_user_id: adminUser.id_user,
             updated_by_user_id: adminUser.id_user
         };
+        
         await jobOfferService.create(jobOfferData);
 
         const jobOffer = await prisma.job_offer.findFirst({
@@ -240,7 +241,9 @@ async function seed() {
         logger.info("Creating defense...");
         const defenseData = {
             job_id: job.id_job,
-            jury_id: regularUser.id_user,
+            tutor_id: regularUser.id_user, // Changez jury_id en tutor_id
+            candid_id: studentUser.id_user, // Ajoutez l'ID du candidat
+            mentor: "Mentor Name", // Ajoutez un nom de mentor
             date: new Date("2025-06-15"),
             duration: 60,
             created_by_user_id: adminUser.id_user,
@@ -316,12 +319,15 @@ async function seed() {
 
         // Create evaluation
         logger.info("Creating evaluation...");
-        const evaluationData = {
-            module_id: module.id_module,
-            evaluation_date: new Date("2024-11-15"),
-            grade_deadline: new Date("2024-11-30"),
-            created_by_user_id: adminUser.id_user,
-        }
+        const evaluationData = await prisma.evaluation.create({
+            data: {
+                module_id: module.id_module,
+                evaluation_date: new Date("2024-11-15"),
+                grade_deadline: new Date("2024-11-30"),
+                created_by_user_id: adminUser.id_user,
+                name: "eval"
+            }
+        });
 
         logger.success("Seed completed successfully!");
     } catch (error) {

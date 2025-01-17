@@ -23,8 +23,10 @@ export const createStagAlternanceRouter = (jobController: JobController, jobOffe
     router.get("/company", companyController.getAll)
     router.get("/company/:id", validateCompanyGetByIdRequest, companyController.getById)
     router.get("/company/:id/blacklist", validateCompanyGetByIdRequest, companyController.blacklist)
+    router.get("/company/:id/unblacklist", validateCompanyGetByIdRequest, companyController.unblacklist)
     router.post("/tutor/create", validateTutorCreation, tutorController.createTutor)
     router.get("/tutor/:id/remove", tutorController.removeTutor)
+    router.get("/tutor/:id", tutorController.getTutorById)
 
     router.post("/defense", validateDefenseCreation, defenseController.createDefense)
     router.post("/defense-range", validateDefenseRangeCreation, defenseController.createDefenseRange)
