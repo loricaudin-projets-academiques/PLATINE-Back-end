@@ -130,6 +130,8 @@ model User {
   jobs                 Job[]
   user_defense         User_defense[]
 
+  defenses_as_tutor     Defense[] @relation("DefenseTutor")
+  defenses_as_candidate Defense[] @relation("DefenseCandidate")
   updated_users User[] @relation("UpdatedBy")
 
   Availability Availability[]
@@ -694,7 +696,9 @@ model Job_offer {
 model Defense {
   id_defense String   @id @default(uuid())
   job_id     String
-  jury_id    String
+  tutor_id   String
+  candid_id  String
+  mentor     String
   date       DateTime
   duration   Int
 
@@ -704,6 +708,8 @@ model Defense {
   updated_by_user_id String?
 
   job           Job            @relation(fields: [job_id], references: [id_job])
+  tutor         User           @relation("DefenseTutor", fields: [tutor_id], references: [id_user])
+  candidate     User           @relation("DefenseCandidate", fields: [candid_id], references: [id_user])
   user_defenses User_defense[]
 
   created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])

@@ -15,7 +15,8 @@ export class DefenseController {
 
     createDefense = async (req: Request, res: Response): Promise<void> => {
         try {
-            const { job_id, jury_id, date, duration } = req.body;
+            const { job_id, tuteur_id, candid_id, mentor, date, duration } = req.body;
+            
             if (!req.user || !req.user.id_user) {
                 res.status(401).json({ error: "User not authenticated" });
                 return;
@@ -23,14 +24,11 @@ export class DefenseController {
             
             const userId = req.user.id_user;
 
-            if (!userId) {
-                res.status(401).json({ error: "User not authenticated" });
-                return;
-            }
-
             const defenseData: Prisma.DefenseUncheckedCreateInput = {
                 job_id,
-                jury_id,
+                tutor_id: tuteur_id,
+                candid_id,
+                mentor,
                 date: new Date(date),
                 duration,
                 created_by_user_id: userId,
@@ -93,7 +91,6 @@ export class DefenseController {
 
             let success = true;
 
-            // Créer une disponibilité pour chaque date
             for (const date of dates) {
                 const disponibilityData: Prisma.Tutor_DisponibilityUncheckedCreateInput = {
                     defense_range_id,
@@ -132,7 +129,6 @@ export class DefenseController {
 
             let success = true;
 
-            // Créer une disponibilité pour chaque date
             for (const date of dates) {
                 const disponibilityData: Prisma.Mentor_DisponibilityUncheckedCreateInput = {
                     defense_range_id,
