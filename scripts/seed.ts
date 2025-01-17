@@ -257,17 +257,20 @@ async function seed() {
         if (!defense) throw new Error("Defense not found");
 
         logger.info("Creating defense range...");
+        const today = new Date();
+        const sevenDaysLater = new Date(today);
+        sevenDaysLater.setDate(today.getDate() + 7);
+
         const defenseRange = await prisma.defense_Range.create({
             data: {
                 job_id: job.id_job,
-                start_date: new Date(),
-                end_date: new Date(new Date().getDate() + 7),
+                start_date: today,
+                end_date: sevenDaysLater,
                 created_by_user_id: adminUser.id_user,
                 updated_by_user_id: adminUser.id_user
             }
         });
 
-        // Create tutor availabilities
         logger.info("Creating tutor availabilities...");
         const tutorAvailabilities = await Promise.all([
             prisma.tutor_Disponibility.create({
