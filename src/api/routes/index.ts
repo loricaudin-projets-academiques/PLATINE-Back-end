@@ -49,12 +49,12 @@ const moduleService = new ModuleService()
 const evaluationService = new EvaluationService()
 
 //Controller
-const jobOfferController = new JobOfferController(jobOfferService)
+const jobOfferController = new JobOfferController(jobOfferService, companyService,jobService, tutorService)
 const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
-const tutorController = new TutorController(tutorService)
+const tutorController = new TutorController(tutorService, jobService)
 const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
 const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)

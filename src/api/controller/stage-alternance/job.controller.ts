@@ -20,7 +20,7 @@ export class JobController {
                 var result = await this.companyService.create(companyCreateShema.parse(jobRequest.company) as Prisma.CompanyUncheckedCreateInput)
                 if (result) {
                     job.company_id = result;
-                    console.log("company created successfully");
+                    console.log("company created successfully, id = ", result);
                 } else {
                     throw new Error("Failed to create company");
                 }
@@ -32,7 +32,7 @@ export class JobController {
                 var result = await this.jobOfferService.create(JobOfferSchema.parse(jobRequest.job_offer) as Prisma.Job_offerUncheckedCreateInput)
                 if (result) {
                     job.job_offer_id = result;
-                    console.log("jobOffer created successfully");
+                    console.log("jobOffer created successfully, id =", result);
                 } else {
                     throw new Error("Failed to create jobOffer");
                 }
@@ -60,7 +60,6 @@ export class JobController {
             res.status(400).json({ error: error });
         }
     }
-
 }
 
 
