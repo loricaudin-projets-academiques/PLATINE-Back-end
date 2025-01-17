@@ -316,12 +316,14 @@ async function seed() {
 
         // Create evaluation
         logger.info("Creating evaluation...");
-        const evaluationData = {
-            module_id: module.id_module,
-            evaluation_date: new Date("2024-11-15"),
-            grade_deadline: new Date("2024-11-30"),
-            created_by_user_id: adminUser.id_user,
-        }
+        const evaluationData = await prisma.evaluation.create({
+            data: {
+                module_id: module.id_module,
+                evaluation_date: new Date("2024-11-15"),
+                grade_deadline: new Date("2024-11-30"),
+                created_by_user_id: adminUser.id_user,
+            }
+        });
 
         logger.success("Seed completed successfully!");
     } catch (error) {

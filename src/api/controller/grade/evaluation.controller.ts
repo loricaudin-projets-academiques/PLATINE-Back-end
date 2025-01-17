@@ -1,0 +1,45 @@
+import { Request, Response } from 'express';
+import { EvaluationService } from '@/api/services/grade/evaluation.service';
+
+export class EvaluationController {
+    constructor(private evaluationService: EvaluationService) {}
+
+    getAll = async (req: Request, res: Response) => {
+        const allEvaluations = await this.evaluationService.findAll();
+        res.status(200).json(allEvaluations);
+    }
+
+    getById = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const evaluationFound = await this.evaluationService.findById(id);
+
+        if (!evaluationFound) {
+            res.status(404).json({ error: 'Evaluation not found' });
+            return;
+        }
+
+        res.status(200).json(evaluationFound);
+    }
+
+    getEvaluationsByModuleId = async (req: Request, res: Response) => {
+        const { moduleId } = req.params;
+
+        try {
+            const evaluations = await this.evaluationService.findByModuleId(moduleId);
+            res.status(200).json(evaluations);
+        } catch (error) {
+            res.status(500).json({ error: 'Failed to retrieve evaluations' });
+        }
+    }
+
+    create = async (req: Request, res: Response) => {
+        const evaluationData = req.body;
+
+        try {
+            const newEvaluation = await this.evaluationService.create(evaluationData);
+            res.status(200).json(newEvaluation);
+        } catch (error) {
+            res.status(500).json({ error: 'Failed to create evaluation' });
+        }
+    }
+}
