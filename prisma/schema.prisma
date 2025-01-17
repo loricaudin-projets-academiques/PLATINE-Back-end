@@ -370,6 +370,7 @@ model Evaluation {
   evaluation_date DateTime
   grade_deadline  DateTime
   name            String
+  is_graded       Boolean  @default(false)
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
