@@ -34,7 +34,7 @@ const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
-const jobController = new JobController(jobService);
+const jobController = new JobController(jobService, jobOfferService, companyService);
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController,jobOfferController, companyController))

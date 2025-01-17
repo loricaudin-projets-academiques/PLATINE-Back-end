@@ -2,8 +2,9 @@ import { CompanyController } from "@/api/controller/stage-alternance/company.con
 import { JobOfferController } from "@/api/controller/stage-alternance/jobOffer.controller";
 import { JobController } from "@/api/controller/stage-alternance/job.controller";
 import { validateCompanyGetByIdRequest } from "@/api/middlewares/company.validation.middleware";
-import { validateJobOfferGetByIdRequest } from "@/api/middlewares/jobOffer.validation.middleware";
-import { validateJobOfferCreation, validateJobCreation } from "@/api/middlewares/jobOffer.validation.middleware";
+import { validateJobOfferGetByIdRequest } from "@/api/middlewares/stag-alt/jobOffer.validation.middleware";
+import { validateJobOfferCreation } from "@/api/middlewares/stag-alt/jobOffer.validation.middleware";
+import { validateJobCreation } from "@/api/middlewares/stag-alt/job.validation.middleware";
 
 import { Router } from "express";
 

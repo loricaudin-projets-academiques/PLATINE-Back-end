@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { companyCreateShema } from "./company.shema";
 
 const OfferTypeEnum = z.enum(["internship", "alternation"]);
 
@@ -54,6 +55,24 @@ export const JobSchema = z.object({
     updated_by_user_id: z.union([z.string(), z.null()]).optional(),
 });
 
+export const JobOfferInputSchema = z.object({
+    job_offer_id: z.string().optional(),
+    job_offer: JobOfferSchema.optional(),
+}).refine(
+    (data) => !!data.job_offer_id !== !!data.job_offer,
+    {
+        message: "You must provide either 'job_offer_id' or 'job_offer', but not both.",
+        path: [],
+    }
+);
 
-
-
+export const CompanyInputSchema = z.object({
+    company_id: z.string().optional(),
+    company: companyCreateShema.optional(),
+}).refine(
+    (data) => !!data.company_id !== !!data.company,
+    {
+        message: "You must provide either 'company_id' or 'company', but not both.",
+        path: [],
+    }
+);
