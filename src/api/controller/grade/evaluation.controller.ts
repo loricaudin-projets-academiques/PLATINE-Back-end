@@ -43,7 +43,7 @@ export class EvaluationController {
         }
     }
 
-    /*updateEvalIsGraded = async (req: Request, res: Response) => {
+    updateEvalIsGraded = async (req: Request, res: Response) => {
         const { id } = req.params;
         const { isGraded } = req.body;
 
@@ -53,5 +53,5 @@ export class EvaluationController {
         } catch (error) {
             res.status(500).json({ error: 'Failed to update evaluation' });
         }
-    }*/
+    }
 }
