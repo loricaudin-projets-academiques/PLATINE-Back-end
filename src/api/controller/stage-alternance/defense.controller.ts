@@ -1,9 +1,161 @@
-import { ApplicationService } from "@/api/services/stag-alternance/application.service";
-import { JobOfferService } from "@/api/services/stag-alternance/jobOffer.service";
+import { DefenseService } from "@/api/services/stag-alternance/defense.service";
 import { Request, Response } from "express";
+import { Prisma } from "@prisma/client";
+import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
+import { TutorDisponibilityService } from "@/api/services/stag-alternance/tutorDisponibility.service";
+import { MentorDisponibilityService } from "@/api/services/stag-alternance/mentorDisponibility.service";
 
-export class ApplicationController {
-    constructor(private applicationService: ApplicationService) { }
-    
+export class DefenseController {
+    constructor(
+        private defenseService: DefenseService,
+        private defenseRangeService: DefenseRangeService,
+        private tutorDisponibilityService: TutorDisponibilityService,
+        private mentorDisponibilityService: MentorDisponibilityService
+    ) {}
 
+    createDefense = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { job_id, jury_id, date, duration } = req.body;
+            if (!req.user || !req.user.id_user) {
+                res.status(401).json({ error: "User not authenticated" });
+                return;
+            }
+            
+            const userId = req.user.id_user;
+
+            if (!userId) {
+                res.status(401).json({ error: "User not authenticated" });
+                return;
+            }
+
+            const defenseData: Prisma.DefenseUncheckedCreateInput = {
+                job_id,
+                jury_id,
+                date: new Date(date),
+                duration,
+                created_by_user_id: userId,
+                updated_by_user_id: userId
+            };
+
+            const created = await this.defenseService.create(defenseData);
+
+            if (!created) {
+                res.status(400).json({ error: "Failed to create defense" });
+                return;
+            }
+
+            res.status(201).json({ message: "Defense created successfully" });
+        } catch (error) {
+            console.error("Error creating defense:", error);
+            res.status(500).json({ error: "Internal server error" });
+        }
+    };
+
+    createDefenseRange = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { job_id } = req.body;
+            const userId = (req.user as any)?.id_user;
+
+            if (!userId) {
+                res.status(401).json({ error: "User not authenticated" });
+                return;
+            }
+
+            const defenseRangeData: Prisma.Defense_RangeUncheckedCreateInput = {
+                job_id,
+                created_by_user_id: userId,
+                updated_by_user_id: userId
+            };
+
+            const created = await this.defenseRangeService.create(defenseRangeData);
+
+            if (!created) {
+                res.status(400).json({ error: "Failed to create defense range" });
+                return;
+            }
+
+            res.status(201).json({ message: "Defense range created successfully" });
+        } catch (error) {
+            console.error("Error creating defense range:", error);
+            res.status(500).json({ error: "Internal server error" });
+        }
+    };
+
+    createTutorDisponibilities = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { defense_range_id, dates, creator_id } = req.body;
+            const userId = (req.user as any)?.id_user;
+
+            if (!userId) {
+                res.status(401).json({ error: "User not authenticated" });
+                return;
+            }
+
+            let success = true;
+
+            // Créer une disponibilité pour chaque date
+            for (const date of dates) {
+                const disponibilityData: Prisma.Tutor_DisponibilityUncheckedCreateInput = {
+                    defense_range_id,
+                    date: new Date(date),
+                    creator_id: creator_id || userId
+                };
+
+                const created = await this.tutorDisponibilityService.create(disponibilityData);
+                if (!created) {
+                    success = false;
+                    break;
+                }
+            }
+
+            if (!success) {
+                res.status(400).json({ error: "Failed to create some tutor disponibilities" });
+                return;
+            }
+
+            res.status(201).json({ message: "Tutor disponibilities created successfully" });
+        } catch (error) {
+            console.error("Error creating tutor disponibilities:", error);
+            res.status(500).json({ error: "Internal server error" });
+        }
+    };
+
+    createMentorDisponibilities = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { defense_range_id, dates, creator_id } = req.body;
+            const userId = (req.user as any)?.id_user;
+
+            if (!userId) {
+                res.status(401).json({ error: "User not authenticated" });
+                return;
+            }
+
+            let success = true;
+
+            // Créer une disponibilité pour chaque date
+            for (const date of dates) {
+                const disponibilityData: Prisma.Mentor_DisponibilityUncheckedCreateInput = {
+                    defense_range_id,
+                    date: new Date(date),
+                    creator_id: creator_id || userId
+                };
+
+                const created = await this.mentorDisponibilityService.create(disponibilityData);
+                if (!created) {
+                    success = false;
+                    break;
+                }
+            }
+
+            if (!success) {
+                res.status(400).json({ error: "Failed to create some mentor disponibilities" });
+                return;
+            }
+
+            res.status(201).json({ message: "Mentor disponibilities created successfully" });
+        } catch (error) {
+            console.error("Error creating mentor disponibilities:", error);
+            res.status(500).json({ error: "Internal server error" });
+        }
+    };
 }
