@@ -61,7 +61,7 @@ export class DefenseController {
 
     createDefenseRange = async (req: Request, res: Response): Promise<void> => {
         try {
-            const { job_id } = req.body;
+            const { job_id, start_date, end_date } = req.body;
             const userId = (req.user as any)?.id_user;
 
             if (!userId) {
@@ -72,7 +72,9 @@ export class DefenseController {
             const defenseRangeData: Prisma.Defense_RangeUncheckedCreateInput = {
                 job_id,
                 created_by_user_id: userId,
-                updated_by_user_id: userId
+                updated_by_user_id: userId,
+                end_date: end_date,
+                start_date: start_date
             };
 
             const created = await this.defenseRangeService.create(defenseRangeData);

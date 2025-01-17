@@ -256,7 +256,6 @@ async function seed() {
         });
         if (!defense) throw new Error("Defense not found");
 
-        // Create defense range
         logger.info("Creating defense range...");
         const defenseRange = await prisma.defense_Range.create({
             data: {
