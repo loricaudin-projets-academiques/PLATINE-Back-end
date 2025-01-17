@@ -1,6 +1,8 @@
 import { Skill } from './../src/types/profRessources';
 import prisma from "@/libs/prisma";
 import { User } from "@prisma/client";
+import { randomUUID } from 'crypto';
+import { v4 as uuid } from 'uuid';
 
 
 async function seed() {
@@ -8,7 +10,7 @@ async function seed() {
     console.log("Ajout de 2 professeurs...")
     const user = await prisma.user.create({
         data:{
-                id_user: "user",
+                id_user: uuid(),
                 identifier: "admin.user",
                 password: "hashed_password_here",
                 first_name: "Admin",
@@ -17,6 +19,7 @@ async function seed() {
                 phone_number: "0123456789",
                 birth_date: new Date("1990-01-01"),
                 univ_email: "admin@university.com",
+                
         }
     })
 
@@ -25,7 +28,7 @@ async function seed() {
     console.log("Ajout d'un module")
     const module = await prisma.module.create({
         data:{
-            id_module: "nan",
+            id_module: uuid(),
             apogee_code: "dsf",
             cm_hours: 34,
             code: "oe",
@@ -34,7 +37,7 @@ async function seed() {
             td_hours: 3,
             title: "Maths",
             tp_hours: 4,
-            type: "oe"
+            type: "oe",
         }
     })
 
@@ -42,7 +45,7 @@ async function seed() {
     console.log("Ajout d'un skill")
     const skill = await prisma.skill.create({
         data: {
-            id_skill: "oe",
+            id_skill: uuid(),
             description : "dsf",
             title: "fsdf",
         }
@@ -64,7 +67,7 @@ async function seed() {
     console.log("Ajout de user_module")
     await prisma.user_module.create({
         data:{
-            module_id: user.id_user,
+            module_id: module.id_module,
             cm_hours: 3,
             created_by_user_id: user.id_user,
             pe_hours: 4,
