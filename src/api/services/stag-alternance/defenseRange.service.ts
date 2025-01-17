@@ -33,6 +33,7 @@ export class DefenseRangeService {
             logger.info('Defense range created successfully')
             return true
         } catch (error) {
+            console.log(error)
             logger.error('Failed to create defense range', { error })
             return false
         }
