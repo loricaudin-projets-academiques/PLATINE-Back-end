@@ -16,7 +16,7 @@ export class DefenseRangeService {
         })
     }
 
-    async findByJobId(jobId: string): Promise<Defense_Range[]> {
+    async findByJobId(jobId: string) {
         if (!checkStringNotEmpty(jobId)) return []
         return await prisma.defense_Range.findMany({
             where: { job_id: jobId },
