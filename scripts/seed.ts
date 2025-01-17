@@ -12,6 +12,7 @@ import logger from "@/utils/logger";
 import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
+import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -24,7 +25,7 @@ async function seed() {
     const tutorService = new TutorService();
     const jobService = new JobService();
     const candidateInfoService = new CandidateInfoService();
-    const defenseService = new DefenseService();
+    const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
 
@@ -238,6 +239,21 @@ async function seed() {
         await applicationService.create(applicationData);
 
         // Create defense
+        
+        logger.info("Creating defense range...");
+        const today = new Date();
+        const sevenDaysLater = new Date(today);
+        sevenDaysLater.setDate(today.getDate() + 7);
+        
+        const defenseRange = await prisma.defense_Range.create({
+            data: {
+                job_id: job.id_job,
+                start_date: today,
+                end_date: sevenDaysLater,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        });
         logger.info("Creating defense...");
         const defenseData = {
             job_id: job.id_job,
@@ -255,21 +271,6 @@ async function seed() {
             where: { job_id: job.id_job }
         });
         if (!defense) throw new Error("Defense not found");
-
-        logger.info("Creating defense range...");
-        const today = new Date();
-        const sevenDaysLater = new Date(today);
-        sevenDaysLater.setDate(today.getDate() + 7);
-
-        const defenseRange = await prisma.defense_Range.create({
-            data: {
-                job_id: job.id_job,
-                start_date: today,
-                end_date: sevenDaysLater,
-                created_by_user_id: adminUser.id_user,
-                updated_by_user_id: adminUser.id_user
-            }
-        });
 
         logger.info("Creating tutor availabilities...");
         const tutorAvailabilities = await Promise.all([
@@ -309,6 +310,7 @@ async function seed() {
         ]);
 
         // Create user defense
+        /*
         logger.info("Creating user defense...");
         const userDefenseData = {
             user_id: studentUser.id_user,
@@ -318,6 +320,7 @@ async function seed() {
             updated_by_user_id: adminUser.id_user
         };
         await userDefenseService.create(userDefenseData);
+        */
 
         // Create summary
         logger.info("Creating summary...");

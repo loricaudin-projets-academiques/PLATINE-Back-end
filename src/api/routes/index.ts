@@ -28,7 +28,7 @@ import {createGradeRouter} from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
 const router = express.Router();
 
-router.use(authorizationMiddleware)
+// router.use(authorizationMiddleware)
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" })
@@ -41,8 +41,8 @@ const authService = new AuthService()
 const userService = new UserService()
 const jobService = new JobService()
 const tutorService = new TutorService()
-const defenseService = new DefenseService()
 const defenseRangeService = new DefenseRangeService()
+const defenseService = new DefenseService(defenseRangeService)
 const tutorDisponibilityService = new TutorDisponibilityService()
 const mentorDisponilityService = new MentorDisponibilityService()
 const moduleService = new ModuleService()
