@@ -706,7 +706,7 @@ model Defense {
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
-  created_by_user_id String
+  created_by_user_id String?
   updated_by_user_id String?
 
   job           Job            @relation(fields: [job_id], references: [id_job])
@@ -714,7 +714,7 @@ model Defense {
   candidate     User           @relation("DefenseCandidate", fields: [candid_id], references: [id_user])
   user_defenses User_defense[]
 
-  created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
+  created_by User?  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 

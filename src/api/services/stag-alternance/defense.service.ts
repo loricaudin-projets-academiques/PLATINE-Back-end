@@ -1,9 +1,14 @@
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
-import { Prisma, Defense, User_defense, Defense_user_type } from "@prisma/client"
+import { Prisma, Defense, User_defense, Defense_user_type, Defense_Range } from "@prisma/client"
 import logger from "@/utils/logger"
+import { DefenseScheduler } from "@/utils/defenseScheduler"
+import { DefenseRangeService } from "./defenseRange.service"
 
 export class DefenseService {
+    constructor(private defenseRangeService: DefenseRangeService) {}
+    
+
     async findById(id: string): Promise<Defense | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.defense.findUnique({
@@ -19,14 +24,59 @@ export class DefenseService {
         })
     }
 
-    async create(defense: Prisma.DefenseUncheckedCreateInput): Promise<boolean> {
+
+    async create(defenseData: Prisma.DefenseUncheckedCreateInput): Promise<Defense | null> {
         try {
-            await prisma.defense.create({ data: defense })
-            logger.info('Defense created successfully')
-            return true
+            const defenseRange = await this.defenseRangeService.findByJobId(defenseData.job_id);
+
+            if (!defenseRange || defenseRange.length === 0) {
+                logger.error('No defense range found for job');
+                return null;
+            }
+
+            if (!defenseData.date || !defenseData.duration || !defenseData.created_by_user_id) {
+                logger.error('Missing required fields for defense creation');
+                return null;
+            }
+
+            const createdDefense = await prisma.defense.create({
+                data: {
+                    ...defenseData,
+                    date: new Date(defenseData.date),
+                    duration: Number(defenseData.duration)
+                }
+            });
+
+            logger.info('Defense created successfully', { id: createdDefense.id_defense });
+            return createdDefense;
         } catch (error) {
-            logger.error('Failed to create defense', { error })
-            return false
+            logger.error('Failed to create defense', { error });
+            return null;
+        }
+    }
+
+    async findAvailableSlot(defenseRange: Defense_Range, tutorDisponibilities: any[], mentorDisponibilities: any[]): Promise<Date | null> {
+        try {
+            logger.info('Searching for available slot', {
+                tutorDispoCount: tutorDisponibilities.length,
+                mentorDispoCount: mentorDisponibilities.length
+            });
+
+            const slot = DefenseScheduler.findDefenseSlot(
+                defenseRange,
+                tutorDisponibilities,
+                mentorDisponibilities
+            );
+
+            if (!slot) {
+                logger.warn('No available slot found');
+                return null;
+            }
+
+            return slot;
+        } catch (error) {
+            logger.error('Error finding available slot', { error });
+            return null;
         }
     }
 
@@ -127,5 +177,3 @@ export class DefenseService {
         }
     }
 }
-
-export default new DefenseService()
