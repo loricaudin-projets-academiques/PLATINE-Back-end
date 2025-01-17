@@ -1,8 +1,9 @@
 import {ModuleController} from '@/controller/grade/module.controller';
 import {Router} from 'express';
 import {EvaluationController} from '@/controller/grade/evaluation.controller';
+import {ExtensionController} from '@/controller/grade/extensionController';
 
-export const createGradeRouter = (moduleController: ModuleController, evaluationController: EvaluationController) => {
+export const createGradeRouter = (moduleController: ModuleController, evaluationController: EvaluationController, extensionController: ExtensionController) => {
     const router = Router();
 
     router.get("/module", moduleController.getAll)
@@ -13,5 +14,7 @@ export const createGradeRouter = (moduleController: ModuleController, evaluation
     router.get("/evaluation/:id", evaluationController.getById)
     router.post("/evaluation", evaluationController.create)
     router.put("/evaluation/:id/is-graded", evaluationController.updateEvalIsGraded)
+    router.post("/extension", extensionController.createExtension)
+    router.get("/extension", extensionController.getAll)
     return router
 }
