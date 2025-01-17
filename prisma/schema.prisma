@@ -32,18 +32,20 @@ model User {
   updated_by User? @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   // Created/Updated relations for other models
-  created_roles     Role[]     @relation("RoleCreatedBy")
-  updated_roles     Role[]     @relation("RoleUpdatedBy")
-  created_access    Access[]   @relation("AccessCreatedBy")
-  updated_access    Access[]   @relation("AccessUpdatedBy")
-  created_groups    Group[]    @relation("GroupCreatedBy")
-  updated_groups    Group[]    @relation("GroupUpdatedBy")
-  created_classes   Class[]    @relation("ClassCreatedBy")
-  updated_classes   Class[]    @relation("ClassUpdatedBy")
-  created_semesters Semester[] @relation("SemesterCreatedBy")
-  updated_semesters Semester[] @relation("SemesterUpdatedBy")
-  created_courses   Lesson[]   @relation("LessonCreatedBy")
-  updated_courses   Lesson[]   @relation("LessonUpdatedBy")
+  created_roles         Role[]          @relation("RoleCreatedBy")
+  updated_roles         Role[]          @relation("RoleUpdatedBy")
+  created_access        Access[]        @relation("AccessCreatedBy")
+  updated_access        Access[]        @relation("AccessUpdatedBy")
+  created_groups        Group[]         @relation("GroupCreatedBy")
+  updated_groups        Group[]         @relation("GroupUpdatedBy")
+  created_classes       Class[]         @relation("ClassCreatedBy")
+  updated_classes       Class[]         @relation("ClassUpdatedBy")
+  created_semesters     Semester[]      @relation("SemesterCreatedBy")
+  updated_semesters     Semester[]      @relation("SemesterUpdatedBy")
+  created_courses       Lesson[]        @relation("LessonCreatedBy")
+  updated_courses       Lesson[]        @relation("LessonUpdatedBy")
+  created_Defense_Range Defense_Range[] @relation("DefenseRangeCreatedBy")
+  updated_Defense_Range Defense_Range[] @relation("DefenseRangeUpdatedBy")
 
   created_requests                   Request[]                   @relation("RequestCreatedBy")
   updated_requests                   Request[]                   @relation("RequestUpdatedBy")
@@ -99,6 +101,8 @@ model User {
   updated_user_modules               User_module[]               @relation("UserModuleUpdatedBy")
   created_availability               Availability[]              @relation("AvailabilityCreatedBy")
   updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
+  tutor_disponibility                Tutor_Disponibility[]
+  mentor_disponibility               Mentor_Disponibility[]
 
   group Group? @relation(fields: [id_group], references: [id_group])
 
@@ -126,6 +130,8 @@ model User {
   jobs                 Job[]
   user_defense         User_defense[]
 
+  defenses_as_tutor     Defense[] @relation("DefenseTutor")
+  defenses_as_candidate Defense[] @relation("DefenseCandidate")
   updated_users User[] @relation("UpdatedBy")
 
   Availability Availability[]
@@ -663,7 +669,7 @@ model Candidate_info {
 }
 
 model Job_offer {
-  id_job_offer String     @id @default(uuid())
+  id_job_offer String           @id @default(uuid())
   company_id   String
   name         String
   description  String?
@@ -679,7 +685,7 @@ model Job_offer {
   created_by_user_id String
   updated_by_user_id String?
 
-  company      Company?       @relation(fields: [company_id], references: [id_company])
+  company      Company?      @relation(fields: [company_id], references: [id_company])
   applications Application[]
   jobs         Job[]
 
@@ -690,7 +696,9 @@ model Job_offer {
 model Defense {
   id_defense String   @id @default(uuid())
   job_id     String
-  jury_id    String
+  tutor_id   String
+  candid_id  String
+  mentor     String
   date       DateTime
   duration   Int
 
@@ -700,10 +708,49 @@ model Defense {
   updated_by_user_id String?
 
   job           Job            @relation(fields: [job_id], references: [id_job])
+  tutor         User           @relation("DefenseTutor", fields: [tutor_id], references: [id_user])
+  candidate     User           @relation("DefenseCandidate", fields: [candid_id], references: [id_user])
   user_defenses User_defense[]
 
   created_by User  @relation("DefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("DefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Defense_Range {
+  defense_range_id String @id @default(uuid())
+  job_id           String
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String?
+
+  job                    Job                    @relation(fields: [job_id], references: [id_job])
+  created_by             User                   @relation("DefenseRangeCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by             User?                  @relation("DefenseRangeUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  tutor_disponibilities  Tutor_Disponibility[]
+  mentor_disponibilities Mentor_Disponibility[]
+}
+
+model Tutor_Disponibility {
+  tutor_disponibility_id String   @id @default(uuid())
+  date                   DateTime
+  defense_range_id       String
+
+  creator_id String
+
+  created_by    User          @relation(fields: [creator_id], references: [id_user])
+  defense_range Defense_Range @relation(fields: [defense_range_id], references: [defense_range_id])
+}
+
+model Mentor_Disponibility {
+  mentor_disponibility_id String   @id @default(uuid())
+  date                    DateTime
+  defense_range_id        String
+  creator_id              String
+
+  created_by    User          @relation(fields: [creator_id], references: [id_user])
+  defense_range Defense_Range @relation(fields: [defense_range_id], references: [defense_range_id])
 }
 
 model User_defense {
@@ -725,26 +772,25 @@ model User_defense {
 }
 
 model Availability {
-  id_availability String @id @default(uuid())
-  semester_id String
-  status Availability_status
-  priority Int?
-  day DayWeek
-  comment String?
-  start_hour   DateTime
-  end_hour     DateTime
-  user_id String
+  id_availability String              @id @default(uuid())
+  semester_id     String
+  status          Availability_status
+  priority        Int?
+  day             DayWeek
+  comment         String?
+  start_hour      DateTime
+  end_hour        DateTime
+  user_id         String
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
   updated_by_user_id String
 
-  created_by User @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  user User       @relation(fields: [user_id], references: [id_user])
-  semester Semester @relation(fields: [semester_id], references: [id_semester])
-
+  created_by User     @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User     @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+  user       User     @relation(fields: [user_id], references: [id_user])
+  semester   Semester @relation(fields: [semester_id], references: [id_semester])
 }
 
 model Job {
@@ -752,7 +798,7 @@ model Job {
   user_id      String
   company_id   String
   job_offer_id String
-  tutor_id     String
+  tutor_id     String?
   start_date   DateTime
   end_date     DateTime
 
@@ -761,16 +807,17 @@ model Job {
   created_by_user_id String
   updated_by_user_id String?
 
-  user      User       @relation(fields: [user_id], references: [id_user])
-  company   Company    @relation(fields: [company_id], references: [id_company])
-  job_offer Job_offer? @relation(fields: [job_offer_id], references: [id_job_offer])
-  tutor     Tutor      @relation(fields: [tutor_id], references: [id_tutor])
-  defenses  Defense[]
+  user           User            @relation(fields: [user_id], references: [id_user])
+  company        Company         @relation(fields: [company_id], references: [id_company])
+  job_offer      Job_offer?      @relation(fields: [job_offer_id], references: [id_job_offer])
+  tutor          Tutor?          @relation(fields: [tutor_id], references: [id_tutor])
+  defenses       Defense[]
+  defense_ranges Defense_Range[]
 
   created_by User  @relation("JobCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("JobUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-  @@id([user_id, company_id, tutor_id])
+  @@id([user_id, company_id])
 }
 
 model User_module {

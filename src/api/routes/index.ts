@@ -14,6 +14,13 @@ import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
 import { UserService } from "../services/user/user.services";
 import { UserController } from "../controller/user/user.controller";
+import { TutorController } from "../controller/stage-alternance/tutor.controller";
+import { TutorService } from "../services/stag-alternance/tutor.service";
+import { DefenseController } from "../controller/stage-alternance/defense.controller";
+import { DefenseService } from "../services/stag-alternance/defense.service";
+import { DefenseRangeService } from "../services/stag-alternance/defenseRange.service";
+import { TutorDisponibilityService } from "../services/stag-alternance/tutorDisponibility.service";
+import { MentorDisponibilityService } from "../services/stag-alternance/mentorDisponibility.service";
 const router = express.Router();
 
 router.use(authorizationMiddleware)
@@ -28,16 +35,23 @@ const companyService = new CompanyService()
 const authService = new AuthService()
 const userService = new UserService()
 const jobService = new JobService()
+const tutorService = new TutorService()
+const defenseService = new DefenseService()
+const defenseRangeService = new DefenseRangeService()
+const tutorDisponibilityService = new TutorDisponibilityService()
+const mentorDisponilityService = new MentorDisponibilityService()
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService)
 const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
-const jobController = new JobController(jobService);
+const jobController = new JobController(jobService, jobOfferService, companyService);
+const tutorController = new TutorController(tutorService)
+const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
 
 router.use("/edt", edtRouteur)
-router.use("/stag-alt", createStagAlternanceRouter(jobController,jobOfferController, companyController))
+router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/auth", createAuthRouter(authController))
 router.use("/user", createUserRouter(userController))
 
