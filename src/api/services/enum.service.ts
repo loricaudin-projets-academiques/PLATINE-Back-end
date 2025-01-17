@@ -1,4 +1,4 @@
-import { Availability_status, DayWeek, status } from "@prisma/client";
+import { Availability_status, DayWeek, LessonType, status } from "@prisma/client";
 
 
 export class EnumService {
@@ -117,6 +117,22 @@ export class EnumService {
         }
     }
 
+    //#endregion
+    //#region LessonType
+    getLessonType(): LessonType[] {
+        try {
+            return Object.values(LessonType);
+        } catch (error) {
+            return [];
+        }
+    }
+    isValidLessonType(type: string): boolean {
+        try {
+            return Object.values(LessonType).includes(type as LessonType);
+        } catch (error) {
+            return false;
+        }
+    }
     //#endregion
 }
 

@@ -1,11 +1,11 @@
 import { RessourceController } from "@/api/controller/Edt/ressource.controller";
 import { Router } from "express";
 
-export const createRessourceRouteur = (controller: RessourceController) => {
-    const routeur = Router();
+export const createRessourceRouter = (controller: RessourceController) => {
+    const router = Router();
 
-    routeur.get("/group", controller.GetGroupRessource)
-    routeur.get("/user", controller.GetUserRessource)
+    router.get("/group", controller.GetGroupRessource)
+    router.get("/user", controller.GetUserRessource)
 
-    return routeur
+    return router
 }
