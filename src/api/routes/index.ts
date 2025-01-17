@@ -8,12 +8,14 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+
+import { UserController } from "@/controller/user/user.controller";
+
 import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
 import { UserService } from "../services/user/user.services";
-import { UserController } from "../controller/user/user.controller";
 import { TutorController } from "../controller/stage-alternance/tutor.controller";
 import { TutorService } from "../services/stag-alternance/tutor.service";
 import { DefenseController } from "../controller/stage-alternance/defense.controller";
@@ -26,6 +28,10 @@ import {ModuleController} from '@/controller/grade/module.controller';
 import { EvaluationController} from '@/controller/grade/evaluation.controller';
 import {createGradeRouter} from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
+
+import { RoleController } from "@/controller/user/role.controller";
+import { RoleService } from "../services/user/role.service";
+
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -36,38 +42,40 @@ router.use((req, res, next) => {
 });
 
 router.get("/", async (req, res) => {
-    res.status(200).json({ message: "Platine api works !" })
+    res.status(200).json({ message: "Platine api works !" });
 })
 
 //Service
-const jobOfferService = new JobOfferService()
-const companyService = new CompanyService()
-const authService = new AuthService()
-const userService = new UserService()
-const jobService = new JobService()
-const tutorService = new TutorService()
-const defenseService = new DefenseService()
-const defenseRangeService = new DefenseRangeService()
-const tutorDisponibilityService = new TutorDisponibilityService()
-const mentorDisponilityService = new MentorDisponibilityService()
-const moduleService = new ModuleService()
-const evaluationService = new EvaluationService()
+const jobOfferService = new JobOfferService();
+const companyService = new CompanyService();
+const authService = new AuthService();
+const userService = new UserService();
+const jobService = new JobService();
+const tutorService = new TutorService();
+const defenseService = new DefenseService();
+const defenseRangeService = new DefenseRangeService();
+const tutorDisponibilityService = new TutorDisponibilityService();
+const mentorDisponilityService = new MentorDisponibilityService();
+const moduleService = new ModuleService();
+const evaluationService = new EvaluationService();
+const roleService = new RoleService();
 
 //Controller
-const jobOfferController = new JobOfferController(jobOfferService)
-const companyController = new CompanyController(companyService)
-const authController = new AuthController(authService)
-const userController = new UserController(userService)
+const jobOfferController = new JobOfferController(jobOfferService, companyService);
+const companyController = new CompanyController(companyService);
+const authController = new AuthController(authService);
+const userController = new UserController(userService);
 const jobController = new JobController(jobService, jobOfferService, companyService);
-const tutorController = new TutorController(tutorService)
-const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
-const moduleController = new ModuleController(moduleService)
-const evaluationController = new EvaluationController(evaluationService)
+const tutorController = new TutorController(tutorService);
+const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService);
+const moduleController = new ModuleController(moduleService);
+const evaluationController = new EvaluationController(evaluationService);
+const roleController = new RoleController(roleService);
 
 router.use("/edt", edtRouteur)
-router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
-router.use("/auth", createAuthRouter(authController))
-router.use("/user", createUserRouter(userController))
-router.use("/grade", createGradeRouter(moduleController, evaluationController))
+router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
+router.use("/auth", createAuthRouter(authController));
+router.use("/grade", createGradeRouter(moduleController, evaluationController));
+router.use("/user", createUserRouter(userController, roleController));
 
 export default router;

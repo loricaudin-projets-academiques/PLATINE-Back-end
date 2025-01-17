@@ -21,7 +21,17 @@ export class DefenseController {
                 res.status(401).json({ error: "User not authenticated" });
                 return;
             }
+
+            const defenseRangeFound = await this.defenseRangeService.findByJobId(job_id)
+            if(!defenseRangeFound){
+                res.status(400).json({error: "There is no defense range for this defense !"})
+                return
+            }
+            const mentorDisponibility = defenseRangeFound[0].mentor_disponibilities
+            const tutorDisponibility = defenseRangeFound[0].tutor_disponibilities
             
+            
+
             const userId = req.user.id_user;
 
             const defenseData: Prisma.DefenseUncheckedCreateInput = {
@@ -51,7 +61,7 @@ export class DefenseController {
 
     createDefenseRange = async (req: Request, res: Response): Promise<void> => {
         try {
-            const { job_id } = req.body;
+            const { job_id, start_date, end_date } = req.body;
             const userId = (req.user as any)?.id_user;
 
             if (!userId) {
@@ -62,7 +72,9 @@ export class DefenseController {
             const defenseRangeData: Prisma.Defense_RangeUncheckedCreateInput = {
                 job_id,
                 created_by_user_id: userId,
-                updated_by_user_id: userId
+                updated_by_user_id: userId,
+                end_date: end_date,
+                start_date: start_date
             };
 
             const created = await this.defenseRangeService.create(defenseRangeData);

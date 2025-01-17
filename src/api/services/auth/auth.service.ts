@@ -105,7 +105,7 @@ export class AuthService {
             userId: user.id_user,
             email: user.univ_email,
         }, process.env.PLATINE_API_KEY || "secret", {
-            expiresIn: "1h"
+            expiresIn: "6h"
         });
 
         const refreshToken = jwt.sign(
