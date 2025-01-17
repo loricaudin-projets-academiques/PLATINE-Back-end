@@ -28,7 +28,12 @@ import {createGradeRouter} from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
 const router = express.Router();
 
-router.use(authorizationMiddleware)
+router.use((req, res, next) => {
+    if (req.path === '/auth/login' ) {
+        return next();
+    }
+    authorizationMiddleware(req, res, next);
+});
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" })
