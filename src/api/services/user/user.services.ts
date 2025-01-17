@@ -2,11 +2,38 @@ import { User } from "@prisma/client";
 import prisma from "@/libs/prisma";
 
 export class UserService {
-    async GetListUsers(filter: any) {
-        
-        console.log("Filtre des utilisateurs (pas encore fonctionnel) : " + filter);
+
+    async GetListUsers() {
 
         const users: User[] = await prisma.user.findMany({});
+
+        for(let user of users) {
+            user.password = ""
+        }
+
+        return users;
+    }
+
+    async GetListUsersByRole(role: string) {
+        
+        const users: User[] = await prisma.user.findMany({
+            where: {
+                user_role: {
+                    some: {
+                        role: {
+                            role_name: role
+                        }
+                    }
+                }
+            },
+            include: {
+                user_role: {
+                    include: {
+                        role: true
+                    }
+                }
+            }
+        });
 
         for(let user of users) {
             user.password = ""
