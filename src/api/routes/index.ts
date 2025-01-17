@@ -25,7 +25,7 @@ import {ModuleService} from '@/api/services/grade/module.service';
 import {ModuleController} from '@/controller/grade/module.controller';
 import { EvaluationController} from '@/controller/grade/evaluation.controller';
 import {createGradeRouter} from '@/routes/grade';
-import {EvaluationService} from '@/api/services/grade/evaluation.service';
+import { EvaluationService } from "../services/grade/evaluation.service";
 const router = express.Router();
 
 router.use(authorizationMiddleware)
