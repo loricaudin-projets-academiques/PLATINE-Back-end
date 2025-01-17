@@ -132,7 +132,7 @@ model User {
 
   defenses_as_tutor     Defense[] @relation("DefenseTutor")
   defenses_as_candidate Defense[] @relation("DefenseCandidate")
-  updated_users User[] @relation("UpdatedBy")
+  updated_users         User[]    @relation("UpdatedBy")
 
   Availability Availability[]
 }
@@ -369,6 +369,7 @@ model Evaluation {
   module_id       String
   evaluation_date DateTime
   grade_deadline  DateTime
+  name            String
 
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
