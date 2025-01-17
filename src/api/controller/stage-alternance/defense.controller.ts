@@ -21,7 +21,17 @@ export class DefenseController {
                 res.status(401).json({ error: "User not authenticated" });
                 return;
             }
+
+            const defenseRangeFound = await this.defenseRangeService.findByJobId(job_id)
+            if(!defenseRangeFound){
+                res.status(400).json({error: "There is no defense range for this defense !"})
+                return
+            }
+            const mentorDisponibility = defenseRangeFound[0].mentor_disponibilities
+            const tutorDisponibility = defenseRangeFound[0].tutor_disponibilities
             
+            
+
             const userId = req.user.id_user;
 
             const defenseData: Prisma.DefenseUncheckedCreateInput = {

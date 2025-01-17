@@ -172,7 +172,7 @@ async function seed() {
             created_by_user_id: adminUser.id_user,
             updated_by_user_id: adminUser.id_user
         };
-        
+
         await jobOfferService.create(jobOfferData);
 
         const jobOffer = await prisma.job_offer.findFirst({
@@ -255,6 +255,56 @@ async function seed() {
             where: { job_id: job.id_job }
         });
         if (!defense) throw new Error("Defense not found");
+
+        // Create defense range
+        logger.info("Creating defense range...");
+        const defenseRange = await prisma.defense_Range.create({
+            data: {
+                job_id: job.id_job,
+                start_date: new Date(),
+                end_date: new Date(new Date().getDate() + 7),
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        });
+
+        // Create tutor availabilities
+        logger.info("Creating tutor availabilities...");
+        const tutorAvailabilities = await Promise.all([
+            prisma.tutor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-10T09:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: regularUser.id_user // Le tuteur
+                }
+            }),
+            prisma.tutor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-11T14:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: regularUser.id_user
+                }
+            })
+        ]);
+
+        // Create mentor availabilities
+        logger.info("Creating mentor availabilities...");
+        const mentorAvailabilities = await Promise.all([
+            prisma.mentor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-10T09:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: adminUser.id_user // L'admin joue le rôle du mentor
+                }
+            }),
+            prisma.mentor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-11T14:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: adminUser.id_user
+                }
+            })
+        ]);
 
         // Create user defense
         logger.info("Creating user defense...");
