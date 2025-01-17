@@ -55,7 +55,7 @@ Interact with DB:
 ### Update DB - First time
 
 ```bash
-docker compose exec api npx prisma db push
+docker compose exec api npm run db:push
 `
 
 ### Prisma studio - Manage data
@@ -74,4 +74,12 @@ docker compose exec api npx prisma migrate dev
 
 ```bash
 docker compose exec api npx prisma migrate deploy
+```
+### Push test data
+```bash
+docker compose exec api npm run prisma:seed
+```
+### Clear database
+```bash
+docker compose exec api npm run prisma:clear
 ```
