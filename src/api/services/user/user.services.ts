@@ -2,9 +2,38 @@ import { User } from "@prisma/client";
 import prisma from "@/libs/prisma";
 
 export class UserService {
+
     async GetListUsers() {
-        
+
         const users: User[] = await prisma.user.findMany({});
+
+        for(let user of users) {
+            user.password = ""
+        }
+
+        return users;
+    }
+
+    async GetListUsersByRole(role: string) {
+        
+        const users: User[] = await prisma.user.findMany({
+            where: {
+                user_role: {
+                    some: {
+                        role: {
+                            role_name: role
+                        }
+                    }
+                }
+            },
+            include: {
+                user_role: {
+                    include: {
+                        role: true
+                    }
+                }
+            }
+        });
 
         for(let user of users) {
             user.password = ""
@@ -27,5 +56,4 @@ export class UserService {
             throw "L'utilisateur est introuvable"
         }
     }
-
 }
