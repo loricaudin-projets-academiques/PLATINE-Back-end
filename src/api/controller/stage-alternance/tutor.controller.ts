@@ -76,40 +76,51 @@ export class TutorController {
 
     addTutorToAJob = async (req: Request, res: Response): Promise<void> => {
         try {
-            const { jobId, tutorId } = req.body;
-
-            if (!jobId || !tutorId) {
+            const { job_id, tutor_id } = req.body;
+    
+            if (!job_id || !tutor_id) {
                 res.status(400).json({ error: "jobId and tutorId are required" });
+                return;
             }
-
-            var job = await this.jobService.findJobById(jobId);
-            if (!job) throw new Error("Job not found");
-
-            var tutor = await this.tutorService.findById(tutorId);
-            if (!tutor) throw new Error("Tutor not found");
-
-            job.tutor_id = tutorId
-
-            var result = await this.jobService.updateJob(jobId,{ tutor_id: tutorId });
-            if (!result) throw new Error("Failed to add tutor on Job");
-
-            res.status(200).json("Add tutor to job");
+    
+            var job = await this.jobService.findJobById(job_id);
+            if (!job) {
+                res.status(404).json({ error: "Job not found" });
+                return;
+            }
+    
+            var tutor = await this.tutorService.findById(tutor_id);
+            if (!tutor) {
+                res.status(404).json({ error: "Tutor not found" });
+                return;
+            }
+    
+            var result = await this.jobService.updateJob(job_id, { tutor_id: tutor_id });
+            if (!result) {
+                res.status(500).json({ error: "Failed to add tutor to job" });
+                return;
+            }
+    
+            res.status(200).json({ message: "Tutor added to job successfully" });
         } catch (error) {
             console.error("Error adding tutor to job:", error);
-            res.status(400).json({ error: error });
+            if (!res.headersSent) {
+                res.status(500).json({ error: "Internal server error" });
+            }
         }
     };
+    
 
     getAvailableTutors = async (req: Request, res: Response): Promise<void> => {
         try {            
-            const deleted = await this.tutorService.findAvailableTutors(1)
+            const availbleTutors = await this.tutorService.findAvailableTutors(1)
             
-            if (!deleted) {
+            if (!availbleTutors) {
                 res.status(404).json({ error: "Failed to get tutors" });
                 return;
             }
 
-            res.status(200).json({ message: "Tutors retrieves successfully" });
+            res.status(200).json(availbleTutors);
         } catch (error) {
             console.error("Error getting tutors:", error);
             res.status(500).json({ error: "Internal server error" });
