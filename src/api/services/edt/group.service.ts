@@ -21,4 +21,17 @@ export class GroupService {
             throw error;
         }
     }
+    async getByResourceCode(resourceCode: number){
+        try{
+            const group = await prisma.group.findFirst({
+                where:{
+                    resourceCode: resourceCode
+                }
+            })
+            return group
+        }
+        catch(error){
+            throw error;
+        }
+    }
 }

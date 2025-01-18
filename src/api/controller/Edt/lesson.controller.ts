@@ -15,8 +15,7 @@ export class LessonController {
     constructor(
         private lessonService: LessonService,
         private userService: UserService,
-        private semesterService: SemesterService,
-        private classService: ClassService,
+        private groupService: GroupService,
         private moduleService: ModuleService,
         private enumService: EnumService
     ) { }
@@ -34,10 +33,16 @@ export class LessonController {
                 return
             }
 
-            //semester
-            const semester = await this.semesterService.GetByParam(this.getAcademicYear(newLesson.start), semester_number.toString());
-            if (!semester) {
-                res.status(400).json({ error: 'EDT-L-G-002', message: "semester not found" });
+            // //semester
+            // const semester = await this.semesterService.GetByParam(this.getAcademicYear(newLesson.start), semester_number.toString());
+            // if (!semester) {
+            //     res.status(400).json({ error: 'EDT-L-G-002', message: "semester not found" });
+            //     return
+            // }
+
+            const group = await this.groupService.getByResourceCode(newLesson.resource_code);
+            if(!group){
+                res.status(400).json({ error: 'EDT-L-G-002', message: "group not found" });
                 return
             }
 
@@ -48,21 +53,21 @@ export class LessonController {
                 return
             }
 
-            //class
-            const classResult = await this.classService.GetByParam(lastValue, semester!.id_semester)
-            if (!classResult) {
-                res.status(400).json({ error: 'EDT-L-G-004', message: "class not found" });
-                return
-            }
+            // //class
+            // const classResult = await this.classService.GetByParam(lastValue, semester!.id_semester)
+            // if (!classResult) {
+            //     res.status(400).json({ error: 'EDT-L-G-004', message: "class not found" });
+            //     return
+            // }
 
             //lesson
-            const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), classResult!.id_class, teacher!.id_user)
+            const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
             if (lesson) {
                 res.status(200).json(lesson)
             }
             else {
                 //module
-                const module = await this.moduleService.GetByParam(info?.code!, parseInt(semester?.semester_number!))
+                const module = await this.moduleService.GetByParam(info?.code!)
                 if (!module) {
                     res.status(400).json({ error: 'EDT-L-G-005', message: "module not found" });
                     return
@@ -72,8 +77,8 @@ export class LessonController {
                     room: newLesson.location,
                     start_date: newLesson.start,
                     end_date: newLesson.end,
-                    teacher_id: teacher!.id_user,
-                    class_id: classResult!.id_class,
+                    teacher_id: teacher.id_user,
+                    class_id: group.class_id,
                     created_by_user_id: newLesson.user_id,
                     type: info?.type as LessonType,
                     module_id: module?.id_module!

@@ -22,6 +22,7 @@ import { SemesterService } from "@/api/services/edt/semester.service";
 import { ClassService } from "@/api/services/edt/class.service";
 import { ModuleService } from "@/api/services/edt/module.service";
 import { createLessonRouter } from "./lesson/route";
+import { GroupService } from "@/api/services/edt/group.service";
 
 
 const router = express.Router();
@@ -34,9 +35,8 @@ const schedExportService = new ScheduleExportService();
 const ressourceService = new RessourceService();
 const lessonService = new LessonService();
 const userService = new UserService();
-const semesterService = new SemesterService();
-const classService = new ClassService();
 const moduleService = new ModuleService();
+const groupService = new GroupService();
 
 
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService);
@@ -44,7 +44,7 @@ const requestController = new RequestController(requestService, modificationTick
 const availabilityController = new AvailabilityController(availabilityService, enumService);
 const schedExportController = new ScheduleExportController(schedExportService, enumService);
 const ressourceController = new RessourceController(ressourceService);
-const lessoncontroller = new LessonController(lessonService, userService, semesterService, classService, moduleService, enumService)
+const lessoncontroller = new LessonController(lessonService, userService, groupService, moduleService, enumService)
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController));
 router.use("/request", createRequestRouter(requestController));

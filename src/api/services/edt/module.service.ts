@@ -1,13 +1,12 @@
 import prisma from "@/libs/prisma"
 
 export class ModuleService {
-    async GetByParam(code: string, semester: number) {
+    async GetByParam(code: string) {
 
         try {
             const module = await prisma.module.findFirst({
                 where: {
-                    code: code,
-                    semester: semester
+                    code: code
                 }
             })
             return module

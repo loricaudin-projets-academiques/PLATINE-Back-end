@@ -5,6 +5,6 @@ export interface LessonEdtUnivType{
     location: string,
     group_name: string,
     teacher_name: string,
-    // semester_number: string,
-    user_id: string
+    user_id: string,
+    resource_code: number,
 }
