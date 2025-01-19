@@ -52,23 +52,25 @@ const authService = new AuthService()
 const userService = new UserService()
 const jobService = new JobService()
 const tutorService = new TutorService()
-const defenseService = new DefenseService()
 const defenseRangeService = new DefenseRangeService()
+const defenseService = new DefenseService(defenseRangeService)
 const tutorDisponibilityService = new TutorDisponibilityService()
 const mentorDisponilityService = new MentorDisponibilityService()
 const moduleService = new ModuleService()
 const evaluationService = new EvaluationService()
+const roleService = new RoleService()
 
 //Controller
-const jobOfferController = new JobOfferController(jobOfferService)
+const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
 const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
-const tutorController = new TutorController(tutorService)
+const tutorController = new TutorController(tutorService, jobService)
 const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
 const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)
+const roleController = new RoleController(roleService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));

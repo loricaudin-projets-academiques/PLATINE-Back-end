@@ -394,7 +394,6 @@ async function seed() {
             created_by_user_id:adminUser.id_user,
             updated_by_user_id:adminUser.id_user
         };
-        await accessService.create(accessData);
 
         logger.success("Seed completed successfully!");
     } catch (error) {
