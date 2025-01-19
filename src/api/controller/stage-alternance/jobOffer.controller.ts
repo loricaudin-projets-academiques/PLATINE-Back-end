@@ -5,9 +5,11 @@ import { Request, Response } from "express";
 import { CreateJobOfferRequest } from "@/types/stag-alt/job.types";
 import { CompanyService } from "@/api/services/stag-alternance/company.service";
 import { companyCreateShema } from "@/types/stag-alt/company.shema";
+import { JobService } from "@/api/services/stag-alternance/job.service";
+import { TutorService } from "@/api/services/stag-alternance/tutor.service";
 
 export class JobOfferController {
-    constructor(private jobOfferService: JobOfferService, private companyService: CompanyService) { }
+    constructor(private jobOfferService: JobOfferService, private companyService: CompanyService, private jobService: JobService, private tutorService: TutorService ) { }
 
     getAll = async (req: Request, res: Response) => {
         const allJobsOffers = await this.jobOfferService.findAll()

@@ -13,6 +13,7 @@ import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
 import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
+import { RoleService } from "@/api/services/user/role.service";
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -28,6 +29,7 @@ async function seed() {
     const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
+    const roleService=new RoleService();
 
     try {
         logger.info("Starting seed process...");
@@ -37,7 +39,7 @@ async function seed() {
         const adminUser = await prisma.user.create({
             data: {
                 identifier: "admin.user",
-                password: "hashed_password_here",
+                password: "$2b$10$uvDN2jWh5MPAEzA/dUkQJOdNpkkFrINg/8PSlexj9LVvtqs4LYZqC",
                 first_name: "Admin",
                 last_name: "User",
                 address: "123 Admin Street",
@@ -45,6 +47,7 @@ async function seed() {
                 birth_date: new Date("1990-01-01"),
                 univ_email: "admin@university.com",
             }
+
         });
 
         // Create semester
@@ -383,6 +386,14 @@ async function seed() {
                 name: "eval",
             }
         });
+        // Create summary
+        logger.info("Creating access...");
+        const accessData = {
+            access_name: "edtAdmin",
+            description:"tu tournes",
+            created_by_user_id:adminUser.id_user,
+            updated_by_user_id:adminUser.id_user
+        };
 
         logger.success("Seed completed successfully!");
     } catch (error) {
