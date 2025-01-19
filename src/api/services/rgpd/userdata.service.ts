@@ -3,14 +3,15 @@ import { checkStringNotEmpty } from "@/utils/check";
 import logger from "@/utils/logger";
 
 
-export class UserService {
+export class UserDataService {
     
-    deleteUser = async (id: string): Promise<boolean> => {
+    async deleteUser(id: string): Promise<boolean>{
         if (!checkStringNotEmpty(id)) {
             throw new Error('user id is empty');
         }
     
         try {
+            console.log('id', id);
             await prisma.user.delete({
                 where: {
                     id_user: id,

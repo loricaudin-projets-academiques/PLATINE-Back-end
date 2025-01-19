@@ -1,14 +1,14 @@
 
 import { Request, Response } from 'express';
 import { UserDeleteFormSchema } from '@/types/rgpd/user.shema';
-import { UserService } from '@/services/rgpd/user.service';
+import { UserDataService } from '@/api/services/rgpd/userdata.service';
 import { AuthService } from '@/api/services/auth/auth.service';
 import { User } from '@prisma/client';
 
 
 export class RgpdController {
 
-    constructor(private userService: UserService, private authService: AuthService) { }
+    constructor(private userService: UserDataService, private authService: AuthService) { }
 
     deleteUserData = async (req: Request, res: Response) => {
         try {

@@ -37,6 +37,7 @@ import {ExtensionController} from '@/controller/grade/extensionController';
 
 import {RgpdController} from '@/controller/rgpd/rgpd.controller';
 import {createRgpdRouter} from '@/routes/rgpd/index';
+import {UserDataService} from '@/api/services/rgpd/userdata.service';
 
 const router = express.Router();
 
@@ -66,6 +67,7 @@ const moduleService = new ModuleService();
 const evaluationService = new EvaluationService();
 const roleService = new RoleService();
 const extensionService = new ExtensionService();
+const rgpdService = new UserDataService();
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService,jobService, tutorService)
@@ -79,7 +81,7 @@ const moduleController = new ModuleController(moduleService);
 const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
 const extensionController = new ExtensionController(extensionService);
-const rgpdController = new RgpdController(userService,authService);
+const rgpdController = new RgpdController(rgpdService,authService);
 
 
 router.use("/edt", edtRouteur)
