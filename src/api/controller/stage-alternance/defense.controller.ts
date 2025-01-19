@@ -33,6 +33,55 @@ export class DefenseController {
         private tutorService: TutorService
     ) { }
 
+
+    getDefenseByJobId = async (req: Request, res: Response): Promise<void> => {
+        try {    
+            const job_id = req.params.job_id;
+            if (!job_id) {
+                logger.warn('No job ID provided');
+                res.status(400).json({ error: "Job ID is required" });
+                return;
+            }
+    
+            const job = await this.jobService.findJobById(job_id);
+            if (!job) {
+                logger.info('Job not found:', { job_id });
+                res.status(404).json({ error: "Job not found" });
+                return;
+            }
+    
+            const defense = await this.defenseService.findDefensesByJob(job_id);
+            if (!defense) {
+                logger.info('No defense found for job:', { job_id });
+                res.status(404).json({ error: "No defense found for this job" });
+                return;
+            }
+            res.status(200).json({
+                success: true,
+                data: defense
+            });
+    
+        } catch (error) {
+            // Log detailed error
+            logger.error('Error fetching defense by job ID:', {
+                error: error instanceof Error ? {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                } : error,
+                job_id: req.params.job_id
+            });
+    
+            res.status(500).json({
+                success: false,
+                error: "Internal server error",
+                message: error instanceof Error ? error.message : "An error occurred while fetching the defense"
+            });
+        }
+    };
+
+
+
     createDefense = async (req: Request, res: Response): Promise<void> => {
         try {
             // 1. Log de début

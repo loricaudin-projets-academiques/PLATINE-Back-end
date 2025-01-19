@@ -24,6 +24,25 @@ export class TutorController {
         }
     };
 
+    getTutorByUserId = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const { id } = req.params;
+            
+
+            const tutor = await this.tutorService.findByUserId(id);
+            
+            if (!tutor) {
+                res.status(404).json({ error: "Tutor not found" });
+                return;
+            }
+
+            res.status(200).json(tutor);
+        } catch (error) {
+            console.error("Error fetching tutor:", error);
+            res.status(500).json({ error: "Internal server error" });
+        }
+    }
+
     createTutor = async (req: Request, res: Response): Promise<void> => {
         try {
             const { user_id, location_preferences, max_students_preference } = req.body;
