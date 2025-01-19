@@ -11,15 +11,20 @@ export class UserDataService {
         }
     
         try {
-            console.log('id', id);
-            await prisma.user.delete({
-                where: {
-                    id_user: id,
-                },
+            await prisma.user.update({
+                where: { id_user: id },
+                data: {
+                    address: "",
+                    first_name: "",
+                    last_name: "",
+                    phone_number: "",
+                    univ_email: "",
+                    birth_date: "",
+                }
             });
             return true; 
         } catch (error) {
-            logger.error('Error deleting user:', error);
+            logger.error('Error when remove user data:', error);
             return false; 
         }
     };
