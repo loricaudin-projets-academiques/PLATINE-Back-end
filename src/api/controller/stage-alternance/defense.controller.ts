@@ -80,7 +80,46 @@ export class DefenseController {
         }
     };
 
+    getDefenseById = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const defense_id = req.params.defense_id;
+            if (!defense_id) {
+                logger.warn('No defense ID provided');
+                res.status(400).json({ error: "Defense ID is required" });
+                return;
+            }
+    
+            const defense = await this.defenseService.findById(defense_id);
+            if (!defense) {
+                logger.info('Defense not found:', { defense_id });
+                res.status(404).json({ error: "Defense not found" });
+                return;
+            }
+    
+            res.status(200).json({
+                success: true,
+                data: defense
+            });
+    
+        } catch (error) {
+            // Log detailed error
+            logger.error('Error fetching defense by ID:', {
+                error: error instanceof Error ? {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                } : error,
+                defense_id: req.params.defense_id
+            });
+    
+            res.status(500).json({
+                success: false,
+                error: "Internal server error",
+                message: error instanceof Error ? error.message : "An error occurred while fetching the defense"
+            });
 
+        }
+    }
 
     createDefense = async (req: Request, res: Response): Promise<void> => {
         try {
@@ -200,6 +239,7 @@ export class DefenseController {
 
             const defenseRangeData: Prisma.Defense_RangeUncheckedCreateInput = {
                 job_id,
+                
                 start_date: new Date(start_date),
                 end_date: new Date(end_date),
                 // created_by_user_id: req.user.id_user,
