@@ -34,6 +34,10 @@ import { RoleService } from "../services/user/role.service";
 
 import {ExtensionService} from '@/api/services/grade/extension.service';
 import {ExtensionController} from '@/controller/grade/extensionController';
+
+import {RgpdController} from '@/controller/rgpd/rgpd.controller';
+import {createRgpdRouter} from '@/routes/rgpd/index';
+
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -75,6 +79,7 @@ const moduleController = new ModuleController(moduleService);
 const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
 const extensionController = new ExtensionController(extensionService);
+const rgpdController = new RgpdController(userService,authService);
 
 
 router.use("/edt", edtRouteur)
@@ -82,5 +87,6 @@ router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferContro
 router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
+router.use("/rgpd", createRgpdRouter(rgpdController));
 
 export default router;
