@@ -26,6 +26,7 @@ import {ModuleController} from '@/controller/grade/module.controller';
 import { EvaluationController} from '@/controller/grade/evaluation.controller';
 import {createGradeRouter} from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
+import { DefenseSchedulerService } from "../services/stag-alternance/defense-scheduler.service";
 const router = express.Router();
 
 // router.use(authorizationMiddleware)
@@ -47,6 +48,7 @@ const tutorDisponibilityService = new TutorDisponibilityService()
 const mentorDisponilityService = new MentorDisponibilityService()
 const moduleService = new ModuleService()
 const evaluationService = new EvaluationService()
+const defenseSchedulerService = new DefenseSchedulerService(defenseService)
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService)
@@ -55,7 +57,7 @@ const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
 const tutorController = new TutorController(tutorService)
-const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
+const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService, defenseSchedulerService, jobService, tutorService )
 const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)
 
