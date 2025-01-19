@@ -65,6 +65,10 @@ async function clear() {
         logger.info("Deleting user modules...");
         await prisma.user_module.deleteMany();
 
+        // Delete extensions
+        logger.info("Deleting extensions...");
+        await prisma.extension_request.deleteMany();
+
         // Delete evaluations
         logger.info("Deleting evaluations...");
         await prisma.evaluation.deleteMany();
