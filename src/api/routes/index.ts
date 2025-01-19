@@ -32,6 +32,8 @@ import { EvaluationService } from "../services/grade/evaluation.service";
 import { RoleController } from "@/controller/user/role.controller";
 import { RoleService } from "../services/user/role.service";
 
+import {ExtensionService} from '@/api/services/grade/extension.service';
+import {ExtensionController} from '@/controller/grade/extensionController';
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -59,6 +61,7 @@ const mentorDisponilityService = new MentorDisponibilityService();
 const moduleService = new ModuleService();
 const evaluationService = new EvaluationService();
 const roleService = new RoleService();
+const extensionService = new ExtensionService();
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService);
@@ -71,11 +74,13 @@ const defenseController = new DefenseController(defenseService, defenseRangeServ
 const moduleController = new ModuleController(moduleService);
 const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
+const extensionController = new ExtensionController(extensionService);
+
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
 router.use("/auth", createAuthRouter(authController));
-router.use("/grade", createGradeRouter(moduleController, evaluationController));
+router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
 
 export default router;
