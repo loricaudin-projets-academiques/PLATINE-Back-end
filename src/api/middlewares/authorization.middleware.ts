@@ -27,7 +27,9 @@ export const authorizationMiddleware = (req: any, res: any, next: any) => {
 
         if(user.userId){
             user.id_user = user.userId
-            user.user_id = user.userId
+        }
+        if(user.user_id){
+            user.id_user = user.user_id
         }
         req.user = user;
         next();
