@@ -72,23 +72,21 @@ export class EvaluationService {
         }
     }
 
-    async updateEvaluationIsGraded(id: string, isGraded: boolean ): Promise<boolean> {
-        
-        if (!id) {
+    async updateEvaluationIsGraded(id_evaluation: string, is_graded: boolean): Promise<boolean> {
+        if (!id_evaluation) {
             return false;
         }
 
-        try { 
-
-            let newIsGraded = await prisma.evaluation.update({
-                where: { id_evaluation: id },
-                data: { is_graded : isGraded }
+        try {
+            await prisma.evaluation.update({
+                where: { id_evaluation: id_evaluation },
+                data: { is_graded: is_graded }
             });
 
             return true;
             
         } catch (error) {
-            logger.error('Error updating evaluation is graded:', { error, id, isGraded });
+            logger.error('Error updating evaluation is graded:', { error, id_evaluation, is_graded });
             return false;
         }
     }

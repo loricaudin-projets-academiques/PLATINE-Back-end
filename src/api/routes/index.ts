@@ -26,9 +26,11 @@ import {ModuleController} from '@/controller/grade/module.controller';
 import { EvaluationController} from '@/controller/grade/evaluation.controller';
 import {createGradeRouter} from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
+import {ExtensionService} from '@/api/services/grade/extension.service';
+import {ExtensionController} from '@/controller/grade/extensionController';
 const router = express.Router();
 
-router.use(authorizationMiddleware)
+//router.use(authorizationMiddleware)
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" })
@@ -47,6 +49,7 @@ const tutorDisponibilityService = new TutorDisponibilityService()
 const mentorDisponilityService = new MentorDisponibilityService()
 const moduleService = new ModuleService()
 const evaluationService = new EvaluationService()
+const extensionService = new ExtensionService()
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService)
@@ -58,11 +61,12 @@ const tutorController = new TutorController(tutorService)
 const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService)
 const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)
+const extensionController = new ExtensionController(extensionService)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/auth", createAuthRouter(authController))
 router.use("/user", createUserRouter(userController))
-router.use("/grade", createGradeRouter(moduleController, evaluationController))
+router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController))
 
 export default router;
