@@ -48,10 +48,14 @@ export class EvaluationService {
         }
     }
 
-    async create(evaluationData: any): Promise<any> {
+    async create(evaluationData: {
+        module_id:string, evaluation_date:Date, name:string, created_by_user_id:string, [key: string]: any
+    }): Promise<any> {
         if (!evaluationData) {
             return null;
         }
+        
+        console.log(`\n\n ------- ${JSON.stringify(evaluationData)} -------- \n\n`)
 
         try {
             const evaluationDate = new Date(evaluationData.evaluation_date);
@@ -68,21 +72,24 @@ export class EvaluationService {
         }
     }
 
-    /*async updateEvaluationIsGraded(id: string, isGraded: boolean): Promise<boolean> {
+    async updateEvaluationIsGraded(id: string, isGraded: boolean ): Promise<boolean> {
+        
         if (!id) {
             return false;
         }
 
-        try {
-            await prisma.evaluation.update({
+        try { 
+
+            let newIsGraded = await prisma.evaluation.update({
                 where: { id_evaluation: id },
-                data: { is_graded: isGraded }
+                data: { is_graded : isGraded }
             });
 
             return true;
+            
         } catch (error) {
             logger.error('Error updating evaluation is graded:', { error, id, isGraded });
             return false;
         }
-    }*/
+    }
 }

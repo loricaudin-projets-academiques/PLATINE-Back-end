@@ -33,17 +33,22 @@ export class EvaluationController {
     }
 
     create = async (req: Request, res: Response) => {
-        const evaluationData = req.body;
+        const {module_id, evaluation_date, name, created_by_user_id} = req.body;
 
         try {
-            const newEvaluation = await this.evaluationService.create(evaluationData);
-            res.status(200).json(newEvaluation);
+            if(module_id && evaluation_date && name && created_by_user_id){
+                let evaluationData = {
+                    module_id, evaluation_date, name, created_by_user_id
+                }
+                const newEvaluation = await this.evaluationService.create(evaluationData);
+                res.status(200).json(newEvaluation);
+            }
         } catch (error) {
             res.status(500).json({ error: 'Failed to create evaluation' });
         }
     }
 
-    /*updateEvalIsGraded = async (req: Request, res: Response) => {
+    updateEvalIsGraded = async (req: Request, res: Response) => {
         const { id } = req.params;
         const { isGraded } = req.body;
 
@@ -53,5 +58,5 @@ export class EvaluationController {
         } catch (error) {
             res.status(500).json({ error: 'Failed to update evaluation' });
         }
-    }*/
+    }
 }
