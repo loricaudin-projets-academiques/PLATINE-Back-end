@@ -6,7 +6,7 @@ export const createModificationTicketRouter = (controller: ModificationTicketCon
     
     router.post("/", controller.Create)
     router.put("/", controller.Update)
-    router.put("/status", controller.UpdateStatus)
+    router.post("/status", controller.UpdateStatus)
     router.get("/all", controller.GetAll)
 
     return router

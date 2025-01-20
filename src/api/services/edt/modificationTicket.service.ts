@@ -38,7 +38,7 @@ export class ModificationTicketService {
                         new_lesson_id: modif.new_lesson_id,
                         status: modif.status,
       
-                        updated_by_user_id : modif.created_by_user_id,
+                        updated_by_user_id : modif.updated_by_user_id,
                         updated_date: new Date()
                     },
                     where:{
@@ -108,6 +108,13 @@ export class ModificationTicketService {
                                     last_name: true 
                                 }
                             },
+                            module:{
+                                select:{
+                                    id_module: true,
+                                    title: true,
+                                    code: true
+                                }
+                            },
                             class:{
                                 select:{
                                     id_class: true,
@@ -140,6 +147,13 @@ export class ModificationTicketService {
                                     last_name: true 
                                 }
                             },
+                            module:{
+                                select:{
+                                    id_module: true, 
+                                    title: true,
+                                    code: true
+                                }
+                            },
                             class:{
                                 select:{
                                     id_class: true,
@@ -158,6 +172,9 @@ export class ModificationTicketService {
                             }
                         }
                     }
+                },
+                where: {
+                    status: "pending"
                 }
             })
             return tickets

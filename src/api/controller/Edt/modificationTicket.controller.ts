@@ -71,7 +71,7 @@ export class ModificationTicketController {
             if (tickets && tickets.length > 0) {
                 res.status(200).json(tickets);
             } else {
-                res.status(404).json({ message: 'No tickets found' });
+                res.status(200).json([]);
             }
         } catch (error) {
             console.error('Error in GetAll:', error);
