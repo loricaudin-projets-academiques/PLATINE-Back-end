@@ -56,4 +56,21 @@ export class UserService {
             throw "L'utilisateur est introuvable"
         }
     }
+
+    async GetUserByName(first_name: string, last_name: string){
+        try{
+            const user = await prisma.user. findFirst({
+                where:{
+                    first_name: first_name,
+                    last_name :last_name
+                }
+            })
+            
+            return user
+        }
+        catch(error){
+            throw error;
+        }
+        
+    }
 }

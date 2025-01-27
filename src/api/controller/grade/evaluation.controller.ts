@@ -42,4 +42,16 @@ export class EvaluationController {
             res.status(500).json({ error: 'Failed to create evaluation' });
         }
     }
+
+    updateEvalIsGraded = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const { isGraded } = req.body;
+
+        try {
+            const updatedEvaluation = await this.evaluationService.updateEvaluationIsGraded(id, isGraded);
+            res.status(200).json(updatedEvaluation);
+        } catch (error) {
+            res.status(500).json({ error: 'Failed to update evaluation' });
+        }
+    }
 }

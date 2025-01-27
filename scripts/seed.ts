@@ -12,7 +12,7 @@ import logger from "@/utils/logger";
 import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
-import {DefenseRangeService} from "@/api/services/stag-alternance/defenseRange.service";
+import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
 import { RoleService } from "@/api/services/user/role.service";
 
 async function seed() {
