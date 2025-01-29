@@ -1,6 +1,5 @@
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { NextFunction, Response } from "express";
 
 dotenv.config();
 
@@ -9,8 +8,7 @@ export const authorizationMiddleware = (req: any, res: any, next: any) => {
     let token;
 
     if (req.headers['authorization'] === undefined) {
-        authHeader = req.headers['cookie'];
-        token = authHeader.split('=')[1];
+        token = req.cookies.refreshToken
     } else {
         authHeader = req.headers['authorization'];
         token = authHeader && authHeader.split(' ')[1];
