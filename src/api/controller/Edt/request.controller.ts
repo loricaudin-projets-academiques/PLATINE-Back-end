@@ -67,22 +67,23 @@ export class RequestController {
                             updated_by_user_id: res.sender_id
                         }
 
+
                     })
                     const modifTicketCreate = this.modificationTicketService.Create(modifTicket!)
-                    if (modifTicketCreate) {
+                    if (await modifTicketCreate) {
                         res.status(200).json({ message: "Status updated and modificationTicket created successfully" });
                     }
-                    else{
+                    else {
                         res.status(400).json({ error: 'EDT-R-US-002', message: "Error during creating ticket" });
 
                     }
 
                 }
-                else{
+                else {
                     res.status(200).json({ message: "Status updated successfully" });
                 }
 
-                
+
             } else {
                 res.status(400).json({ error: 'EDT-R-US-003', message: "Error during updating ticket status" });
             }

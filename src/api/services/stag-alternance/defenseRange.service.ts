@@ -16,7 +16,7 @@ export class DefenseRangeService {
         })
     }
 
-    async findByJobId(jobId: string): Promise<Defense_Range[]> {
+    async findByJobId(jobId: string) {
         if (!checkStringNotEmpty(jobId)) return []
         return await prisma.defense_Range.findMany({
             where: { job_id: jobId },
@@ -33,6 +33,7 @@ export class DefenseRangeService {
             logger.info('Defense range created successfully')
             return true
         } catch (error) {
+            console.log(error)
             logger.error('Failed to create defense range', { error })
             return false
         }

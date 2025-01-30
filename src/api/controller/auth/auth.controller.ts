@@ -54,5 +54,29 @@ export class AuthController {
         }
     };
 
+    logout = async (req: Request, res: Response): Promise<void> => {
+        try {
+            await this.authService.Logout(req, res);
+            res.json({ message: "Logout successful" });
+        } catch (error) {
+            if (error instanceof Error) {
+                res.status(401).json({ error: error.message });
+            }
+        }
+    }
+
+    fetchCurrentUser = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const user = await this.authService.fetchCurrentUser(req);
+            res.json(user);
+        } catch (error) {
+            if (error instanceof Error) {
+                res.status(401).json({ error: error.message });
+            }
+        }
+    }
+
+
+
 
 }

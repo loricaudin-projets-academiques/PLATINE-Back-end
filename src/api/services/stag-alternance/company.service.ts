@@ -45,14 +45,14 @@ export class CompanyService {
         })
     }
 
-    async create(company: Prisma.CompanyUncheckedCreateInput): Promise<boolean> {
+    async create(company: Prisma.CompanyUncheckedCreateInput): Promise<string | null> {
         try {
-            await prisma.company.create({ data: company })
+            var newCompany = await prisma.company.create({ data: company })
             logger.info('Company created successfully')
-            return true
+            return newCompany.id_company
         } catch (error) {
             logger.error('Failed to create company', { error })
-            return false
+            return null
         }
     }
 

@@ -12,6 +12,8 @@ import logger from "@/utils/logger";
 import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
+import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
+import { RoleService } from "@/api/services/user/role.service";
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -24,9 +26,10 @@ async function seed() {
     const tutorService = new TutorService();
     const jobService = new JobService();
     const candidateInfoService = new CandidateInfoService();
-    const defenseService = new DefenseService();
+    const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
+    const roleService=new RoleService();
 
     try {
         logger.info("Starting seed process...");
@@ -36,7 +39,7 @@ async function seed() {
         const adminUser = await prisma.user.create({
             data: {
                 identifier: "admin.user",
-                password: "hashed_password_here",
+                password: "$2b$10$uvDN2jWh5MPAEzA/dUkQJOdNpkkFrINg/8PSlexj9LVvtqs4LYZqC",
                 first_name: "Admin",
                 last_name: "User",
                 address: "123 Admin Street",
@@ -44,6 +47,7 @@ async function seed() {
                 birth_date: new Date("1990-01-01"),
                 univ_email: "admin@university.com",
             }
+
         });
 
         // Create semester
@@ -172,7 +176,7 @@ async function seed() {
             created_by_user_id: adminUser.id_user,
             updated_by_user_id: adminUser.id_user
         };
-        
+
         await jobOfferService.create(jobOfferData);
 
         const jobOffer = await prisma.job_offer.findFirst({
@@ -238,6 +242,21 @@ async function seed() {
         await applicationService.create(applicationData);
 
         // Create defense
+        
+        logger.info("Creating defense range...");
+        const today = new Date();
+        const sevenDaysLater = new Date(today);
+        sevenDaysLater.setDate(today.getDate() + 7);
+        
+        const defenseRange = await prisma.defense_Range.create({
+            data: {
+                job_id: job.id_job,
+                start_date: today,
+                end_date: sevenDaysLater,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        });
         logger.info("Creating defense...");
         const defenseData = {
             job_id: job.id_job,
@@ -256,7 +275,45 @@ async function seed() {
         });
         if (!defense) throw new Error("Defense not found");
 
+        logger.info("Creating tutor availabilities...");
+        const tutorAvailabilities = await Promise.all([
+            prisma.tutor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-10T09:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: regularUser.id_user // Le tuteur
+                }
+            }),
+            prisma.tutor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-11T14:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: regularUser.id_user
+                }
+            })
+        ]);
+
+        // Create mentor availabilities
+        logger.info("Creating mentor availabilities...");
+        const mentorAvailabilities = await Promise.all([
+            prisma.mentor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-10T09:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: adminUser.id_user // L'admin joue le rôle du mentor
+                }
+            }),
+            prisma.mentor_Disponibility.create({
+                data: {
+                    date: new Date("2025-06-11T14:00:00Z"),
+                    defense_range_id: defenseRange.defense_range_id,
+                    creator_id: adminUser.id_user
+                }
+            })
+        ]);
+
         // Create user defense
+        /*
         logger.info("Creating user defense...");
         const userDefenseData = {
             user_id: studentUser.id_user,
@@ -266,6 +323,7 @@ async function seed() {
             updated_by_user_id: adminUser.id_user
         };
         await userDefenseService.create(userDefenseData);
+        */
 
         // Create summary
         logger.info("Creating summary...");
@@ -328,6 +386,15 @@ async function seed() {
                 name: "eval",
             }
         });
+        // Create summary
+        logger.info("Creating access...");
+        const accessData = {
+            access_name: "edtAdmin",
+            description:"tu tournes",
+            created_by_user_id:adminUser.id_user,
+            updated_by_user_id:adminUser.id_user
+        };
+        await accessService.create(accessData);
 
         logger.success("Seed completed successfully!");
     } catch (error) {

@@ -29,3 +29,24 @@ export interface CreateJobRequest {
         phone: string;
     }
 }
+
+
+export interface CreateJobOfferRequest {
+    name: string
+    description?: string
+    address?: string
+    status: string
+    offer_type: Offer_type
+    tags: []
+    company_id?: string
+    company?: {
+        name: string
+        description?: string
+        address?: string
+        tags: []
+        naf_code: string
+        company_admin_id: string;
+        email: string;
+        phone: string;
+    }
+}

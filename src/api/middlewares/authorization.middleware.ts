@@ -4,8 +4,15 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export const authorizationMiddleware = (req: any, res: any, next: any) => {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
+    let authHeader;
+    let token;
+
+    if (req.headers['authorization'] === undefined) {
+        token = req.cookies.refreshToken
+    } else {
+        authHeader = req.headers['authorization'];
+        token = authHeader && authHeader.split(' ')[1];
+    }
 
     if (!token) {
         return res.status(401).json({ error: "No token provided, access denied" });
@@ -20,3 +27,6 @@ export const authorizationMiddleware = (req: any, res: any, next: any) => {
         next();
     });
 };
+
+
+

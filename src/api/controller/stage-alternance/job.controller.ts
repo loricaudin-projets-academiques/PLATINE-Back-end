@@ -8,24 +8,34 @@ import { CompanyService } from "@/api/services/stag-alternance/company.service";
 import { companyCreateShema } from "@/types/stag-alt/company.shema";
 
 export class JobController {
-    constructor(private jobService: JobService, private jobOfferService: JobOfferService,private companyService: CompanyService ) { }
+    constructor(private jobService: JobService, private jobOfferService: JobOfferService, private companyService: CompanyService) { }
 
     addJob = async (req: Request<{}, {}, CreateJobRequest>, res: Response) => {
 
         try {
             const job = JobSchema.parse(req.body) as Prisma.JobUncheckedCreateInput;
 
-            if(!job.company_id) {
+            if (!job.company_id) {
                 const jobRequest = req.body as CreateJobRequest;
-                this.companyService.create( companyCreateShema.parse(jobRequest.company) as Prisma.CompanyUncheckedCreateInput);
-                console.log("company created successfully");
+                var result = await this.companyService.create(companyCreateShema.parse(jobRequest.company) as Prisma.CompanyUncheckedCreateInput)
+                if (result) {
+                    job.company_id = result;
+                    console.log("company created successfully, id = ", result);
+                } else {
+                    throw new Error("Failed to create company");
+                }
             }
 
 
             if (!job.job_offer_id) {
                 const jobRequest = req.body as CreateJobRequest;
-                this.jobOfferService.create(JobOfferSchema.parse(jobRequest.job_offer) as Prisma.Job_offerUncheckedCreateInput);
-                console.log("jobOffer created successfully");
+                var result = await this.jobOfferService.create(JobOfferSchema.parse(jobRequest.job_offer) as Prisma.Job_offerUncheckedCreateInput)
+                if (result) {
+                    job.job_offer_id = result;
+                    console.log("jobOffer created successfully, id =", result);
+                } else {
+                    throw new Error("Failed to create jobOffer");
+                }
             }
 
             const createdJob = await this.jobService.createJob(job);
@@ -50,7 +60,6 @@ export class JobController {
             res.status(400).json({ error: error });
         }
     }
-
 }
 
 

@@ -1,12 +1,15 @@
+// defense.validation.middleware.ts
 import { CreateDefenseSchema, CreateDefenseRangeSchema, CreateDisponibilitiesSchema } from "@/types/stag-alt/defense.schema";
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 
 export const validateDefenseCreation = (req: Request, res: Response, next: NextFunction) => {
     try {
-        CreateDefenseSchema.parse(req.body);
+        const validatedData = CreateDefenseSchema.parse(req.body);
+        req.body = validatedData;
         next();
     } catch (error) {
+        console.error("Defense creation validation failed:", error);
         if (error instanceof ZodError) {
             const formattedErrors = error.errors.map(err => ({
                 path: err.path.join('.'),
@@ -21,7 +24,8 @@ export const validateDefenseCreation = (req: Request, res: Response, next: NextF
 
 export const validateDefenseRangeCreation = (req: Request, res: Response, next: NextFunction) => {
     try {
-        CreateDefenseRangeSchema.parse(req.body);
+        const validatedData = CreateDefenseRangeSchema.parse(req.body);
+        req.body = validatedData;
         next();
     } catch (error) {
         if (error instanceof ZodError) {
@@ -38,7 +42,8 @@ export const validateDefenseRangeCreation = (req: Request, res: Response, next: 
 
 export const validateDisponibilitiesCreation = (req: Request, res: Response, next: NextFunction) => {
     try {
-        CreateDisponibilitiesSchema.parse(req.body);
+        const validatedData = CreateDisponibilitiesSchema.parse(req.body);
+        req.body = validatedData;
         next();
     } catch (error) {
         if (error instanceof ZodError) {
