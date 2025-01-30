@@ -42,6 +42,40 @@ export class UserService {
         return users;
     }
 
+    async GetListStudentUsersByGroup(group: string) {
+        
+        const users: User[] = await prisma.user.findMany({
+            where: {
+                OR: [
+                    {
+                        group: {
+                            all_parent_groups: {
+                                some: {
+                                    group_name: group
+                                }
+                            }
+                        }
+                    },
+                    {
+                        group: {
+                            group_name: group
+                        }
+                    }
+                ]
+                
+            },
+            include: {
+                group: true
+            }
+        });
+
+        for(let user of users) {
+            user.password = ""
+        }
+
+        return users;
+    }
+
     async GetUser(idUser: string) {
         
         const user: User | null = await prisma.user.findUnique({
