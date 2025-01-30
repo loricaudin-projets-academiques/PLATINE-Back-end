@@ -9,7 +9,7 @@ import { UserDefenseService } from "@/api/services/stag-alternance/userDefense.s
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import prisma from "@/libs/prisma";
 import logger from "@/utils/logger";
-import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
+import { Company, Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
 import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
@@ -144,15 +144,13 @@ async function seed() {
 
         // Create a company
         logger.info("Creating company...");
-        const companyData = {
+        const companyData: Prisma.CompanyUncheckedCreateInput = {
             company_admin_id: adminUser.id_user,
             name: "Tech Solutions Inc.",
             naf_code: "6201Z",
             address: "123 Tech Street",
-            email: "contact@techsolutions.com",
-            phone: "0123456789",
             created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
+            updated_by_user_id: adminUser.id_user,
         };
         await companyService.create(companyData);
 
@@ -160,6 +158,19 @@ async function seed() {
             where: { company_admin_id: adminUser.id_user }
         });
         if (!company) throw new Error("Company not found");
+
+        const contact: Prisma.ContactUncheckedCreateInput = {
+            company_id: company.id_company,
+            name: "Mec cool",
+            email: "contact@contact.com",
+            phone: "0690909090",
+            status: "CTO"
+        }
+        
+        const contactCreated = await prisma.contact.create({
+            data: contact
+        })
+        if(!contactCreated) throw new Error("Contact not found")
 
         // Create a job offer
         logger.info("Creating job offer...");
