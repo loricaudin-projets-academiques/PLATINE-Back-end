@@ -1,6 +1,7 @@
 import {EncryptionService} from '@/utils/encryption/encryption.service';
 import logger from '@/utils/logger';
 import prisma from '@/libs/prisma';
+import { evaludationCreateSchema } from '@/types/grade/EvaluationCreate.schema';
 
 export class EvaluationService {
 
@@ -48,21 +49,27 @@ export class EvaluationService {
         }
     }
 
-    async create(evaluationData: {
-        module_id:string, evaluation_date:Date, name:string, created_by_user_id:string, [key: string]: any
-    }): Promise<any> {
+    async create(evaluationData: evaludationCreateSchema): Promise<any> {
         if (!evaluationData) {
             return null;
         }
-        
-        console.log(`\n\n ------- ${JSON.stringify(evaluationData)} -------- \n\n`)
+
+        // Devmod to 
+        if(!evaluationData?.created_by_user_id) evaluationData.created_by_user_id = "ffb5abf8-e2df-44be-beb3-173e6a0ddcc1"
 
         try {
             const evaluationDate = new Date(evaluationData.evaluation_date);
             evaluationData.grade_deadline = new Date(evaluationDate.getTime() + 3 * 7 * 24 * 60 * 60 * 1000); // Add 3 weeks
 
+            console.log("avant le prisma :\n",  evaluationData)
             const newEvaluation = await prisma.evaluation.create({
-                data: evaluationData
+                data: {
+                    module_id: evaluationData?.moduleId,
+                    name: evaluationData?.newEvaluationName,
+                    created_by_user_id: evaluationData?.created_by_user_id,
+                    evaluation_date: evaluationData?.evaluation_date,
+                    grade_deadline: evaluationData?.grade_deadline
+                }
             });
 
             return newEvaluation;
@@ -84,7 +91,6 @@ export class EvaluationService {
             });
 
             return true;
-            
         } catch (error) {
             logger.error('Error updating evaluation is graded:', { error, id_evaluation, is_graded });
             return false;

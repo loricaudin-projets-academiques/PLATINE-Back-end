@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { EvaluationService } from '@/api/services/grade/evaluation.service';
+import { evaludationCreateSchema } from '@/types/grade/evaluationCreate.shema';
 
 export class EvaluationController {
     constructor(private evaluationService: EvaluationService) {}
@@ -33,16 +34,16 @@ export class EvaluationController {
     }
 
     create = async (req: Request, res: Response) => {
-        const {module_id, evaluation_date, name, created_by_user_id} = req.body;
+        console.log("inside create ")
+        const evaluationData: evaludationCreateSchema = req.body;
+
 
         try {
-            if(module_id && evaluation_date && name && created_by_user_id){
-                let evaluationData = {
-                    module_id, evaluation_date, name, created_by_user_id
-                }
-                const newEvaluation = await this.evaluationService.create(evaluationData);
-                res.status(200).json(newEvaluation);
+            if(!evaluationData.evaluation_date || !evaluationData?.moduleId.trim() || !evaluationData?.newEvaluationName.trim() ){
+                res.status(400).json({error: "Missing on /more Evaluation info  : moduleId, evaluation_date, newEvaluationName "});
             }
+            const newEvaluation = await this.evaluationService.create(evaluationData);
+            res.status(200).json(newEvaluation);
         } catch (error) {
             res.status(500).json({ error: 'Failed to create evaluation' });
         }
