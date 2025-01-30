@@ -53,6 +53,14 @@ async function clear() {
         logger.info("Deleting groups...");
         await prisma.group.deleteMany();
 
+        // Delete ticket modification
+        logger.info("Deleting ticket modification...")
+        await prisma.ticket_modification.deleteMany();
+
+        // Delete lessons
+        logger.info("Deleting lesson...")
+        await prisma.lesson.deleteMany();
+
         // Delete classes
         logger.info("Deleting classes...");
         await prisma.class.deleteMany();
