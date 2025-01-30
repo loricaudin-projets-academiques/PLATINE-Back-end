@@ -1,11 +1,11 @@
 import { JobService } from "@/api/services/stag-alternance/job.service";
 import { JobOfferService } from "@/api/services/stag-alternance/jobOffer.service";
-import { JobSchema, JobOfferSchema } from "@/types/stag-alt/job.shema";
+import { JobSchema, JobOfferSchema } from "@/types/stag-alt/job.schema";
 import { CreateJobRequest } from "@/types/stag-alt/job.types";
 import { Job, Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 import { CompanyService } from "@/api/services/stag-alternance/company.service";
-import { companyCreateShema } from "@/types/stag-alt/company.shema";
+import { companyCreateShema } from "@/types/stag-alt/company.schema";
 
 export class JobController {
     constructor(private jobService: JobService, private jobOfferService: JobOfferService, private companyService: CompanyService) { }
