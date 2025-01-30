@@ -228,6 +228,51 @@ export class DefenseController {
         }
     };
 
+    getDefenseRangeByJobId = async (req: Request, res: Response): Promise<void> => {
+        try {    
+            const job_id = req.params.job_id;
+            if (!job_id) {
+                logger.warn('No job ID provided');
+                res.status(400).json({ error: "Job ID is required" });
+                return;
+            }
+    
+            const job = await this.jobService.findJobById(job_id);
+            if (!job) {
+                logger.info('Job not found:', { job_id });
+                res.status(404).json({ error: "Job not found" });
+                return;
+            }
+    
+            const defenseRange = await this.defenseRangeService.findByJobId(job_id);
+            if (!defenseRange) {
+                logger.info('No defense range found for job:', { job_id });
+                res.status(404).json({ error: "No defense range found for this job" });
+                return;
+            }
+            res.status(200).json({
+                success: true,
+                data: defenseRange
+            });
+    
+        } catch (error) {
+            // Log detailed error
+            logger.error('Error fetching defense range by job ID:', {
+                error: error instanceof Error ? {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                } : error,
+                job_id: req.params.job_id
+            });
+    
+            res.status(500).json({
+                success: false,
+                error: "Internal server error",
+                message: error instanceof Error ? error.message : "An error occurred while fetching the defense"
+            });
+        }
+    }
     createDefenseRange = async (req: Request, res: Response): Promise<void> => {
         try {
             if (!req.user?.id_user) {
