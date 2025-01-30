@@ -8,3 +8,12 @@ export interface LessonEdtUnivType{
     user_id: string,
     resource_code: number,
 }
+
+export interface LessonTypeCal{
+    id: number,
+    title: string,
+    start: string,
+    end: string,
+    location: string,
+    people: [string]
+}
