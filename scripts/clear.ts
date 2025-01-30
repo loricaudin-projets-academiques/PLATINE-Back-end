@@ -48,6 +48,9 @@ async function clear() {
         logger.info("Deleting tutors...");
         await prisma.tutor.deleteMany();
 
+        logger.info("Deleting contacts...");
+        await prisma.contact.deleteMany();
+
         // Delete companies
         logger.info("Deleting companies...");
         await prisma.company.deleteMany();
