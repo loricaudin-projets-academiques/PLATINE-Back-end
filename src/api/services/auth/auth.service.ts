@@ -79,6 +79,7 @@ export class AuthService {
 
     async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
         accessToken: string;
+        refreshToken: string;
     }> {
 
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
@@ -137,6 +138,7 @@ export class AuthService {
 
         return {
             accessToken,
+            refreshToken
         }
     }
 
@@ -204,6 +206,7 @@ export class AuthService {
                 last_name: true,
                 univ_email: true,
                 id_group: true,
+                user_role: true
             }
 
         });
