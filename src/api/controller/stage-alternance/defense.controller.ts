@@ -230,10 +230,10 @@ export class DefenseController {
 
     createDefenseRange = async (req: Request, res: Response): Promise<void> => {
         try {
-            /*if (!req.user?.id_user) {
+            if (!req.user?.id_user) {
                 res.status(401).json({ error: "User not authenticated" });
                 return;
-            }*/
+            }
 
             const { job_id, start_date, end_date } = req.body;
 
@@ -242,18 +242,19 @@ export class DefenseController {
                 
                 start_date: new Date(start_date),
                 end_date: new Date(end_date),
-                // created_by_user_id: req.user.id_user,
+                created_by_user_id: req.user.id_user,
                 // updated_by_user_id: req.user.id_user
             };
 
             console.log("Creating defense range with data:", defenseRangeData);
-
+            
             const created = await this.defenseRangeService.create(defenseRangeData);
-
+            
             if (!created) {
                 res.status(400).json({ error: "Failed to create defense range" });
                 return;
             }
+            console.log('APAGNAN4')
 
             res.status(201).json({ message: "Defense range created successfully" });
         } catch (error) {

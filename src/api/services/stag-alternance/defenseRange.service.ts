@@ -155,6 +155,7 @@ export class DefenseRangeService {
      */
     async create(defenseRange: Prisma.Defense_RangeUncheckedCreateInput): Promise<DefenseRangeResponse<void>> {
         try {
+            
             // Validation
             if (!defenseRange.job_id || !defenseRange.created_by_user_id) {
                 logger.warn('Missing required fields in defense range creation', { defenseRange });
@@ -163,12 +164,12 @@ export class DefenseRangeService {
                     error: 'Missing required fields'
                 };
             }
-
+            
             // Verify if job exists
             const job = await prisma.job.findUnique({
                 where: { id_job: defenseRange.job_id }
             });
-
+            
             if (!job) {
                 logger.warn('Job not found for defense range creation', { jobId: defenseRange.job_id });
                 return {
@@ -176,19 +177,19 @@ export class DefenseRangeService {
                     error: 'Associated job not found'
                 };
             }
-
+            
             await prisma.$transaction(async (tx) => {
                 await tx.defense_Range.create({ 
                     data: defenseRange 
                 });
-
+                
                 // Log the creation for audit
                 logger.info('Defense range created successfully', {
                     jobId: defenseRange.job_id,
                     createdBy: defenseRange.created_by_user_id
                 });
             });
-
+            
             return {
                 success: true
             };
