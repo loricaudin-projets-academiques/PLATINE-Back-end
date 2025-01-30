@@ -7,9 +7,11 @@ export const authorizationMiddleware = (req: any, res: any, next: any) => {
     let authHeader;
     let token;
 
+    console.log('req.headers', req.headers);
+
     if (req.headers['authorization'] === undefined) {
-        authHeader = req.headers['cookie'];
-        token = authHeader.split('=')[1];
+        token = req.cookies.accessToken;
+
     } else {
         authHeader = req.headers['authorization'];
         token = authHeader && authHeader.split(' ')[1];
