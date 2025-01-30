@@ -45,7 +45,7 @@ export class JobController {
             res.status(200).json("Job created successfully");
         } catch (error) {
             console.log("error when creating job", error);
-            res.status(400).json({ error: error });
+            res.status(400).json({ error: (error as Error).message});
         }
     }
 
@@ -57,7 +57,7 @@ export class JobController {
 
             res.status(200).json(job);
         } catch (error) {
-            res.status(400).json({ error: error });
+            res.status(400).json({ error: (error as Error).message });
         }
     }
 }
