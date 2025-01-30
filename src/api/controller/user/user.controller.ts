@@ -11,17 +11,21 @@ export class UserController {
     listUsers = async (req: Request, res: Response): Promise<void> => {
         try{
             const role: string = req.query["role"] as string;
+            const group: string = req.query["group"] as string;
+            let users: User[]
 
-            if(!role || role === ''){
-                const users: User[] = await this.userService.GetListUsers();
+            if(role && role !== '') {
+                users = await this.userService.GetListUsersByRole(role);
+            } else if(group && group !== '') {
+                users = await this.userService.GetListStudentUsersByGroup(group);
+            } else {
+                users = await this.userService.GetListUsers();
             }
-            else{
-                const users: User[] = await this.userService.GetListUsersByRole(role);
-                res.status(200).json(users);
-            }
+
+            res.status(200).json(users);
         }
-        catch(error){
-            
+        catch(e){
+            res.status(404).json(e)
         }
         
         
