@@ -5,7 +5,7 @@ import { CreateJobRequest } from "@/types/stag-alt/job.types";
 import { Job, Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 import { CompanyService } from "@/api/services/stag-alternance/company.service";
-import { companyCreateShema } from "@/types/stag-alt/company.schema";
+import { companyCreateSchema } from "@/types/stag-alt/company.schema";
 
 export class JobController {
     constructor(private jobService: JobService, private jobOfferService: JobOfferService, private companyService: CompanyService) { }
@@ -17,7 +17,7 @@ export class JobController {
 
             if (!job.company_id) {
                 const jobRequest = req.body as CreateJobRequest;
-                var result = await this.companyService.create(companyCreateShema.parse(jobRequest.company) as Prisma.CompanyUncheckedCreateInput)
+                var result = await this.companyService.create(companyCreateSchema.parse(jobRequest.company) as Prisma.CompanyUncheckedCreateInput)
                 if (result) {
                     job.company_id = result;
                     console.log("company created successfully, id = ", result);
