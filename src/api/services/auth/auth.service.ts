@@ -79,6 +79,7 @@ export class AuthService {
 
     async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
         accessToken: string;
+        refreshToken: string;
     }> {
 
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
@@ -127,6 +128,13 @@ export class AuthService {
             }
         })
 
+        res.cookie("accessToken", accessToken, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 6 * 60 * 60 * 1000,
+        })
+
         res.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: true,
@@ -137,6 +145,7 @@ export class AuthService {
 
         return {
             accessToken,
+            refreshToken
         }
     }
 
@@ -181,17 +190,25 @@ export class AuthService {
             sameSite: "strict",
         });
 
+        res.clearCookie("accessToken", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+        })
+
     }
 
     async fetchCurrentUser(req: Request): Promise<any> {
-        const { refreshToken } = req.cookies;
+        const { accessToken } = req.cookies;
 
-        if (!refreshToken) {
-            throw new Error("No refresh token provided");
+        // console.log('access token', accessToken);
+
+        if (!accessToken) {
+            throw new Error("No access token provided");
         }
 
 
-        const decodedToken = jwt.verify(refreshToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
+        const decodedToken = jwt.verify(accessToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
 
         const user = await prisma.user.findUnique({
             where: {
@@ -204,6 +221,7 @@ export class AuthService {
                 last_name: true,
                 univ_email: true,
                 id_group: true,
+                user_role: true
             }
 
         });
