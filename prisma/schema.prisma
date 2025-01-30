@@ -620,7 +620,7 @@ model Contact {
   email      String?
   phone      String?
   archived   Boolean       @default(false)
-  status     StatusCompany
+  status     StatusCompany @default(OTHER)
   company_id String
 
   company Company @relation(fields: [company_id], references: [id_company])
@@ -993,4 +993,5 @@ enum StatusCompany {
   TUTOR
   DIRECTOR
   CTO
+  OTHER
 }
