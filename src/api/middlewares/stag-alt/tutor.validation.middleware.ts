@@ -1,5 +1,4 @@
 import { CreateTutorSchema } from "@/types/stag-alt/tutor.schema";
-import { validate } from "uuid";
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 

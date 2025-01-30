@@ -598,8 +598,6 @@ model Company {
   name             String
   naf_code         String
   address          String
-  email            String
-  phone            String
   blacklisted      Boolean @default(false)
 
   created_date       DateTime @default(now())
@@ -610,9 +608,21 @@ model Company {
   company_admin User        @relation(fields: [company_admin_id], references: [id_user])
   job_offers    Job_offer[]
   jobs          Job[]
+  contacts Contact[]
 
   created_by User  @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Contact {
+  contact_id String @id @default(uuid())
+  name String 
+  email            String?
+  phone            String?
+  status StatusCompany
+  company_id String
+
+  company Company @relation(fields: [company_id], references: [id_company])
 }
 
 model Tutor {
@@ -975,4 +985,11 @@ enum LessonType {
   TD
   PE
   DS
+}
+
+enum StatusCompany {
+  RH
+  TUTOR
+  DIRECTOR
+  CTO
 }

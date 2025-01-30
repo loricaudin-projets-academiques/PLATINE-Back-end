@@ -1,4 +1,3 @@
-
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 import { JobSchema, JobOfferInputSchema, CompanyInputSchema } from '@/types/stag-alt/job.shema';
