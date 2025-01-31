@@ -14,6 +14,7 @@ import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
 import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
 import { RoleService } from "@/api/services/user/role.service";
+import { connect } from "http2";
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -66,29 +67,29 @@ async function seed() {
         });
 
         // Create class
-        logger.info("Creating class...");
-        const defaultClass = await prisma.class.create({
-            data: {
-                class_name: "Default Class",
-                semester: {
-                    connect: { id_semester: semester.id_semester }
-                },
-                created_by: {
-                    connect: { id_user: adminUser.id_user }
-                },
-                updated_by: {
-                    connect: { id_user: adminUser.id_user }
-                }
-            }
-        });
+        // logger.info("Creating class...");
+        // const defaultClass = await prisma.class.create({
+        //     data: {
+        //         class_name: "Default Class",
+        //         semester: {
+        //             connect: { id_semester: semester.id_semester }
+        //         },
+        //         created_by: {
+        //             connect: { id_user: adminUser.id_user }
+        //         },
+        //         updated_by: {
+        //             connect: { id_user: adminUser.id_user }
+        //         }
+        //     }
+        // });
 
         // Create group
         logger.info("Creating group...");
         const defaultGroup = await prisma.group.create({
             data: {
                 group_name: "Default Group",
-                class: {
-                    connect: { id_class: defaultClass.id_class }
+                semester: { 
+                    connect: {id_semester: semester.id_semester}
                 },
                 created_by: {
                     connect: { id_user: adminUser.id_user }

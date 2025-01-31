@@ -174,7 +174,6 @@ model Access {
 model Group {
   id_group        String  @id @default(uuid())
   group_name      String
-  class_id        String
   resourceCode    Int?
   semester_id String
   parent_group_id String?
