@@ -38,11 +38,16 @@ export class RessourceService {
                     id_user: true,
                     first_name: true,
                     last_name: true,
-                    ressourceCode: true 
+                    resourceCode: true ,
                 },
                 where:{
-                    NOT:{
-                        ressourceCode: null
+                    user_role: {
+                        some:{
+                            role: {
+                                role_name: 'Teacher'
+                            }
+                        }
+                       
                     }
                 }
             })
@@ -51,7 +56,7 @@ export class RessourceService {
                 id_user: item.id_user,
                 first_name: item.first_name,
                 last_name: item.last_name,
-                resourceCode: item.ressourceCode as number, 
+                resourceCode: item.resourceCode as number, 
             }));
 
             return filteredResponse

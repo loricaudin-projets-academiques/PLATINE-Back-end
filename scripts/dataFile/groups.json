@@ -2,182 +2,227 @@
     "data": [
         {
             "name": "G1S1A",
+            "semester": 1,
             "resourceCode": 12096
         },
         {
             "name": "G1S1B",
+            "semester": 1,
             "resourceCode": 12102
         },
         {
             "name": "G2S1A",
+            "semester": 1,
             "resourceCode": 12403
         },
         {
             "name": "G2S1B",
+            "semester": 1,
             "resourceCode": 12406
         },
         {
             "name": "G3S1A",
+            "semester": 1,
             "resourceCode": 12419
         },
         {
             "name": "G3S1B",
+            "semester": 1,
             "resourceCode": 12425
         },
         {
             "name": "G4S1A",
+            "semester": 1,
             "resourceCode": 12424
         },
         {
             "name": "G4S1B",
+            "semester": 1,
             "resourceCode": 12444
         },
         {
             "name": "G5S1A",
+            "semester": 1,
             "resourceCode": 12460
         },
         {
             "name": "G5S1B",
+            "semester": 1,
             "resourceCode": 12461
         },
         {
             "name": "G1S3A",
+            "semester": 3,
             "resourceCode": 35708
         },
         {
             "name": "G1S3B",
+            "semester": 3,
             "resourceCode": 35709
         },
         {
             "name": "G2S3A",
+            "semester": 3,
             "resourceCode": 35710
         },
         {
             "name": "G2S3B",
+            "semester": 3,
             "resourceCode": 35713
         },
         {
             "name": "G3S3S4",
+            "semester": 3,
             "resourceCode": 35714
         },
         {
             "name": "G4S3A",
+            "semester": 3,
             "resourceCode": 35717
         },
         {
             "name": "G4S3B",
+            "semester": 3,
             "resourceCode": 35718
         },
         {
             "name": "ASPE_A",
+            "semester": 3,
             "resourceCode": 9272
         },
         {
             "name": "ASPE_B",
+            "semester": 3,
             "resourceCode": 18783
         },
         {
             "name": "G1S2A",
+            "semester": 2,
             "resourceCode": 51542
         },
         {
             "name": "G1S2B",
+            "semester": 2,
             "resourceCode": 51543
         },
         {
             "name": "G2S2A",
+            "semester": 2,
             "resourceCode": 51545
         },
         {
             "name": "G2S2B",
+            "semester": 2,
             "resourceCode": 51546
         },
         {
             "name": "G3S2A",
+            "semester": 2,
             "resourceCode": 51548
         },
         {
             "name": "G3S2B",
+            "semester": 2,
             "resourceCode": 51549
         },
         {
             "name": "G4S2A",
+            "semester": 2,
             "resourceCode": 51551
         },
         {
             "name": "G4S2B",
+            "semester": 2,
             "resourceCode": 51552
         },
         {
             "name": "G5S2A",
+            "semester": 2,
             "resourceCode": 51554
         },
         {
             "name": "G5S2B",
+            "semester": 2,
             "resourceCode": 51555
         },
         {
             "name": "G1S4A",
+            "semester": 4,
             "resourceCode": 85875
         },
         {
             "name": "G1S4B",
+            "semester": 4,
             "resourceCode": 85876
         },
         {
             "name": "G2S4A",
+            "semester": 4,
             "resourceCode": 85873
         },
         {
             "name": "G2S4B",
+            "semester": 4,
             "resourceCode": 85874
         },
         {
             "name": "G4S4A",
+            "semester": 4,
             "resourceCode": 85877
         },
         {
             "name": "G4S4B",
+            "semester": 4,
             "resourceCode": 85878
         },
         {
             "name": "BUT3 RA1A",
+            "semester": 5,
             "resourceCode": 6161
         },
         {
             "name": "BUT3 RA1B",
+            "semester": 5,
             "resourceCode": 6163
         },
         {
             "name": "BUT3 RA2A",
+            "semester": 5,
             "resourceCode": 6165
         },
         {
+            "semester": 5,
             "name": "BUT3 RA2B",
             "resourceCode": 6168
         },
         {
             "name": "BUT3 RA3A",
+            "semester": 5,
             "resourceCode": 14059
         },
         {
             "name": "BUT3 RA3B",
+            "semester": 5,
             "resourceCode": 14064
         },
         {
+            "semester": 5,
             "name": "BUT3 DACS",
             "resourceCode": 6136
         },
         {
             "name": "BUT3 AGED",
+            "semester": 5,
             "resourceCode": 6048
         },
         {
             "name": "LP DevOps",
+            "semester": 5,
             "resourceCode": 9319
         },
         {
             "name": "LPESSIR",
+            "semester": 5,
             "resourceCode": 5700
         }
     ]

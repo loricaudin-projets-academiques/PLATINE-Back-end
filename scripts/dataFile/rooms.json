@@ -1,98 +1,98 @@
 {
-    "rooms": [
+    "data": [
         {
             "name": "S01",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 118
         },
         {
             "name": "S03",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 119
         },
         {
             "name": "S04 - Petite salle de réunion",
-            "type": "Salle de réunion",
+            "type": "Reunion",
             "resourceCode": 9113
         },
         {
             "name": "S10",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 127
         },
         {
             "name": "S11",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 128
         },
         {
             "name": "S12",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 129
         },
         {
             "name": "S13",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 120
         },
         {
             "name": "S14",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 121
         },
         {
             "name": "S15",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 130
         },
         {
             "name": "S16",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 122
         },
         {
             "name": "S17",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 123
         },
         {
             "name": "S18 - TP Réseau",
-            "type": "Salle réseau",
+            "type": "reseau",
             "resourceCode": 126
         },
         {
             "name": "S21",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 134
         },
         {
             "name": "S22",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 135
         },
         {
             "name": "S23 - TP Réseau",
-            "type": "Salle réseau",
+            "type": "reseau",
             "resourceCode": 132
         },
         {
             "name": "S24",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 136
         },
         {
             "name": "S25",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 131
         },
         {
             "name": "S26",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 133
         },
         {
             "name": "S27",
-            "type": "Salle informatique",
+            "type": "Informatique",
             "resourceCode": 9188
         },
         {
@@ -107,22 +107,22 @@
         },
         {
             "name": "040",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 344
         },
         {
             "name": "026-Langues",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 347
         },
         {
             "name": "028",
-            "type": "Salle classique",
+            "type": "Classique",
             "resourceCode": 348
         },
         {
             "name": "037-Conseil",
-            "type": "Salle de réunion",
+            "type": "Reunion",
             "resourceCode": 435
         },
         {
@@ -132,17 +132,17 @@
         },
         {
             "name": "S04-Salle DS",
-            "type": "Salle de DS",
+            "type": "DS",
             "resourceCode": 208
         },
         {
             "name": "H20",
-            "type": "Salle de DS",
+            "type": "DS",
             "resourceCode": 114
         },
         {
             "name": "H21",
-            "type": "Salle de DS",
+            "type": "DS",
             "resourceCode": 115
         }
     ]
