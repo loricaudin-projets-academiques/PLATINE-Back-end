@@ -31,7 +31,7 @@ async function seed() {
     const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
-    const roleService=new RoleService();
+    const roleService = new RoleService();
 
     try {
         logger.info("Starting seed process...");
@@ -139,30 +139,13 @@ async function seed() {
 
         //#endregion
 
-        // Create class
-        // logger.info("Creating class...");
-        // const defaultClass = await prisma.class.create({
-        //     data: {
-        //         class_name: "Default Class",
-        //         semester: {
-        //             connect: { id_semester: semester.id_semester }
-        //         },
-        //         created_by: {
-        //             connect: { id_user: adminUser.id_user }
-        //         },
-        //         updated_by: {
-        //             connect: { id_user: adminUser.id_user }
-        //         }
-        //     }
-        // });
-
         // Create group
         logger.info("Creating group...");
         const defaultGroup = await prisma.group.create({
             data: {
                 group_name: "Default Group",
-                semester: { 
-                    connect: {id_semester: semester.id_semester}
+                semester: {
+                    connect: { id_semester: semester1.id_semester }
                 },
                 created_by: {
                     connect: { id_user: adminUser.id_user }
@@ -316,12 +299,12 @@ async function seed() {
         await applicationService.create(applicationData);
 
         // Create defense
-        
+
         logger.info("Creating defense range...");
         const today = new Date();
         const sevenDaysLater = new Date(today);
         sevenDaysLater.setDate(today.getDate() + 7);
-        
+
         const defenseRange = await prisma.defense_Range.create({
             data: {
                 job_id: job.id_job,
@@ -485,7 +468,7 @@ async function seed() {
         //     updated_by_user_id:adminUser.id_user
         // };
         // await accessService.create(accessData);
-        
+
 
         //#region Create from file
 
@@ -493,8 +476,8 @@ async function seed() {
 
         await CreateModule(adminUser.id_user, curriculum.id_curriculum)
         await CreateeTeachers()
-        await CreateClassGroups(adminUser.id_user, semesterList)
-        
+        await CreateGroups(adminUser.id_user, semesterList)
+
         //#endregion
 
         logger.success("Seed completed successfully!");
@@ -502,7 +485,7 @@ async function seed() {
         logger.error("Error during seeding:", error);
         throw error;
     }
-    
+
 }
 
 // Run the seed function
@@ -541,11 +524,11 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
 }
 
-async function CreateeTeachers(){
+async function CreateeTeachers() {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/teachers.json", 'utf8')).data;
     console.log(`Insertion de ${data.length} teachers...`);
 
-    for (const item of data){
+    for (const item of data) {
         await prisma.user.create({
             data: {
                 identifier: item.firstName + "." + item.lastName,
@@ -563,35 +546,56 @@ async function CreateeTeachers(){
 
 }
 
-async function CreateClassGroups(adminUser: string, semesterList: string[]){
+// async function CreateClassGroups(adminUser: string, semesterList: string[]){
+//     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/classGroups.json", 'utf8')).data;
+//     console.log(`Insertion de ${data.length} class...`);
+
+//     for (const item of data){
+//         const classData = await prisma.class.create({
+//             data: {
+//                 class_name: item.title,
+//                 semester: {
+//                     connect: { id_semester: semesterList[item.semester -1] }
+//                 },
+//                 created_by: {
+//                     connect: { id_user: adminUser }
+//                 }
+//             }
+//         });
+
+//         for (const group of item.groups){
+//             await prisma.group.create({
+//                 data:{
+//                     group_name: group.name,
+//                 class: {
+//                     connect: { id_class: classData.id_class }
+//                 },
+//                 created_by: {
+//                     connect: { id_user: adminUser }
+//                 },
+//                 }
+//             })
+//         }
+//     }
+// }
+
+async function CreateGroups(adminUser: string, semesterList: string[]) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/classGroups.json", 'utf8')).data;
     console.log(`Insertion de ${data.length} class...`);
 
-    for (const item of data){
-        const classData = await prisma.class.create({
+    for (const item of data) {
+        await prisma.group.create({
             data: {
-                class_name: item.title,
+                group_name: item.name,
                 semester: {
-                    connect: { id_semester: semesterList[item.semester -1] }
+                    connect: { id_semester: semesterList[item.semester - 1] }
                 },
                 created_by: {
                     connect: { id_user: adminUser }
-                }
+                },
             }
-        });
-
-        for (const group of item.groups){
-            await prisma.group.create({
-                data:{
-                    group_name: group.name,
-                class: {
-                    connect: { id_class: classData.id_class }
-                },
-                created_by: {
-                    connect: { id_user: adminUser }
-                },
-                }
-            })
-        }
+        })
     }
+
+
 }

@@ -133,7 +133,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/val/SAE/back-end/prisma/generated/keys-client",
+      "value": "/app/prisma/generated/keys-client",
       "fromEnvVar": null
     },
     "config": {
@@ -147,7 +147,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/val/SAE/back-end/prisma/schema-keys.prisma",
+    "sourceFilePath": "/app/prisma/schema-keys.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -160,7 +160,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
