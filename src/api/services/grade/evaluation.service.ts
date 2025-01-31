@@ -61,7 +61,6 @@ export class EvaluationService {
             const evaluationDate = new Date(evaluationData.evaluation_date);
             evaluationData.grade_deadline = new Date(evaluationDate.getTime() + 3 * 7 * 24 * 60 * 60 * 1000); // Add 3 weeks
 
-            console.log("avant le prisma :\n",  evaluationData)
             const newEvaluation = await prisma.evaluation.create({
                 data: {
                     module_id: evaluationData?.moduleId,
@@ -85,14 +84,33 @@ export class EvaluationService {
         }
 
         try {
-            await prisma.evaluation.update({
+            let newEval = await prisma.evaluation.update({
                 where: { id_evaluation: id_evaluation },
                 data: { is_graded: is_graded }
             });
 
-            return true;
+            return newEval;
         } catch (error) {
             logger.error('Error updating evaluation is graded:', { error, id_evaluation, is_graded });
+            return false;
+        }
+    }
+
+    async updateEvaluationGradeDeadline(id_evaluation: string, newGradeDeadlineChange: string): Promise<boolean> {
+        if (!id_evaluation || !newGradeDeadlineChange.trim()) {
+            return false;
+        }
+
+        try {
+            let newEval = await prisma.evaluation.update({
+                where: { id_evaluation: id_evaluation },
+                data: { grade_deadline: newGradeDeadlineChange }
+            });
+
+            
+            return newEval;newEval
+        } catch (error) {
+            logger.error('Error updating evaluation is graded:', { error, id_evaluation, newGradeDeadlineChange });
             return false;
         }
     }

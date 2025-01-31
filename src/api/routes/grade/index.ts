@@ -14,6 +14,7 @@ export const createGradeRouter = (moduleController: ModuleController, evaluation
     router.get("/evaluation/:id", evaluationController.getById)
     router.post("/evaluation", evaluationController.create)
     router.put("/evaluation/:id/is-graded", evaluationController.updateEvalIsGraded)
+    router.put("/evaluation/:id/new-grade-deadline", evaluationController.updateGradeDeadline)
     router.post("/extension", extensionController.createExtension)
     router.get("/extension", extensionController.getAll)
     router.put("/extension/:id/updateStatus", extensionController.updateStatus)
