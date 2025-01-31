@@ -100,8 +100,6 @@ export class AuthService {
             throw new Error("Invalid credentials");
         }
 
-        console.log('platine api key', process.env.PLATINE_API_KEY);
-
         const accessToken = jwt.sign({
             userId: user.id_user,
             email: user.univ_email,
@@ -201,12 +199,9 @@ export class AuthService {
     async fetchCurrentUser(req: Request): Promise<any> {
         const { accessToken } = req.cookies;
 
-        // console.log('access token', accessToken);
-
         if (!accessToken) {
             throw new Error("No access token provided");
         }
-
 
         const decodedToken = jwt.verify(accessToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
 

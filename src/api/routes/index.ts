@@ -32,6 +32,13 @@ import { EvaluationService } from "../services/grade/evaluation.service";
 import { RoleController } from "@/controller/user/role.controller";
 import { RoleService } from "../services/user/role.service";
 
+import {ExtensionService} from '@/api/services/grade/extension.service';
+import {ExtensionController} from '@/controller/grade/extensionController';
+
+import {RgpdController} from '@/controller/rgpd/rgpd.controller';
+import {createRgpdRouter} from '@/routes/rgpd/index';
+import {UserDataService} from '@/api/services/rgpd/userdata.service';
+
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -52,30 +59,36 @@ const authService = new AuthService();
 const userService = new UserService();
 const jobService = new JobService();
 const tutorService = new TutorService();
-const defenseService = new DefenseService();
 const defenseRangeService = new DefenseRangeService();
+const defenseService = new DefenseService(defenseRangeService);
 const tutorDisponibilityService = new TutorDisponibilityService();
 const mentorDisponilityService = new MentorDisponibilityService();
 const moduleService = new ModuleService();
 const evaluationService = new EvaluationService();
 const roleService = new RoleService();
+const extensionService = new ExtensionService();
+const rgpdService = new UserDataService();
 
 //Controller
-const jobOfferController = new JobOfferController(jobOfferService, companyService);
+const jobOfferController = new JobOfferController(jobOfferService, companyService,jobService, tutorService)
 const companyController = new CompanyController(companyService);
 const authController = new AuthController(authService);
 const userController = new UserController(userService);
 const jobController = new JobController(jobService, jobOfferService, companyService);
-const tutorController = new TutorController(tutorService);
+const tutorController = new TutorController(tutorService, jobService);
 const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService);
 const moduleController = new ModuleController(moduleService);
 const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
+const extensionController = new ExtensionController(extensionService);
+const rgpdController = new RgpdController(rgpdService,authService);
+
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
 router.use("/auth", createAuthRouter(authController));
-router.use("/grade", createGradeRouter(moduleController, evaluationController));
+router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
+router.use("/rgpd", createRgpdRouter(rgpdController));
 
 export default router;

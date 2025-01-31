@@ -1,0 +1,63 @@
+import prisma from "@/libs/prisma";
+import { GroupRessourceType, UserRessourceType } from "@/types/edt/ressource.types";
+
+export class RessourceService {
+
+    async GetGroupRessource(): Promise<GroupRessourceType[]>{
+        try{
+            const response = await prisma.group.findMany({
+                select:{
+                    id_group: true,
+                    group_name: true,
+                    resourceCode: true,
+                },
+                where:{
+                    NOT:{
+                        resourceCode: null
+                    }
+                }
+            })
+
+            const filteredResponse: GroupRessourceType[] = response.map(item => ({
+                id_group: item.id_group,
+                group_name: item.group_name,
+                resourceCode: item.resourceCode as number, 
+            }));
+
+            return filteredResponse
+        }
+        catch(error){
+            throw error;
+        }
+    }
+
+    async GetUserRessource(): Promise<UserRessourceType[]>{
+        try{
+            const response = await prisma.user.findMany({
+                select:{
+                    id_user: true,
+                    first_name: true,
+                    last_name: true,
+                    ressourceCode: true 
+                },
+                where:{
+                    NOT:{
+                        ressourceCode: null
+                    }
+                }
+            })
+
+            const filteredResponse: UserRessourceType[] = response.map(item => ({
+                id_user: item.id_user,
+                first_name: item.first_name,
+                last_name: item.last_name,
+                resourceCode: item.ressourceCode as number, 
+            }));
+
+            return filteredResponse
+        }
+        catch(error){
+            throw error;
+        }
+    }
+}

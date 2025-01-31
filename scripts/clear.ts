@@ -85,8 +85,8 @@ async function clear() {
         await prisma.group.deleteMany();
 
         // Delete classes
-        logger.info("Deleting classes...");
-        await prisma.class.deleteMany();
+        // logger.info("Deleting classes...");
+        // await prisma.class.deleteMany();
 
         // Delete semesters
         logger.info("Deleting semesters...");
@@ -109,7 +109,28 @@ async function clear() {
         logger.info("Deleting accesses...");
         await prisma.access.deleteMany();
 
-        // Finally delete users
+        // Delete user modules
+        logger.info("Deleting user modules...");
+        await prisma.user_module.deleteMany();
+
+
+        // Delete extensions
+        logger.info("Deleting extensions...");
+        await prisma.extension_request.deleteMany();
+
+        // Delete evaluations
+        logger.info("Deleting evaluations...");
+        await prisma.evaluation.deleteMany();
+
+        // Delete modules
+        logger.info("Deleting modules...");
+        await prisma.module.deleteMany();
+
+        // Delete curriculum
+        logger.info("Deleting curriculum...");
+        await prisma.curriculum.deleteMany();
+
+        // Now we can safely delete users
         logger.info("Deleting users...");
         await prisma.user.deleteMany();
 

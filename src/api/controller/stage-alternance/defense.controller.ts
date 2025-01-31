@@ -4,6 +4,9 @@ import { Prisma } from "@prisma/client";
 import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
 import { TutorDisponibilityService } from "@/api/services/stag-alternance/tutorDisponibility.service";
 import { MentorDisponibilityService } from "@/api/services/stag-alternance/mentorDisponibility.service";
+import { DefenseScheduler } from "@/utils/defenseScheduler";
+import { z } from "zod";
+import { DefenseCreateSchema } from "@/types/stag-alt/defense.schema";
 
 export class DefenseController {
     constructor(
@@ -11,48 +14,58 @@ export class DefenseController {
         private defenseRangeService: DefenseRangeService,
         private tutorDisponibilityService: TutorDisponibilityService,
         private mentorDisponibilityService: MentorDisponibilityService
-    ) {}
+    ) { }
 
     createDefense = async (req: Request, res: Response): Promise<void> => {
         try {
-            const { job_id, tuteur_id, candid_id, mentor, date, duration } = req.body;
-            
-            if (!req.user || !req.user.id_user) {
+            /*if (!req.user?.id_user) {
                 res.status(401).json({ error: "User not authenticated" });
+                return;
+            }*/
+
+            const { job_id, tutor_id, candid_id, mentor } = req.body;
+
+            const defenseRangeFound = await this.defenseRangeService.findByJobId(job_id);
+            if (!defenseRangeFound || defenseRangeFound.length === 0) {
+                res.status(400).json({ error: "There is no defense range for this defense!" });
                 return;
             }
 
-            const defenseRangeFound = await this.defenseRangeService.findByJobId(job_id)
-            if(!defenseRangeFound){
-                res.status(400).json({error: "There is no defense range for this defense !"})
-                return
-            }
-            const mentorDisponibility = defenseRangeFound[0].mentor_disponibilities
-            const tutorDisponibility = defenseRangeFound[0].tutor_disponibilities
-            
-            
+            // Trouver un créneau disponible
+            const availableSlot = await this.defenseService.findAvailableSlot(
+                defenseRangeFound[0],
+                defenseRangeFound[0].tutor_disponibilities,
+                defenseRangeFound[0].mentor_disponibilities
+            );
 
-            const userId = req.user.id_user;
+            if (!availableSlot) {
+                res.status(400).json({ error: "No common time slot found for the defense" });
+                return;
+            }
 
             const defenseData: Prisma.DefenseUncheckedCreateInput = {
                 job_id,
-                tutor_id: tuteur_id,
+                tutor_id,
                 candid_id,
                 mentor,
-                date: new Date(date),
-                duration,
-                created_by_user_id: userId,
-                updated_by_user_id: userId
+                date: availableSlot,
+                duration: 60, // durée fixe d'une heure
+                // created_by_user_id: req.user.id_user,
+                // updated_by_user_id: req.user.id_user
             };
 
-            const created = await this.defenseService.create(defenseData);
+            // Créer la défense
+            const createdDefense = await this.defenseService.create(defenseData);
 
-            if (!created) {
+            if (!createdDefense) {
                 res.status(400).json({ error: "Failed to create defense" });
                 return;
             }
 
-            res.status(201).json({ message: "Defense created successfully" });
+            res.status(201).json({
+                message: "Defense created successfully",
+                defense: createdDefense
+            });
         } catch (error) {
             console.error("Error creating defense:", error);
             res.status(500).json({ error: "Internal server error" });
@@ -64,13 +77,16 @@ export class DefenseController {
             const { job_id, start_date, end_date } = req.body;
             const userId = (req.user as any)?.id_user;
 
+            /*
             if (!userId) {
                 res.status(401).json({ error: "User not authenticated" });
                 return;
             }
+                */
 
+            console.log(job_id)
             const defenseRangeData: Prisma.Defense_RangeUncheckedCreateInput = {
-                job_id,
+                job_id: job_id,
                 created_by_user_id: userId,
                 updated_by_user_id: userId,
                 end_date: end_date,

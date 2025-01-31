@@ -21,7 +21,6 @@ const createApp = () => {
     app.use(express.json());
 
     app.use('/v1', api);
-
     return app;
 };
 
