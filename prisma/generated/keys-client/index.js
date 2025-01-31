@@ -133,7 +133,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/app/prisma/generated/keys-client",
+      "value": "/home/val/SAE/back-end/prisma/generated/keys-client",
       "fromEnvVar": null
     },
     "config": {
@@ -147,7 +147,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/app/prisma/schema-keys.prisma",
+    "sourceFilePath": "/home/val/SAE/back-end/prisma/schema-keys.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

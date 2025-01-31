@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 import prisma from "@/libs/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -68,7 +68,7 @@ export class AuthService {
 
         const saltRounds = 10;
         const hashedPassword = await bcrypt.hash(create.password, saltRounds);
-        
+
         return prisma.user.create({
             data: {
                 ...create,
@@ -79,6 +79,7 @@ export class AuthService {
 
     async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
         accessToken: string;
+        refreshToken: string;
     }> {
 
         const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifierOrEmail);
@@ -99,13 +100,11 @@ export class AuthService {
             throw new Error("Invalid credentials");
         }
 
-        console.log('platine api key', process.env.PLATINE_API_KEY);
-
         const accessToken = jwt.sign({
             userId: user.id_user,
             email: user.univ_email,
         }, process.env.PLATINE_API_KEY || "secret", {
-            expiresIn: "1h"
+            expiresIn: "6h"
         });
 
         const refreshToken = jwt.sign(
@@ -127,6 +126,13 @@ export class AuthService {
             }
         })
 
+        res.cookie("accessToken", accessToken, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 6 * 60 * 60 * 1000,
+        })
+
         res.cookie("refreshToken", refreshToken, {
             httpOnly: true,
             secure: true,
@@ -137,6 +143,7 @@ export class AuthService {
 
         return {
             accessToken,
+            refreshToken
         }
     }
 
@@ -174,22 +181,51 @@ export class AuthService {
         }
     }
 
-    async Logout(userId: string, res: Response): Promise<void> {
-        await prisma.user.update({
-            where: {
-                id_user: userId
-            },
-            data: {
-                refresh_token: null
-            }
-        });
-
+    async Logout(req: Request, res: Response): Promise<void> {
         res.clearCookie("refreshToken", {
             httpOnly: true,
             secure: true,
             sameSite: "strict",
         });
 
+        res.clearCookie("accessToken", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+        })
+
+    }
+
+    async fetchCurrentUser(req: Request): Promise<any> {
+        const { accessToken } = req.cookies;
+
+        if (!accessToken) {
+            throw new Error("No access token provided");
+        }
+
+        const decodedToken = jwt.verify(accessToken, process.env.PLATINE_API_KEY || "secret") as { userId: string };
+
+        const user = await prisma.user.findUnique({
+            where: {
+                id_user: decodedToken.userId
+            },
+            select: {
+                id_user: true,
+                identifier: true,
+                first_name: true,
+                last_name: true,
+                univ_email: true,
+                id_group: true,
+                user_role: true
+            }
+
+        });
+
+        if (!user) {
+            throw new Error("User not found");
+        }
+
+        return user;
     }
 
 
