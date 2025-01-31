@@ -191,6 +191,8 @@ model Group {
 
   users             User[]
   all_parent_groups Group[] @relation("ParentChild")
+
+  Lesson_group Lesson_group[]
 }
 
 // model Class {
@@ -239,7 +241,7 @@ model Lesson {
   start_date DateTime
   end_date   DateTime
   teacher_id String
-  // class_id   String
+
   module_id  String
   type       LessonType
 
@@ -252,7 +254,6 @@ model Lesson {
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User   @relation(fields: [teacher_id], references: [id_user])
-  // class   Class  @relation(fields: [class_id], references: [id_class])
   module  Module @relation(fields: [module_id], references: [id_module])
   room Room @relation(fields: [room_id], references: [id_room])
 
@@ -262,6 +263,8 @@ model Lesson {
   new_lesson_ticket_modifications Ticket_modification[] @relation("NewLesson")
   late_arrivals                   Late_arrival[]
   absences                        Absence[]
+
+  Lesson_group Lesson_group[]
 }
 
 model Room {
@@ -925,6 +928,22 @@ model User_role {
   role Role @relation(fields: [role_id], references: [id_role])
 
   @@id([role_id, user_id])
+}
+
+model Lesson_group {
+  lesson_id String
+  group_id String
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String?
+
+  lesson Lesson @relation(fields: [lesson_id], references: [id_lesson])
+  group Group @relation(fields: [group_id], references: [id_group])
+
+  @@id([lesson_id, group_id])
+
 }
 
 //Enum
