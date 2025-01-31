@@ -17,12 +17,11 @@ model User {
   address                  String
   phone_number             String
   birth_date               DateTime
-  ressourceCode            Int? // TODO to update in resourceCode
+  resourceCode            Int?
   legal_guardian_phone     String?
   legal_guardian_firstname String?
   legal_guardian_lastname  String?
   id_group                 String?
-  refresh_token            String?
 
   created_date DateTime @default(now())
   updated_date DateTime @default(now())
@@ -38,8 +37,8 @@ model User {
   updated_access        Access[]        @relation("AccessUpdatedBy")
   created_groups        Group[]         @relation("GroupCreatedBy")
   updated_groups        Group[]         @relation("GroupUpdatedBy")
-  created_classes       Class[]         @relation("ClassCreatedBy")
-  updated_classes       Class[]         @relation("ClassUpdatedBy")
+  // created_classes       Class[]         @relation("ClassCreatedBy")
+  // updated_classes       Class[]         @relation("ClassUpdatedBy")
   created_semesters     Semester[]      @relation("SemesterCreatedBy")
   updated_semesters     Semester[]      @relation("SemesterUpdatedBy")
   created_courses       Lesson[]        @relation("LessonCreatedBy")
@@ -101,6 +100,8 @@ model User {
   updated_user_modules               User_module[]               @relation("UserModuleUpdatedBy")
   created_availability               Availability[]              @relation("AvailabilityCreatedBy")
   updated_availability               Availability[]              @relation("AvailabilityUpdatedBy")
+  created_room                       Room[]                      @relation("RoomCreatedBy")
+  updated_room                       Room[]                      @relation("RoomUpdatedBy")
   tutor_disponibility                Tutor_Disponibility[]
   mentor_disponibility               Mentor_Disponibility[]
 
@@ -175,6 +176,7 @@ model Group {
   group_name      String
   class_id        String
   resourceCode    Int?
+  semester_id String
   parent_group_id String?
 
   created_date       DateTime @default(now())
@@ -186,30 +188,30 @@ model Group {
   updated_by User? @relation("GroupUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
-  class        Class  @relation(fields: [class_id], references: [id_class])
+  semester Semester @relation(fields: [semester_id], references: [id_semester])
 
   users             User[]
   all_parent_groups Group[] @relation("ParentChild")
 }
 
-model Class {
-  id_class    String @id @default(uuid())
-  class_name  String
-  semester_id String
+// model Class {
+//   id_class    String @id @default(uuid())
+//   class_name  String
+//   semester_id String
 
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
+//   created_date       DateTime @default(now())
+//   updated_date       DateTime @default(now())
+//   created_by_user_id String
+//   updated_by_user_id String?
 
-  created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+//   created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
+//   updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-  semester Semester @relation(fields: [semester_id], references: [id_semester])
+//   semester Semester @relation(fields: [semester_id], references: [id_semester])
 
-  groups  Group[]
-  lessons Lesson[]
-}
+//   groups  Group[]
+// lessons Lesson[]
+// }
 
 model Semester {
   id_semester     String @id @default(uuid())
@@ -224,19 +226,21 @@ model Semester {
   created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-  classes Class[]
+  // classes Class[]
   summary Summary[]
 
   Availability Availability[]
+
+  Group Group[]
 }
 
 model Lesson {
   id_lesson  String     @id @default(uuid())
-  room       String
+  room_id    String
   start_date DateTime
   end_date   DateTime
   teacher_id String
-  class_id   String
+  // class_id   String
   module_id  String
   type       LessonType
 
@@ -249,8 +253,9 @@ model Lesson {
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User   @relation(fields: [teacher_id], references: [id_user])
-  class   Class  @relation(fields: [class_id], references: [id_class])
+  // class   Class  @relation(fields: [class_id], references: [id_class])
   module  Module @relation(fields: [module_id], references: [id_module])
+  room Room @relation(fields: [room_id], references: [id_room])
 
   old_lesson_requests             Request[]             @relation("OldLesson")
   new_lesson_requests             Request[]             @relation("NewLesson")
@@ -258,6 +263,24 @@ model Lesson {
   new_lesson_ticket_modifications Ticket_modification[] @relation("NewLesson")
   late_arrivals                   Late_arrival[]
   absences                        Absence[]
+}
+
+model Room {
+  id_room String @id @default(uuid())
+  name String
+  resourceCode Int
+  type RoomType
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String?
+
+  created_by User  @relation("RoomCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("RoomUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+
+  Lesson Lesson[]
 }
 
 model Request {
@@ -975,4 +998,13 @@ enum LessonType {
   TD
   PE
   DS
+}
+
+enum RoomType {
+  DS
+  Amphi
+  Reunion
+  Classique
+  Informatique
+  reseau
 }
