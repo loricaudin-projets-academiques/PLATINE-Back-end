@@ -547,6 +547,7 @@ async function CreateeTeachers(id_role: string, adminUser: string) {
                 password: item.firstName + "_" + item.lastName,
                 first_name: item.firstName,
                 last_name: item.lastName,
+                resourceCode: item.resourceCode,
                 address: "123 Admin Street",
                 phone_number: "0123456789",
                 birth_date: new Date("1990-01-01"),
