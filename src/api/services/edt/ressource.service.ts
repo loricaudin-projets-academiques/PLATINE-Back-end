@@ -43,6 +43,43 @@ export class RessourceService {
                 where:{
                     NOT:{
                         ressourceCode: null
+                    },
+                }
+            })
+
+            const filteredResponse: UserRessourceType[] = response.map(item => ({
+                id_user: item.id_user,
+                first_name: item.first_name,
+                last_name: item.last_name,
+                resourceCode: item.ressourceCode as number, 
+            }));
+
+            return filteredResponse
+        }
+        catch(error){
+            throw error;
+        }
+    }
+
+    async GetTeacherRessource(): Promise<UserRessourceType[]>{
+        try{
+            const response = await prisma.user.findMany({
+                select:{
+                    id_user: true,
+                    first_name: true,
+                    last_name: true,
+                    ressourceCode: true ,
+                },
+                where:{
+                    NOT:{
+                        ressourceCode: null
+                    },
+                    user_role: {
+                        some:{
+                            role:{
+                                role_name:'Teacher'
+                            }
+                        }
                     }
                 }
             })

@@ -38,4 +38,20 @@ export class RessourceController {
         }
     }
 
+    GetTeacherRessource = async(req: Request, res: Response) => {
+        try{
+            const result: UserRessourceType[] = await this.ressourceService.GetTeacherRessource();
+
+            if(result){
+                res.status(200).json(result)
+            }
+            else{
+                res.status(400).json({ error: 'EDT-RS-GUR-001', message: "Error during getting Teacher resource" });
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-RS-GUR-002', message: "Internal server error" });
+        }
+    }
+
 }

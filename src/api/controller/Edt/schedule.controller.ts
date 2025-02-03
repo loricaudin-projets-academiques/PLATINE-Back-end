@@ -30,12 +30,13 @@ export class ScheduleController {
             const resourceCodes = req.query.ressourcecode as string;
             const startDate = req.query.startdate as string;
             const endDate = req.query.enddate as string;
+            const listresource = req.query.listNameResources  as string[];
 
             const result = await this.scheduleService.GetByDate(resourceCodes, startDate, endDate);
 
             if (result) {
 
-                const tab = this.stringToLessonTypeCal(result);
+                const tab = this.stringToLessonTypeCal(result, listresource);
                 if (tab) {
                     res.status(200).json(tab)
                 }
@@ -73,7 +74,7 @@ export class ScheduleController {
         return new_date
     }
 
-    stringToLessonTypeCal(value: string): LessonTypeCal[] | null {
+    stringToLessonTypeCal(value: string, listresource: string[]): LessonTypeCal[] | null {
         let res: LessonTypeCal[] | null = null
 
         if (value != null && value != "") {
@@ -85,13 +86,26 @@ export class ScheduleController {
                     let start_date = this.formateDate(event.startDate.toString())
                     let end_date = this.formateDate(event.endDate.toString())
                     let description = event.description.split("(")[0]
+                    let numCol = 0
+                    listresource.forEach((e, ind) => {
+                        if(e[-1]=='A' || e[-1]=='B'){
+                            e.slice(0, -1);
+                        }
+                        if(e.includes('ASPE')){
+                            e = 'Année spéciale'
+                        }
+                        if(description.includes(e)){
+                            numCol = ind % 12 // 12 est le nombre de couleur dispo dans le calendrier
+                        }
+                    });
                     return {
                         id: ind,
                         title: event.summary,
                         start: start_date,
                         end: end_date,
                         location: event.location,
-                        people: [description]
+                        people: [description],
+                        calendarId: 'col'+numCol.toString()
                     } as LessonTypeCal;
                 })
 
