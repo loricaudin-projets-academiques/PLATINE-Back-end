@@ -5,90 +5,81 @@ async function clear() {
     try {
         logger.info("Starting clear process...");
 
-        // Delete summaries first as they reference semesters
-        logger.info("Deleting summaries...");
-        await prisma.summary.deleteMany();
-
-        // Delete user defenses as they reference both users and defenses
-        logger.info("Deleting user defenses...");
+        // 1. First clear all junction/relation tables
+        logger.info("Clearing junction tables...");
+        await prisma.mail_receiver_interaction.deleteMany();
+        await prisma.mail_receiver.deleteMany();
+        await prisma.lesson_group.deleteMany();
         await prisma.user_defense.deleteMany();
+        await prisma.user_module.deleteMany();
+        await prisma.module_skill.deleteMany();
+        await prisma.user_access.deleteMany();
+        await prisma.role_access.deleteMany();
+        await prisma.user_role.deleteMany();
 
-        // Delete defenses as they reference jobs
-        logger.info("Deleting defenses...");
-        await prisma.defense.deleteMany();
-
-        // Delete applications as they reference users and job offers
-        logger.info("Deleting applications...");
+        // 2. Clear dependent entities that don't have dependents
+        logger.info("Clearing dependent entities...");
+        await prisma.grade.deleteMany();
+        await prisma.justification.deleteMany();
+        await prisma.late_arrival.deleteMany();
+        await prisma.absence.deleteMany();
+        await prisma.notification.deleteMany();
         await prisma.application.deleteMany();
-
-        // Delete candidate info as they reference users
-        logger.info("Deleting candidate info...");
         await prisma.candidate_info.deleteMany();
-
-        // Delete jobs as they reference users, companies, job offers, and tutors
-        logger.info("Deleting jobs...");
-        await prisma.job.deleteMany();
-
-        // Delete job offers as they reference companies
-        logger.info("Deleting job offers...");
-        await prisma.job_offer.deleteMany();
-
-        // Delete tutors as they reference users
-        logger.info("Deleting tutors...");
-        await prisma.tutor.deleteMany();
-
-        // Delete companies
-        logger.info("Deleting companies...");
-        await prisma.company.deleteMany();
-
-        // Delete students from groups first (to avoid circular references)
-        logger.info("Updating users to remove group references...");
-        await prisma.user.updateMany({
-            data: {
-                id_group: null
-            }
-        });
-
-        // Delete groups (which have references to created_by and updated_by)
-        logger.info("Deleting groups...");
-        await prisma.group.deleteMany();
-
-        // Delete ticket modification
-        logger.info("Deleting ticket modification...")
+        await prisma.mentor_Disponibility.deleteMany();
+        await prisma.tutor_Disponibility.deleteMany();
+        await prisma.availability.deleteMany();
+        await prisma.extension_request.deleteMany();
         await prisma.ticket_modification.deleteMany();
 
-        // Delete lessons
-        logger.info("Deleting lesson...")
+        // 3. Clear entities with simple foreign key relationships
+        logger.info("Clearing entities with simple relationships...");
+        await prisma.defense.deleteMany();
+        await prisma.defense_Range.deleteMany();
+        await prisma.mail.deleteMany();
+        await prisma.event.deleteMany();
+        await prisma.summary.deleteMany();
+        await prisma.evaluation.deleteMany();
         await prisma.lesson.deleteMany();
+        await prisma.room.deleteMany();
 
-        // Delete classes
-        logger.info("Deleting classes...");
-        await prisma.class.deleteMany();
+        // 4. Clear job-related entities in order
+        logger.info("Clearing job-related entities...");
+        await prisma.job.deleteMany();
+        await prisma.job_offer.deleteMany();
+        await prisma.tutor.deleteMany();
+        await prisma.company.deleteMany();
 
-        // Delete semesters
-        logger.info("Deleting semesters...");
-        await prisma.semester.deleteMany();
-
-        // Delete user modules
-        logger.info("Deleting user modules...");
-        await prisma.user_module.deleteMany();
-
-        // Delete modules
-        logger.info("Deleting modules...");
+        // 5. Clear curriculum and related entities
+        logger.info("Clearing curriculum-related entities...");
         await prisma.module.deleteMany();
-
-        // Delete curriculum
-        logger.info("Deleting curriculum...");
+        await prisma.skill.deleteMany();
         await prisma.curriculum.deleteMany();
 
-        // Now we can safely delete users
-        logger.info("Deleting users...");
+        // 6. Clear organizational entities
+        logger.info("Clearing organizational entities...");
+        // First remove group references from users
+        await prisma.user.updateMany({
+            data: { id_group: null }
+        });
+        await prisma.group.deleteMany();
+        await prisma.semester.deleteMany();
+        
+        // 7. Clear core entities
+        logger.info("Clearing core entities...");
+        await prisma.role.deleteMany();
+        await prisma.access.deleteMany();
+        
+        // 8. Finally clear users
+        logger.info("Clearing users...");
         await prisma.user.deleteMany();
 
-        logger.success("Clear completed successfully!");
+        logger.success("Database cleared successfully!");
     } catch (error) {
         logger.error("Error during clearing:", error);
         throw error;
+    } finally {
+        await prisma.$disconnect();
     }
 }
 
@@ -97,7 +88,4 @@ clear()
     .catch((error) => {
         console.error("Failed to clear database:", error);
         process.exit(1);
-    })
-    .finally(async () => {
-        await prisma.$disconnect();
     });
