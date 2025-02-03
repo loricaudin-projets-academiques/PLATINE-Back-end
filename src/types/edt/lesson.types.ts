@@ -15,5 +15,8 @@ export interface LessonTypeCal{
     start: string,
     end: string,
     location: string,
+    group: string,
+    teacher: string,
+    uid: string,
     people: [string]
 }

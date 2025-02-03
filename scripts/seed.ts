@@ -515,7 +515,7 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/module.json", 'utf8')).data;
 
-    console.log(`Insertion de ${data.length} modules...`);
+    logger.info(`Insertion de ${data.length} modules...`);
 
     for (const item of data) {
         await prisma.module.create({
@@ -538,7 +538,7 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
 async function CreateeTeachers(id_role: string, adminUser: string) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/teachers.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} teachers...`);
+    logger.info(`Insertion de ${data.length} teachers...`);
 
     for (const item of data) {
         const user = await prisma.user.create({
@@ -606,7 +606,7 @@ async function CreateeTeachers(id_role: string, adminUser: string) {
 
 async function CreateGroups(adminUser: string, semesterList: string[]) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/groups.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} groups...`);
+    logger.info(`Insertion de ${data.length} groups...`);
 
     for (const item of data) {
         await prisma.group.create({
@@ -627,7 +627,7 @@ async function CreateGroups(adminUser: string, semesterList: string[]) {
 
 async function CreateRooms(adminUser: string) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/rooms.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} rooms...`);
+    logger.info(`Insertion de ${data.length} rooms...`);
 
     for (const item of data) {
         await prisma.room.create({

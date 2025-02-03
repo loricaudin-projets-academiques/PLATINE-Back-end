@@ -117,21 +117,20 @@ export class ModificationTicketService {
                                     code: true
                                 }
                             },
-                            class: {
-                                select: {
-                                    id_class: true,
-
-                                    groups: {
-                                        select: {
-                                            group_name: true
+                            Lesson_group:{
+                                select:{
+                                    group:{
+                                        select:{
+                                            group_name: true,
+                                            resourceCode: true,
+                                            semester:{
+                                                select:{
+                                                    semester_number: true
+                                                }
+                                            }
+                                            
                                         }
-                                    },
-                                    semester: {
-                                        select: {
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
+                                    }
                                 }
                             }
                         }
@@ -156,20 +155,20 @@ export class ModificationTicketService {
                                     code: true
                                 }
                             },
-                            class: {
-                                select: {
-                                    id_class: true,
-                                    groups: {
-                                        select: {
-                                            group_name: true
+                            Lesson_group:{
+                                select:{
+                                    group:{
+                                        select:{
+                                            group_name: true,
+                                            resourceCode: true,
+                                            semester:{
+                                                select:{
+                                                    semester_number: true
+                                                }
+                                            }
+                                            
                                         }
-                                    },
-                                    semester: {
-                                        select: {
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
+                                    }
                                 }
                             }
                         }
@@ -186,15 +185,96 @@ export class ModificationTicketService {
             throw error;
         }
     }
-
-    async GetValidate(startdate: string, enddate: string, ressourcecode: string) {
-        const startDate = new Date(startdate)
+    /**
+     * 
+     * @param startdate 
+     * @param enddate 
+     * @param resourcecode 
+     */
+    async GetValidate(startdate: string, enddate: string, resourcecode: number) {
+        const startDate = new Date(startdate);
         const endDate = new Date(enddate);
-        const validSatatus = "validated"
+        const validStatus = "validated";
+    
         try {
             const tickets = await prisma.ticket_modification.findMany({
                 select: {
-
+                    old_lesson: {
+                        select: {
+                            id_lesson: true,
+                            room: true,
+                            start_date: true,
+                            end_date: true,
+                            teacher: {
+                                select: {
+                                    id_user: true,
+                                    first_name: true,
+                                    last_name: true
+                                }
+                            },
+                            module: {
+                                select: {
+                                    id_module: true,
+                                    title: true,
+                                    code: true
+                                }
+                            },
+                            Lesson_group:{
+                                select:{
+                                    group:{
+                                        select:{
+                                            group_name: true,
+                                            resourceCode: true,
+                                            semester:{
+                                                select:{
+                                                    semester_number: true
+                                                }
+                                            }
+                                            
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    new_lesson: {
+                        select: {
+                            id_lesson: true,
+                            start_date: true,
+                            end_date: true,
+                            room: true,
+                            teacher: {
+                                select: {
+                                    id_user: true,
+                                    first_name: true,
+                                    last_name: true
+                                }
+                            },
+                            module: {
+                                select: {
+                                    id_module: true,
+                                    title: true,
+                                    code: true
+                                }
+                            },
+                            Lesson_group:{
+                                select:{
+                                    group:{
+                                        select:{
+                                            group_name: true,
+                                            resourceCode: true,
+                                            semester:{
+                                                select:{
+                                                    semester_number: true
+                                                }
+                                            }
+                                            
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 },
                 where: {
                     AND: [
@@ -202,49 +282,42 @@ export class ModificationTicketService {
                             OR: [
                                 {
                                     old_lesson: {
-                                        start_date: {
-                                            gte: startDate,
-                                            lte: endDate
-                                        }
+                                        OR: [
+                                            { start_date: { gte: startDate, lte: endDate } },
+                                            { end_date: { gte: startDate, lte: endDate } }
+                                        ]
                                     }
                                 },
                                 {
-                                    old_lesson:{
-                                        end_date:{
-                                            gte: startDate,
-                                            lte: endDate
-                                        }
-                                    }
-                                }
-                            ],
-                        },
-                        {
-                            status: validSatatus
-                        },
-                        {
-                            OR:[
-                                {
-                                    old_lesson:{
-                                        class:{
-                                            groups : {
-                                                
-                                            }
-                                        }
+                                    new_lesson: {
+                                        OR: [
+                                            { start_date: { gte: startDate, lte: endDate } },
+                                            { end_date: { gte: startDate, lte: endDate } }
+                                        ]
                                     }
                                 }
                             ]
+                        },
+                        { status: validStatus },
+                        {
+                            OR: [
+                                { old_lesson: { Lesson_group: { some: { group: { resourceCode: resourcecode } } } } },
+                                { new_lesson: { Lesson_group: { some: { group: { resourceCode: resourcecode } } } } },
+                                { new_lesson: { teacher: { resourceCode: resourcecode } } },
+                                { old_lesson: { teacher: { resourceCode: resourcecode } } }
+                            ]
                         }
                     ]
-
-
                 }
-            })
-        }
-        catch (error) {
-            console.log(error)
+            });
+    
+            return tickets;
+        } catch (error) {
+            console.error("Error fetching validated tickets:", error);
             throw error;
         }
     }
+    
 
 
 }

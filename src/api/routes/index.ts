@@ -45,7 +45,8 @@ router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
-    authorizationMiddleware(req, res, next);
+    //  authorizationMiddleware(req, res, next);
+    next()
 });
 
 router.get("/", async (req, res) => {

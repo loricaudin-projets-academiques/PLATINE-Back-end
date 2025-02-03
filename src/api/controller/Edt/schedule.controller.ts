@@ -1,13 +1,15 @@
+import { ModificationTicketService } from "@/api/services/edt/modificationTicket.service";
 import { ScheduleService } from "@/api/services/edt/schedule.service";
 import { EnumService } from "@/api/services/enum.service";
 import { LessonTypeCal } from "@/types/edt/lesson.types";
 import { error } from "console";
-import { Request, Response } from 'express';
+import e, { Request, Response } from 'express';
 import ICAL from "ical.js";
 
 export class ScheduleController {
     constructor(
         private scheduleService: ScheduleService,
+        private modificationTicketService: ModificationTicketService,
         private enumService: EnumService
     ) { }
 
@@ -57,7 +59,6 @@ export class ScheduleController {
         let str_hour = ""
         const tabdate = date.split('T')
         let tabhour = tabdate[1].split(':')
-        console.log(tabhour)
         let temp_hour = Number(tabhour[0]) + 1
 
         if (temp_hour < 10) {
@@ -82,15 +83,24 @@ export class ScheduleController {
                 const component = new ICAL.Component(jcalresult);
                 res = component.getAllSubcomponents("vevent").map((vevent, ind) => {
                     const event = new ICAL.Event(vevent);
+                    // const uid = event.uid
                     let start_date = this.formateDate(event.startDate.toString())
                     let end_date = this.formateDate(event.endDate.toString())
                     let description = event.description.split("(")[0]
+                    const lines = description.split("\n").filter(Boolean);
+                    const group = lines[0];
+                    const teacher = lines[1];
+
+
                     return {
                         id: ind,
                         title: event.summary,
                         start: start_date,
                         end: end_date,
                         location: event.location,
+                        group: group,
+                        teacher: teacher,
+                        // uid: uid,
                         people: [description]
                     } as LessonTypeCal;
                 })
@@ -104,8 +114,20 @@ export class ScheduleController {
         return res
     }
 
-    compareWithModification(tab: LessonTypeCal[]){
+    // compareWithModification(tab: LessonTypeCal[], startDate:string, endDate: string, resourceCode: number){
+    //     const tickets = await this.modificationTicketService.GetValidate(startDate, endDate, resourceCode)
 
-    }
+    //     for(const ticket of tickets){
+
+    //         //si date , group, prof, salle
+    //         for(const lesson of tab){
+    //             if(
+    //                 new Date(lesson.end) === ticket.old_lesson.end_date &&
+    //                 new Date(lesson.start) === ticket.old_lesson.start_date &&
+                    
+    //             )
+    //         }
+    //     }
+    // }
 
 }
