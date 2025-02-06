@@ -39,6 +39,10 @@ import {RgpdController} from '@/controller/rgpd/rgpd.controller';
 import {createRgpdRouter} from '@/routes/rgpd/index';
 import {UserDataService} from '@/api/services/rgpd/userdata.service';
 
+import { AbsenceService } from "@/api/services/abs/absence.service";
+import { AbsenceController } from "@/controller/abs/absence.controller";
+import { createAbsenceRouter } from "./abs";
+
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -68,6 +72,7 @@ const evaluationService = new EvaluationService();
 const roleService = new RoleService();
 const extensionService = new ExtensionService();
 const rgpdService = new UserDataService();
+const absenceService = new AbsenceService();
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService,jobService, tutorService)
@@ -82,6 +87,7 @@ const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
+const absenceController = new AbsenceController(absenceService);
 
 
 router.use("/edt", edtRouteur)
@@ -90,5 +96,6 @@ router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
+router.use("/abs", createAbsenceRouter(absenceController));
 
 export default router;
