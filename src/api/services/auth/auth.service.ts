@@ -110,21 +110,13 @@ export class AuthService {
         const refreshToken = jwt.sign(
             {
                 userId: user.id_user,
+                email: user.univ_email,
             },
             process.env.PLATINE_API_KEY || "secret",
             {
                 expiresIn: "7d",
             }
         );
-
-        await prisma.user.update({
-            where: {
-                id_user: user.id_user
-            },
-            data: {
-                refresh_token: refreshToken
-            }
-        })
 
         res.cookie("accessToken", accessToken, {
             httpOnly: true,
