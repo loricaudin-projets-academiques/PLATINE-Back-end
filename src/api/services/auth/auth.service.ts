@@ -154,7 +154,7 @@ export class AuthService {
                 }
             });
 
-            if (!user || user.refresh_token !== refreshToken) {
+            if (!user) {
                 throw new Error("Invalid refresh token");
             }
 
