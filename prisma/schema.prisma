@@ -28,7 +28,6 @@ model User {
   created_by_user_id String
   updated_by_user_id String
 
-  created_by User @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
   
   // Created/Updated relations for other models
@@ -94,7 +93,6 @@ model User {
   created_defenses                   Defense[]                   @relation("DefenseCreatedBy")
   updated_defenses                   Defense[]                   @relation("DefenseUpdatedBy")
   created_user_defenses              User_defense[]              @relation("UserDefenseCreatedBy")
-  updated_user_defenses              User_defense[]              @relation("UserDefenseUpdatedBy")
   created_jobs                       Job[]                       @relation("JobCreatedBy")
   updated_jobs                       Job[]                       @relation("JobUpdatedBy")
   created_user_modules               User_module[]               @relation("UserModuleCreatedBy")
@@ -106,7 +104,6 @@ model User {
   tutor_disponibility                Tutor_Disponibility[]
   mentor_disponibility               Mentor_Disponibility[]
 
-  group Group? @relation(fields: [id_group], references: [id_group])
   group Group? @relation(fields: [id_group], references: [id_group])
 
   user_access User_access[]
@@ -228,8 +225,6 @@ model Semester {
 
   created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("SemesterCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("SemesterUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   // classes Class[]
   summary Summary[]
@@ -256,11 +251,8 @@ model Lesson {
 
   created_by User  @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-  created_by User  @relation("LessonCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User   @relation(fields: [teacher_id], references: [id_user])
-  module  Module @relation(fields: [module_id], references: [id_module])
   room Room @relation(fields: [room_id], references: [id_room])
 
   old_lesson_requests Request[] @relation("OldLesson")
@@ -792,13 +784,11 @@ model User_defense {
   updated_date       DateTime @default(now())
   created_by_user_id String
   updated_by_user_id String?
-  updated_by_user_id String?
 
   defense Defense @relation(fields: [defense_id], references: [id_defense])
   user User @relation(fields: [user_id], references: [id_user])
 
   created_by User @relation("UserDefenseCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User @relation("UserDefenseUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 }
 
 model Availability {
@@ -835,7 +825,6 @@ model Job {
   created_date       DateTime @default(now())
   updated_date       DateTime @default(now())
   created_by_user_id String
-  updated_by_user_id String?
   updated_by_user_id String?
 
   user           User            @relation(fields: [user_id], references: [id_user])
@@ -1004,11 +993,6 @@ enum Availability_status {
 
 enum DayWeek {
   Monday
-  Tuesday 
-  Wednesday 
-  Thursday 
-  Friday 
-  Saturday 
   Tuesday 
   Wednesday 
   Thursday 
