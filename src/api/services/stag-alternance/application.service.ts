@@ -5,13 +5,17 @@ import logger from "@/utils/logger";
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import { ApplicationCreateDTO } from "@/types/stag-alt/application.type";
 
+interface ApplicationWithDecodedLetter extends Application {
+    cover_letter: string;
+}
+
+
 export class ApplicationService {
     constructor(private encryptionService: EncryptionService) {}
 
-
-    private async transformApplication(application: Application): Promise<Application> {
+    private async transformApplication(application: Application | null): Promise<ApplicationWithDecodedLetter | null> {
         if (!application) return null;
-
+    
         return {
             ...application,
             cover_letter: await this.encryptionService.decryptField(
@@ -21,10 +25,12 @@ export class ApplicationService {
             )
         };
     }
-
-    private async transformApplications(applications: Application[]): Promise<Application[]> {
-        return Promise.all(applications.map(app => this.transformApplication(app)));
+    
+    private async transformApplications(applications: Application[]): Promise<ApplicationWithDecodedLetter[]> {
+        const transformed = await Promise.all(applications.map(app => this.transformApplication(app)));
+        return transformed.filter((app): app is ApplicationWithDecodedLetter => app !== null);
     }
+
 
     async findById(id: string): Promise<Application | null> {
         if (!checkStringNotEmpty(id)) {
@@ -47,7 +53,7 @@ export class ApplicationService {
         }
     }
 
-    async findByUserId(userId: string): Promise<Application[]> {
+    async findByUserId(userId: string): Promise<ApplicationWithDecodedLetter[]> {
         if (!checkStringNotEmpty(userId)) {
             return [];
         }

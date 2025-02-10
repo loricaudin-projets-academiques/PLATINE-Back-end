@@ -1,7 +1,6 @@
-
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
-import { JobSchema, JobOfferInputSchema, CompanyInputSchema } from '@/types/stag-alt/job.shema';
+import { JobSchema, JobOfferInputSchema, CompanyInputSchema } from '@/types/stag-alt/job.schema';
 
 export const validateJobCreation = (req: Request, res: Response, next: NextFunction) => {
     try {

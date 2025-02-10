@@ -35,17 +35,10 @@ docker compose up --watch
 ```
 
 ## Production
-
-### Build
-
-```bash
-npm run build
-```
-
 ### Start
 
 ```bash
-npm run start
+docker compose -f docker-compose.prod.yml up --build
 ```
 
 ## Database

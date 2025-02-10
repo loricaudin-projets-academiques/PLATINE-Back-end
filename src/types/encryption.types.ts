@@ -5,7 +5,7 @@ export interface EncryptedData {
 }
 
 export interface IKeyProvider {
-    getKey(keyId: string, version?: number): Promise<{id: string, value: string}>;
+    getKey(keyId: string | undefined, version?: number): Promise<{id: string, value: string}>;
     getCurrentKeyVersion(keyId: string): Promise<number>;
     rotateKey(keyId: string): Promise<void>;
 }

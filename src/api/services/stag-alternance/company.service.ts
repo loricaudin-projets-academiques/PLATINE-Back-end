@@ -87,17 +87,6 @@ export class CompanyService {
         }
     }
 
-    async findByEmail(email: string): Promise<Company | null> {
-        if (!checkStringNotEmpty(email)) return null
-        return await prisma.company.findFirst({
-            where: { email },
-            include: {
-                company_admin: true,
-                job_offers: true
-            }
-        })
-    }
-
     async findByNafCode(nafCode: string): Promise<Company[]> {
         if (!checkStringNotEmpty(nafCode)) return []
         return await prisma.company.findMany({

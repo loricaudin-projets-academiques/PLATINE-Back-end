@@ -16,7 +16,7 @@ export class RoleController{
             }
             const { role_name, userid, accesslist}: createRoleInterface = req.body
 
-            const result = this.roleService.createRole(role_name,userid,accesslist);
+            const result = await this.roleService.createRole(role_name,userid,accesslist);
             
             if(await result){
                 res.status(200).json({message:"Role creates"})
