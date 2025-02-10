@@ -25,12 +25,10 @@
     "nodemonConfig": {
         "ext": "js,json,hbs,html,ts"
     },
-    "type": "module",
     "devDependencies": {
         "@types/bcrypt": "^5.0.2",
         "@types/cookie-parser": "^1.4.8",
         "@types/cors": "^2.8.17",
-        "@types/eslint-config-prettier": "^6.11.3",
         "@types/express": "^5.0.0",
         "@types/jest": "^29.5.13",
         "@types/jsonwebtoken": "^9.0.7",
@@ -52,6 +50,7 @@
         "superagent": "^10.1.0",
         "supertest": "^7.0.0",
         "ts-node": "^10.9.2",
+        "tsc-alias": "^1.8.10",
         "typescript": "^5.7.2",
         "typescript-eslint": "^8.15.0"
     },
@@ -69,5 +68,13 @@
         "ts-jest": "^29.2.5",
         "uuid": "^11.0.3",
         "zod": "^3.24.1"
+    },
+    "_moduleAliases": {
+        "@": "./.build/src",
+        "@/config": "./.build/src/config",
+        "@/constants": "./.build/src/constants",
+        "@/controller": "./.build/src/api/controller",
+        "@/routes": "./.build/src/api/routes",
+        "@/api": "./.build/src/api"
     }
 }

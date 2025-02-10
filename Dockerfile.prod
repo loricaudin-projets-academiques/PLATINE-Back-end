@@ -42,7 +42,8 @@ COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/prisma ./prisma
 
 # Installation de toutes les dépendances (y compris dev) car nous en avons besoin pour le build
-RUN npm install
+RUN npm install module-alias
+RUN npm install 
 RUN npm rebuild bcrypt --build-from-source
 
 EXPOSE 3001
