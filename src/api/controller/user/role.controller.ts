@@ -16,7 +16,7 @@ export class RoleController{
             }
             const { role_name, userid, accesslist}: createRoleInterface = req.body
 
-            const result = this.roleService.createRole(role_name,userid,accesslist);
+            const result = await this.roleService.createRole(role_name,userid,accesslist);
             
             if(result){
                 res.status(200).json({message:"Role creates"})
@@ -35,7 +35,7 @@ export class RoleController{
         try{
             const role_id: string = req.body.role_id;
 
-            const result = this.roleService.delRole(role_id);
+            const result = await this.roleService.delRole(role_id);
 
             if(result){
                 res.status(200).json({message:"Role deletes"})

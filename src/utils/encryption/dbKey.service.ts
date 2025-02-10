@@ -98,9 +98,10 @@ export class DatabaseKeyProvider implements IKeyProvider {
         };
     }
 
-    async getKey(keyId: string | null, version?: number): Promise<KeyData> {
+    async getKey(keyId: string | undefined, version?: number): Promise<KeyData> {
         try {
-            if (!keyId) {
+            // Si keyId est undefined, créer une nouvelle clé
+            if (keyId === undefined) {
                 return this.createInitialKey();
             }
 

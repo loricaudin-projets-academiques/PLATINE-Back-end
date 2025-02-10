@@ -1,0 +1,51 @@
+# Build stage
+FROM node:20 AS builder
+
+WORKDIR /app
+
+# Copie des fichiers de configuration d'abord
+COPY package*.json ./
+COPY prisma ./prisma/
+COPY tsconfig.json ./
+
+# Installation des dépendances
+RUN npm install
+RUN npm install -g wait-on
+
+# Copie du reste du code
+COPY . .
+
+
+ENV DATABASE_URL=postgresql://postgres:root@db:5432/platine_db
+ENV DATABASE_KEYS_URL=postgresql://postgres:root@db_keys:5432/platine_keys_db
+# Build de l'application
+RUN npm run build
+
+# Production stage
+FROM node:20-slim
+
+WORKDIR /app
+
+# Installation des dépendances nécessaires pour bcrypt
+RUN apt-get update -y && \
+    apt-get install -y openssl ca-certificates make g++ python3 && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Installation de wait-on globalement
+RUN npm install -g wait-on
+
+# Copie des fichiers nécessaires du build stage
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/.build ./.build
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/prisma ./prisma
+
+# Installation de toutes les dépendances (y compris dev) car nous en avons besoin pour le build
+RUN npm install
+RUN npm rebuild bcrypt --build-from-source
+
+EXPOSE 3001
+
+# Script pour attendre la DB et démarrer l'application
+CMD sh -c "wait-on tcp:db:5432 && wait-on tcp:db_keys:5432 && npm run prisma:generate && npm run db:push && npm run start"
