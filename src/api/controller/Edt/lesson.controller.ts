@@ -1,4 +1,3 @@
-import { ClassService } from "@/api/services/edt/class.service";
 import { GroupService } from "@/api/services/edt/group.service";
 import { LessonService } from "@/api/services/edt/lesson.service";
 import { ModuleService } from "@/api/services/edt/module.service";
@@ -53,15 +52,14 @@ export class LessonController {
                 return
             }
 
-            // //class
-            // const classResult = await this.classService.GetByParam(lastValue, semester!.id_semester)
-            // if (!classResult) {
-            //     res.status(400).json({ error: 'EDT-L-G-004', message: "class not found" });
-            //     return
-            // }
 
             //lesson
-            const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
+            const lesson = await this.lessonService.GetByParams(
+                new Date(newLesson.start), 
+                new Date(newLesson.end), 
+                group.id_group, 
+                teacher!.id_user
+            );
             if (lesson) {
                 res.status(200).json(lesson)
             }
@@ -74,15 +72,14 @@ export class LessonController {
                 }
 
                 const lessonParam: Prisma.LessonUncheckedCreateInput = {
-                    room: newLesson.location,
+                    room_id: newLesson.location,
                     start_date: newLesson.start,
                     end_date: newLesson.end,
                     teacher_id: teacher.id_user,
-                    class_id: group.class_id,
-                    created_by_user_id: newLesson.user_id,
+                    module_id: module?.id_module!,
                     type: info?.type as LessonType,
-                    module_id: module?.id_module!
-                }
+                    created_by_user_id: newLesson.user_id
+                };
                 const lesson = await this.lessonService.Create(lessonParam)
 
                 if (!lesson) {

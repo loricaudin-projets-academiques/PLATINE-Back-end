@@ -95,41 +95,33 @@ export class ModificationTicketService {
                             last_name: true 
                         }
                     },
-                    old_lesson:{
-                        select:{
+                    old_lesson: {
+                        select: {
                             id_lesson: true,
-                            room: true,
+                            room_id: true,
                             start_date: true,
                             end_date: true,
                             teacher: {
-                                select:{
+                                select: {
                                     id_user: true,
                                     first_name: true,
                                     last_name: true 
                                 }
                             },
-                            module:{
-                                select:{
+                            module: {
+                                select: {
                                     id_module: true,
                                     title: true,
                                     code: true
                                 }
                             },
-                            class:{
-                                select:{
-                                    id_class: true,
-
-                                    groups: {
-                                        select:{
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
                                             group_name: true
                                         }
-                                    },
-                                    semester:{
-                                        select:{
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
+                                    }
                                 }
                             }
                         }
@@ -154,20 +146,19 @@ export class ModificationTicketService {
                                     code: true
                                 }
                             },
-                            class:{
-                                select:{
-                                    id_class: true,
-                                    groups: {
-                                        select:{
-                                            group_name: true
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
+                                            id_group: true,
+                                            group_name: true,
+                                            semester: {
+                                                select: {
+                                                    semester_number: true
+                                                }
+                                            }
                                         }
-                                    },
-                                    semester:{
-                                        select:{
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
+                                    }
                                 }
                             }
                         }

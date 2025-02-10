@@ -34,24 +34,24 @@ export class RessourceService {
     async GetUserRessource(): Promise<UserRessourceType[]>{
         try{
             const response = await prisma.user.findMany({
-                select:{
+                select: {
                     id_user: true,
                     first_name: true,
                     last_name: true,
-                    ressourceCode: true 
+                    resourceCode: true 
                 },
-                where:{
-                    NOT:{
-                        ressourceCode: null
+                where: {
+                    NOT: {
+                        resourceCode: null
                     }
                 }
-            })
+            });
 
             const filteredResponse: UserRessourceType[] = response.map(item => ({
                 id_user: item.id_user,
                 first_name: item.first_name,
                 last_name: item.last_name,
-                resourceCode: item.ressourceCode as number, 
+                resourceCode: item.resourceCode as number, 
             }));
 
             return filteredResponse
