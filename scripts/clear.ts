@@ -88,8 +88,8 @@ async function clear() {
         await prisma.group.deleteMany();
 
         // Delete classes
-        logger.info("Deleting classes...");
-        await prisma.class.deleteMany();
+        // logger.info("Deleting classes...");
+        // await prisma.class.deleteMany();
 
         // Delete semesters
         logger.info("Deleting semesters...");
