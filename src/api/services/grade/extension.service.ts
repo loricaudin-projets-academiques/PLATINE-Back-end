@@ -22,7 +22,11 @@ export class ExtensionService {
 
     async findAll(): Promise<any[]> {
         try {
-            const extensions = await prisma.extension_request.findMany();
+            const extensions = await prisma.extension_request.findMany({
+                include: {
+                    user: true,
+                }
+            });
             return extensions;
         } catch (error) {
             logger.error('Error finding extensions:', error);

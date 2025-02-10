@@ -1,7 +1,7 @@
 import {ModuleController} from '@/controller/grade/module.controller';
 import {Router} from 'express';
 import {EvaluationController} from '@/controller/grade/evaluation.controller';
-import {ExtensionController} from '@/controller/grade/extensionController';
+import {ExtensionController} from '@/controller/grade/extension.controller';
 
 export const createGradeRouter = (moduleController: ModuleController, evaluationController: EvaluationController, extensionController: ExtensionController) => {
     const router = Router();

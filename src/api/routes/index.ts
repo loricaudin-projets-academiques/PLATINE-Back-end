@@ -33,7 +33,7 @@ import { RoleController } from "@/controller/user/role.controller";
 import { RoleService } from "../services/user/role.service";
 
 import {ExtensionService} from '@/api/services/grade/extension.service';
-import {ExtensionController} from '@/controller/grade/extensionController';
+import {ExtensionController} from '@/controller/grade/extension.controller';
 
 import {RgpdController} from '@/controller/rgpd/rgpd.controller';
 import {createRgpdRouter} from '@/routes/rgpd/index';
