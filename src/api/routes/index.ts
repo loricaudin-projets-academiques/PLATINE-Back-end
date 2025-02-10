@@ -32,6 +32,7 @@ import { EvaluationService } from "../services/grade/evaluation.service";
 import { RoleController } from "@/controller/user/role.controller";
 import { RoleService } from "../services/user/role.service";
 
+import { DefenseSchedulerService } from "../services/stag-alternance/defense-scheduler.service";
 import {ExtensionService} from '@/api/services/grade/extension.service';
 import {ExtensionController} from '@/controller/grade/extensionController';
 
@@ -57,34 +58,35 @@ router.get("/", async (req, res) => {
 })
 
 //Service
-const jobOfferService = new JobOfferService();
-const companyService = new CompanyService();
-const authService = new AuthService();
-const userService = new UserService();
-const jobService = new JobService();
-const tutorService = new TutorService();
-const defenseRangeService = new DefenseRangeService();
-const defenseService = new DefenseService(defenseRangeService);
-const tutorDisponibilityService = new TutorDisponibilityService();
-const mentorDisponilityService = new MentorDisponibilityService();
-const moduleService = new ModuleService();
-const evaluationService = new EvaluationService();
-const roleService = new RoleService();
+const jobOfferService = new JobOfferService()
+const companyService = new CompanyService()
+const authService = new AuthService()
+const userService = new UserService()
+const jobService = new JobService()
+const tutorService = new TutorService()
+const defenseRangeService = new DefenseRangeService()
+const defenseService = new DefenseService(defenseRangeService)
+const tutorDisponibilityService = new TutorDisponibilityService()
+const mentorDisponilityService = new MentorDisponibilityService()
+const moduleService = new ModuleService()
+const evaluationService = new EvaluationService()
+const roleService = new RoleService()
+const defenseSchedulerService = new DefenseSchedulerService(defenseService)
 const extensionService = new ExtensionService();
 const rgpdService = new UserDataService();
 const absenceService = new AbsenceService();
 
 //Controller
-const jobOfferController = new JobOfferController(jobOfferService, companyService,jobService, tutorService)
-const companyController = new CompanyController(companyService);
-const authController = new AuthController(authService);
-const userController = new UserController(userService);
+const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
+const companyController = new CompanyController(companyService)
+const authController = new AuthController(authService)
+const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
-const tutorController = new TutorController(tutorService, jobService);
-const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService);
-const moduleController = new ModuleController(moduleService);
-const evaluationController = new EvaluationController(evaluationService);
-const roleController = new RoleController(roleService);
+const tutorController = new TutorController(tutorService, jobService)
+const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService, defenseSchedulerService, jobService, tutorService )
+const moduleController = new ModuleController(moduleService)
+const evaluationController = new EvaluationController(evaluationService)
+const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
 const absenceController = new AbsenceController(absenceService);

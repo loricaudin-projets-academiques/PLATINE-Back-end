@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { companyCreateShema } from "./company.shema";
+import { companyCreateSchema } from "./company.schema";
+import { ContactSchema } from "./contact.schema";
 
 const OfferTypeEnum = z.enum(["internship", "alternation"]);
 
@@ -37,35 +38,36 @@ export const JobOfferSchema = z.object({
     updated_by_user_id: z.union([z.string(), z.null()]).optional(),
     applications: ApplicationUncheckedCreateNestedManyWithoutJobOfferInput.optional(),
     jobs: JobUncheckedCreateNestedManyWithoutJobOfferInput.optional(),
+    contacts: z.array(ContactSchema).optional(),
 });
 
 
 export const JobSchema = z.object({
-    id_job: z.string().optional(), 
+    id_job: z.string().optional(),
     user_id: z.string().nonempty("User ID is required"),
-    company_id: z.string().nonempty("Company ID is required"), 
-    job_offer_id: z.string().optional(), 
-    tutor_id: z.string().nonempty("Tutor ID is required"), 
+    company_id: z.string().nonempty("Company ID is required"),
+    job_offer_id: z.string().optional(),
+    tutor_id: z.string().nonempty("Tutor ID is required"),
     start_date: z
-      .string()
-      .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"), 
+        .string()
+        .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
     end_date: z
-      .string()
-      .regex(isoDateRegex, "Invalid end date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"), 
+        .string()
+        .regex(isoDateRegex, "Invalid end date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
     created_date: z
-      .string()
-      .regex(isoDateRegex, "Invalid created date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
-      .optional(), 
+        .string()
+        .regex(isoDateRegex, "Invalid created date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
+        .optional(),
     updated_date: z
-      .string()
-      .regex(isoDateRegex, "Invalid updated date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
-      .optional(),
-    created_by_user_id: z.string().nonempty("Created By User ID is required"), 
-    updated_by_user_id: z.union([z.string(), z.null()]).optional(), 
-    defenses: z.array(z.any()).optional(), 
-    defense_ranges: z.array(z.any()).optional(), 
-  });
-  
+        .string()
+        .regex(isoDateRegex, "Invalid updated date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
+        .optional(),
+    created_by_user_id: z.string().nonempty("Created By User ID is required"),
+    updated_by_user_id: z.union([z.string(), z.null()]).optional(),
+    defenses: z.array(z.any()).optional(),
+    defense_ranges: z.array(z.any()).optional(),
+});
+
 
 export const JobOfferInputSchema = z.object({
     job_offer_id: z.string().optional(),
@@ -80,7 +82,7 @@ export const JobOfferInputSchema = z.object({
 
 export const CompanyInputSchema = z.object({
     company_id: z.string().optional(),
-    company: companyCreateShema.optional(),
+    company: companyCreateSchema.optional(),
 }).refine(
     (data) => !!data.company_id !== !!data.company,
     {

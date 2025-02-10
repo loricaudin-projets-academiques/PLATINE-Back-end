@@ -118,7 +118,7 @@ export class JobOfferService {
         return await prisma.job_offer.findMany({
             where: {
                 AND: [
-                    { status: 'ACTIVE' },
+                    { status: 'open' },
                     { end_date: { gt: new Date() } }
                 ]
             },

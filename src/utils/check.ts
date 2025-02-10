@@ -1,8 +1,3 @@
-import enumService from "@/services/enum.service";
-
-
-
-
 export const checkStringNotEmpty = (string: string): boolean => {
     if (!string || string.trim().length === 0) {
         return false;
