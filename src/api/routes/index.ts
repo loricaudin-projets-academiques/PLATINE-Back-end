@@ -4,9 +4,7 @@ import { authorizationMiddleware } from "@/api/middlewares/authorization.middlew
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
-import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
-import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
 import mail from "./mail/index"
 
@@ -74,7 +72,6 @@ const rgpdService = new UserDataService();
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
-const companyController = new CompanyController(companyService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
@@ -88,8 +85,6 @@ const rgpdController = new RgpdController(rgpdService,authService);
 
 router.use("/ress",ress)
 
-router.use("/edt", edtRouteur)
-router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
 router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
 router.use("/user", createUserRouter(userController, roleController));
