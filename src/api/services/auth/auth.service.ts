@@ -35,8 +35,7 @@ export class AuthService {
             }
         }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+        const emailRegex = /^[^\s@]+@(?:etu\.univ-lyon1\.fr|[^\s@]+\.[^\s@]+)$/;
         if (!emailRegex.test(create.univ_email)) {
             throw new Error("Invalid email format");
         }
