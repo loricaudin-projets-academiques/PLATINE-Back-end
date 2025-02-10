@@ -107,4 +107,27 @@ export class UserService {
         }
         
     }
+
+    async delUser(id_user_todelete: string): Promise<boolean> {
+        try{
+            await prisma.$transaction(async (prisma) => {
+                await prisma.user_role.deleteMany({
+                    where: {
+                        user_id: id_user_todelete,
+                    },
+                }),
+
+                await prisma.user.delete({
+                    where: {
+                        id_user: id_user_todelete,
+                    },
+                })
+            });
+
+            return true;
+        }
+        catch{
+            return false
+        }
+    }
 }
