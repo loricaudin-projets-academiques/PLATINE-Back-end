@@ -110,6 +110,7 @@ export class AuthService {
         const refreshToken = jwt.sign(
             {
                 userId: user.id_user,
+                email: user.univ_email,
             },
             process.env.PLATINE_API_KEY || "secret",
             {
@@ -117,27 +118,16 @@ export class AuthService {
             }
         );
 
-        await prisma.user.update({
-            where: {
-                id_user: user.id_user
-            },
-            data: {
-                refresh_token: refreshToken
-            }
-        })
-
         res.cookie("accessToken", accessToken, {
-            httpOnly: true,
             secure: true,
             sameSite: "strict",
             maxAge: 6 * 60 * 60 * 1000,
         })
 
         res.cookie("refreshToken", refreshToken, {
-            httpOnly: true,
             secure: true,
             sameSite: "strict",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
+            maxAge: 24 * 60 * 60 * 1000,
         })
 
 
@@ -162,7 +152,7 @@ export class AuthService {
                 }
             });
 
-            if (!user || user.refresh_token !== refreshToken) {
+            if (!user) {
                 throw new Error("Invalid refresh token");
             }
 
