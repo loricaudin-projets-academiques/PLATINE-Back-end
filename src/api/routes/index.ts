@@ -41,12 +41,12 @@ import {UserDataService} from '@/api/services/rgpd/userdata.service';
 
 const router = express.Router();
 
-router.use((req, res, next) => {
+/*router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
     authorizationMiddleware(req, res, next);
-});
+});*/
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" });
