@@ -43,6 +43,8 @@ import {UserDataService} from '@/api/services/rgpd/userdata.service';
 import { AbsenceService } from "@/api/services/abs/absence.service";
 import { AbsenceController } from "@/controller/abs/absence.controller";
 import { createAbsenceRouter } from "./abs";
+import { LessonService } from "../services/edt/lesson.service";
+import { LessonAbsService } from "../services/abs/lesson.services";
 
 const router = express.Router();
 
@@ -75,6 +77,7 @@ const defenseSchedulerService = new DefenseSchedulerService(defenseService)
 const extensionService = new ExtensionService();
 const rgpdService = new UserDataService();
 const absenceService = new AbsenceService();
+const lessonAbsService = new LessonAbsService();
 
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
@@ -89,7 +92,7 @@ const evaluationController = new EvaluationController(evaluationService)
 const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
-const absenceController = new AbsenceController(absenceService);
+const absenceController = new AbsenceController(absenceService,lessonAbsService, authService);
 
 
 router.use("/edt", edtRouteur)

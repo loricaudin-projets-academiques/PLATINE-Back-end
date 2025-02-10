@@ -1,9 +1,11 @@
 import { Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 import { AbsenceService } from "@/api/services/abs/absence.service";
+import { AuthService } from "@/api/services/auth/auth.service";
+import { LessonAbsService } from "@/api/services/abs/lesson.services";
 
 export class AbsenceController {
-    constructor(private absenceService: AbsenceService) { }
+    constructor(private absenceService: AbsenceService, private lessonService: LessonAbsService, private authService: AuthService) { }
 
     getAll = async (req: Request, res: Response) => {
         const allAbsences = await this.absenceService.findAll()
@@ -53,6 +55,17 @@ export class AbsenceController {
             res.status(500).json({ error: "Internal server error" });
         }
     };
+
+    getLesson = async (req: Request, res: Response) => {
+        try {
+            const user = await this.authService.fetchCurrentUser(req);
+            const { start_date, end_date } = req.body;
+            const lessons = await this.lessonService.findByClassAndDate(user.class_id, new Date(start_date), new Date(end_date))
+            res.status(200).json(lessons)
+        } catch (error) {
+            res.status(500).json({ error: (error as Error).message });
+        }
+    }
 
 }
 

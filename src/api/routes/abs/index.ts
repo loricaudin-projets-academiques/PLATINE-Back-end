@@ -8,5 +8,6 @@ export const createAbsenceRouter = (absenceController: AbsenceController) => {
     router.get("/", absenceController.getAll)
     router.get('/:id',absenceController.getById)
     router.get('/remove/:id',absenceController.deleteAbsence)
+    router.get('/date/lesson', absenceController.getLesson)
     return router;
 }
