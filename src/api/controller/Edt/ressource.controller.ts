@@ -38,4 +38,20 @@ export class RessourceController {
         }
     }
 
+    GetRoomRessource = async(req: Request, res: Response) =>{
+        try{
+            const result: any[] = []
+
+            if(result){
+                res.status(200).json(result)
+            }
+            else{
+                res.status(400).json({error :'EDT-RS-GRR-002', message: "Error during getting room resource" })
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-RS-GRR-002', message: "Internal server error" });
+        }
+    }
+
 }

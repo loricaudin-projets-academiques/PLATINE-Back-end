@@ -65,4 +65,20 @@ export class RessourceService {
             throw error;
         }
     }
+
+    async GetRoomRessource() : Promise<any[]> {
+        try{
+            const response: any[] = await prisma.room.findMany({
+                select:{
+                    id_room: true,
+                    name: true,
+                    resourceCode: true
+                }
+            })
+            return response
+        }
+        catch(error){
+            throw error;
+        }
+    }
 }
