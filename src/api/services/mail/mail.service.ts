@@ -1,8 +1,8 @@
+import  nodemailer  from 'nodemailer';
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
 import { Prisma, Mail } from "@prisma/client"
 import logger from "@/utils/logger"
-import nodemailer from "nodemailer"
 
 export class MailService {
     async findById(id: string): Promise<Mail | null> {
