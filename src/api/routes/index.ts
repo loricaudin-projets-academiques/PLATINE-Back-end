@@ -1,4 +1,5 @@
 import express from "express";
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
@@ -8,6 +9,7 @@ import edtRouteur from "@/routes/edt/route"
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
+import mail from "./mail/index"
 
 import { UserController } from "@/controller/user/user.controller";
 
@@ -94,6 +96,7 @@ const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
 const absenceController = new AbsenceController(absenceService,lessonAbsService, authService);
 
+router.use("/ress",ress)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
@@ -102,5 +105,7 @@ router.use("/grade", createGradeRouter(moduleController, evaluationController, e
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("/abs", createAbsenceRouter(absenceController));
+router.use("ress",ress)
+router.use("/mail",mail)
 
 export default router;

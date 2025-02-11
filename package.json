@@ -55,7 +55,7 @@
         "typescript-eslint": "^8.15.0"
     },
     "dependencies": {
-        "@prisma/client": "^5.22.0",
+        "@prisma/client": "^5.20.0",
         "bcrypt": "^5.1.1",
         "bcryptjs": "^2.4.3",
         "cookie-parser": "^1.4.7",
@@ -64,6 +64,7 @@
         "helmet": "^8.0.0",
         "jsonwebtoken": "^9.0.2",
         "mongoose": "^8.9.0",
+        "nodemailer": "^6.10.0",
         "platine-back": "file:",
         "prisma": "^5.22.0",
         "ts-jest": "^29.2.5",
