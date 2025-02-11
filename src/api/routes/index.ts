@@ -1,6 +1,7 @@
 import express from "express";
 import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
+import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
