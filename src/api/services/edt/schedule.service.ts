@@ -13,7 +13,6 @@ export class ScheduleService {
         }
         catch (error){
             console.log(error);
-            
             return false;
         }
     }
