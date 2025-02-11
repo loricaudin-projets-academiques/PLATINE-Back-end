@@ -38,6 +38,7 @@ import {ExtensionController} from '@/controller/grade/extension.controller';
 import {RgpdController} from '@/controller/rgpd/rgpd.controller';
 import {createRgpdRouter} from '@/routes/rgpd/index';
 import {UserDataService} from '@/api/services/rgpd/userdata.service';
+import { StudyReportController } from "@/controller/grade/studyReportController";
 
 const router = express.Router();
 
@@ -81,13 +82,14 @@ const moduleController = new ModuleController(moduleService);
 const evaluationController = new EvaluationController(evaluationService);
 const roleController = new RoleController(roleService);
 const extensionController = new ExtensionController(extensionService);
+const studyReportController = new StudyReportController();
 const rgpdController = new RgpdController(rgpdService,authService);
 
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));
 router.use("/auth", createAuthRouter(authController));
-router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
+router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 
