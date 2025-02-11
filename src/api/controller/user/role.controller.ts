@@ -52,9 +52,10 @@ export class RoleController{
 
     GetRole = async(req: Request, res: Response) => {
         try {
-            const role_id: string = req.body.role_id;
-            const result = this.roleService.getRole(role_id);
-
+            const role_id: string = req.body.idRole;
+            console.log("role id : " + role_id)
+            const result = await this.roleService.getRole(role_id);
+            console.log("result : " + result)
             if(result) {
                 res.status(200).json(result);
             } else {

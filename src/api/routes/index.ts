@@ -93,3 +93,4 @@ router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 
 export default router;
+  

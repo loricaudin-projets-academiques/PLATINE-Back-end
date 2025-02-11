@@ -58,13 +58,21 @@ export class RoleService {
 
     async getRole(id_role: string): Promise<string> {
         try {
-            const role: string = await prisma.role.findUnique({
+            const role = await prisma.role.findUnique({
+                select:{
+                    role_name: true
+                },
                 where: {
                     id_role: id_role
                 }
             })
 
-            return role;
+            if(role){
+                return role.role_name;
+            }
+            else{
+                throw new Error;
+            }
         }
         catch(error) {
             throw error;
