@@ -41,6 +41,18 @@ export class AuthService {
             throw new Error("Invalid email format");
         }
 
+        if (!create.first_name) {
+            throw new Error("First name is required");
+        }
+
+        if (!create.last_name) {
+            throw new Error("Last name is required");
+        }
+
+        if (new Date(create.birth_date).getFullYear() == 1000) {
+            throw new Error("Birth date is required");
+        }
+
         if (create.password.length < 8) {
             throw new Error("Password must be at least 8 characters long");
         }
