@@ -1,6 +1,6 @@
-import { Request, Response } from 'express';
 import { EvaluationService } from '@/api/services/grade/evaluation.service';
 import { evaludationCreateSchema } from '@/types/grade/evaluationCreate.shema';
+import { Request, Response } from 'express';
 
 export class EvaluationController {
     constructor(private evaluationService: EvaluationService) {}
