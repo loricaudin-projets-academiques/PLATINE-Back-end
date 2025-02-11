@@ -76,9 +76,6 @@ export class ModificationTicketService {
             if(modifTicket){
                 return true
             }
-            if(modifTicket){
-                return true
-            }
         }
         catch{
             return false

@@ -1,7 +1,5 @@
 import { ModificationTicketService } from "@/api/services/edt/modificationTicket.service";
 import { EnumService } from "@/api/services/enum.service";
-import { ModificationTicketService } from "@/api/services/edt/modificationTicket.service";
-import { EnumService } from "@/api/services/enum.service";
 import { Prisma, status } from "@prisma/client";
 import { Request, Response } from 'express';
 
@@ -9,7 +7,6 @@ export class ModificationTicketController {
     constructor(
         private modificationTicketService: ModificationTicketService,
         private enumService: EnumService
-    ) {}
     ) {}
 
     Create = async (req: Request, res: Response): Promise<void> => {
@@ -62,8 +59,6 @@ export class ModificationTicketController {
             } else {
                 res.status(400).json({ error: 'EDT-MT-US-002', message: "Error during updating ticket status" });
             }
-        } catch (error) {
-            res.status(500).json({ error: 'EDT-MT-US-003', message: "Internal server error" });
         } catch (error) {
             res.status(500).json({ error: 'EDT-MT-US-003', message: "Internal server error" });
         }
