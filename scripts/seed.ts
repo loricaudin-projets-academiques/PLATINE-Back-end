@@ -595,21 +595,24 @@ async function CreateTeachers(authService: AuthService, id_role: string, adminUs
 
     for (const item of data) {
 
+        const firstName: string = item.firstName.replace(/\s/g, "-");
+        const lastName: string = item.lastName.replace(/\s/g, "-");
+
         await authService.Register({
-            identifier: item.firstName + "." + item.lastName,
-            password: item.firstName + "_" + item.lastName,
-            first_name: item.firstName,
-            last_name: item.lastName,
+            identifier: firstName.replace(" ", "-") + "." + lastName,
+            password: firstName + "_" + lastName + "9",
+            first_name: firstName,
+            last_name: lastName,
             resourceCode: item.resourceCode,
             address: "123 Admin Street",
             phone_number: "0123456789",
             birth_date: new Date("1990-01-01"),
             id_group: defaultGroup.id_group,
-            univ_email: item.firstName + "." + item.lastName + "@university.com",
+            univ_email: firstName + "." + lastName + "@university.com",
         });
 
         const user = await prisma.user.findFirst({
-            where: { identifier: item.firstName + "." + item.lastName }
+            where: { identifier: firstName + "." + lastName }
         });
 
         // const user = await prisma.user.create({
