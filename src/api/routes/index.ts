@@ -50,12 +50,12 @@ import { LessonAbsService } from "../services/abs/lesson.services";
 
 const router = express.Router();
 
-/*router.use((req, res, next) => {
+router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
     authorizationMiddleware(req, res, next);
-});*/
+});
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" });
@@ -95,8 +95,6 @@ const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
 const absenceController = new AbsenceController(absenceService,lessonAbsService, authService);
-
-router.use("/ress",ress)
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));

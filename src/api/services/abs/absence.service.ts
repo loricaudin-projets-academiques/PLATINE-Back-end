@@ -5,7 +5,16 @@ import { Prisma, Absence } from "@prisma/client"
 
 export class AbsenceService {
     async findAll(): Promise<Absence[]> {
-        return await prisma.absence.findMany({})
+        return await prisma.absence.findMany({
+            include: {
+                lesson: {
+                    include: {
+                        module: true,
+                        class: true
+                    }
+                }
+            }
+        })
     }
 
     async findById(id: string): Promise<Absence | null> {
@@ -15,7 +24,7 @@ export class AbsenceService {
         })
     }
 
-    async create(absence: Prisma.AbsenceCreateInput): Promise<string | null> {
+    async create(absence: Prisma.AbsenceUncheckedCreateInput): Promise<string | null> {
         try {
             var newAbsence = await prisma.absence.create({ data: absence })
             logger.info('Absence created successfully')
@@ -55,6 +64,18 @@ export class AbsenceService {
         } catch (error) {
             logger.error('Failed to delete absence', { error })
             return false
+        }
+    }
+
+    async addJustificatif(justificatif: Prisma.JustificationCreateInput): Promise<string | null> {
+        try {
+            var newJustificatif = await prisma.justification.create({ data: justificatif })
+            logger.info('Justificatif created successfully')
+            return newJustificatif.id_justification;
+        } catch (error) {
+            console.log("error", error)
+            logger.error('Failed to create justificatif', { error })
+            return null
         }
     }
 }

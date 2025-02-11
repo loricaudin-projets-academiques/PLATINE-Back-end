@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { Request, Response } from "express";
-import { AbsenceService } from "@/api/services/abs/absence.service";
+import absenceService, { AbsenceService } from "@/api/services/abs/absence.service";
 import { AuthService } from "@/api/services/auth/auth.service";
 import { LessonAbsService } from "@/api/services/abs/lesson.services";
 
@@ -24,7 +24,7 @@ export class AbsenceController {
 
     addAbsence = async (req: Request, res: Response) => {
         try {
-            const newAbsence = req.body as Prisma.AbsenceCreateInput;
+            const newAbsence = req.body as Prisma.AbsenceUncheckedCreateInput;
             const result = await this.absenceService.create(newAbsence);
             if (!result) {
                 throw new Error("Error while creating absence");
@@ -66,6 +66,47 @@ export class AbsenceController {
             res.status(500).json({ error: (error as Error).message });
         }
     }
+
+    getJustificatif = async (req: Request, res: Response) => {
+        try {
+            const user = await this.authService.fetchCurrentUser(req);
+            const { start_date, end_date } = req.body;
+            const lessons = await this.lessonService.findByClassAndDate(user.class_id, new Date(start_date), new Date(end_date))
+            res.status(200).json(lessons)
+        } catch (error) {
+            res.status(500).json({ error: (error as Error).message });
+        }
+    }
+
+    addJustificatif = async (req: Request, res: Response) => {
+        try {
+            if (!req.body) {
+              res.status(400).json({ error: 'Aucun fichier fourni' });
+              return;
+            }
+        
+            const user = await this.authService.fetchCurrentUser(req);
+            const newJustification = {
+                file: req.body.buffer,
+                is_justified: false,
+                student_id: user.user_id,
+                absence_id: req.body.absence_id,
+                created_date: new Date(),
+                updated_date: new Date(),
+                created_by_user_id: user.user_id,
+            }
+            const result = await this.absenceService.addJustificatif(newJustification as unknown as Prisma.JustificationCreateInput);
+            if (result) {
+                
+            }
+            res.status(201).json({ 
+              message: 'PDF uploadé avec succès',
+            });
+          } catch (error) {
+            console.error('Erreur lors de l\'upload:', error);
+            res.status(500).json({ error: 'Erreur lors du traitement du fichier' });
+          }
+        };
 
 }
 
