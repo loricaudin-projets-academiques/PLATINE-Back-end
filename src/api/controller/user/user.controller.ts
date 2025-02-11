@@ -1,4 +1,4 @@
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 import { Prisma, User } from "@prisma/client";
 import { Request, Response } from 'express';
 

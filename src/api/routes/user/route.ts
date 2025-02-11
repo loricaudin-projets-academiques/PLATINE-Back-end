@@ -10,5 +10,7 @@ export const createUserRouter = (userController: UserController, roleController:
 
     router.post("/createrole", roleController.CreateRole);
     router.post("/deleterole", roleController.DeleteRole);
+    router.get("/role", roleController.GetRole);
+    
     return router;
 }

@@ -27,7 +27,7 @@ export class RoleController{
         }
         catch(error){
             console.log(error);
-            res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
+            res.status(500).json({ error: 'USR-CR-001', message: "Internal server error" });
         }
     }
 
@@ -41,12 +41,29 @@ export class RoleController{
                 res.status(200).json({message:"Role deletes"})
             }
             else{
-                res.status(400).json({ error: 'USR-CR-001', message: "Error during deleting role" });
+                res.status(400).json({ error: 'USR-CR-002', message: "Error during deleting role" });
             } 
         }
         catch(error){
             console.log(error);
             res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
+        }
+    }
+
+    GetRole = async(req: Request, res: Response) => {
+        try {
+            const role_id: string = req.body.role_id;
+            const result = this.roleService.getRole(role_id);
+
+            if(result) {
+                res.status(200).json(result);
+            } else {
+                res.status(500).json({error: 'USR-CR-003', message: "Error during fetching of roles"})
+            }
+        }
+        catch(error) {
+            console.log(error);
+            res.status(500).json({ error: 'USR-CR-003', message: "Internal server error" });
         }
     }
 }

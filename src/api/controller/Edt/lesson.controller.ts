@@ -5,7 +5,7 @@ import { ModuleService } from "@/api/services/edt/module.service";
 import { RoomService } from "@/api/services/edt/room.service";
 import { SemesterService } from "@/api/services/edt/semester.service";
 import { EnumService } from "@/api/services/enum.service";
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 import { LessonEdtUnivType } from "@/types/edt/lesson.types";
 import { LessonType, Prisma } from "@prisma/client";
 import { Request, Response } from 'express';

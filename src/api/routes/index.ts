@@ -15,7 +15,7 @@ import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
-import { UserService } from "../services/user/user.services";
+import { UserService } from "../services/user/user.service";
 import { TutorController } from "../controller/stage-alternance/tutor.controller";
 import { TutorService } from "../services/stag-alternance/tutor.service";
 import { DefenseController } from "../controller/stage-alternance/defense.controller";

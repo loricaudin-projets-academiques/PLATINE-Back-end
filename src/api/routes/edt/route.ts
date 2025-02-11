@@ -14,7 +14,7 @@ import { RessourceController } from "@/api/controller/Edt/ressource.controller";
 import { RessourceService } from "@/api/services/edt/ressource.service";
 import { LessonController } from "@/api/controller/Edt/lesson.controller";
 import { LessonService } from "@/api/services/edt/lesson.service";
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 import { ModuleService } from "@/api/services/edt/module.service";
 import { createLessonRouter } from "./lesson/route";
 import { GroupService } from "@/api/services/edt/group.service";
