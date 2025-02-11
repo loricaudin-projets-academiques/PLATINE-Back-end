@@ -323,8 +323,8 @@ async function seed() {
         const defenseRange = await prisma.defense_Range.create({
             data: {
                 job_id: job.id_job,
-                startDate: today,
-                endDate: sevenDaysLater,
+                start_date: today,
+                end_date: sevenDaysLater,
                 created_by_user_id: adminUser.id_user,
                 updated_by_user_id: adminUser.id_user
             }
