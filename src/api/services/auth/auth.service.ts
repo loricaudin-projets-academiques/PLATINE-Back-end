@@ -205,7 +205,8 @@ export class AuthService {
                 last_name: true,
                 univ_email: true,
                 id_group: true,
-                user_role: true
+                user_role: true,
+                birth_date: true,
             }
 
         });
