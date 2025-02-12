@@ -208,7 +208,10 @@ export class AuthService {
                 user_role: true,
                 birth_date: true,
                 address: true,
-                phone_number:true
+                phone_number:true,
+                legal_guardian_phone: true,
+                legal_guardian_firstname: true,
+                legal_guardian_lastname: true
             }
 
         });
