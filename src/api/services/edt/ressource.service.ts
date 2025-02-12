@@ -51,7 +51,7 @@ export class RessourceService {
                 id_user: item.id_user,
                 first_name: item.first_name,
                 last_name: item.last_name,
-                resourceCode: item.ressourceCode as number, 
+                resourceCode: item.resourceCode as number, 
             }));
 
             return filteredResponse
