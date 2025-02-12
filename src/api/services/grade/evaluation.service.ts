@@ -1,7 +1,6 @@
-import {EncryptionService} from '@/utils/encryption/encryption.service';
-import logger from '@/utils/logger';
 import prisma from '@/libs/prisma';
 import { evaludationCreateSchema } from '@/types/grade/EvaluationCreate.schema';
+import logger from '@/utils/logger';
 
 export class EvaluationService {
 
@@ -54,8 +53,11 @@ export class EvaluationService {
             return null;
         }
 
+        if(!evaluationData?.user_id){
+            console.log("---No user if while creating an evaluation!")
+        }
         // Devmod to 
-        if(!evaluationData?.created_by_user_id) evaluationData.created_by_user_id = "ffb5abf8-e2df-44be-beb3-173e6a0ddcc1"
+        if(!evaluationData?.created_by_user_id) evaluationData.created_by_user_id = evaluationData?.user_id 
 
         try {
             const evaluationDate = new Date(evaluationData.evaluation_date);

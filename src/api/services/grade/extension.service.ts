@@ -41,11 +41,13 @@ export class ExtensionService {
         }
 
         try {
-            const extension = await prisma.extension_request.update({
-                where: { id_extension_request: id },
-                data: { request_status: status as status }
+            const extension = await prisma.extension_request.findUnique({
+                where: { id_extension_request: id }
             });
 
+
+            // update evalation
+            
             if (status === 'validated') {
                 const evaluation = await prisma.evaluation.findUnique({
                     where: { id_evaluation: extension.evaluation_id }
@@ -62,7 +64,13 @@ export class ExtensionService {
                 }
             }
 
-            return extension;
+                const deletedextension = await prisma.extension_request.delete({
+                    where: { id_extension_request: id }
+                });
+            
+           
+
+            return true;
         } catch (error) {
             logger.error('Error updating extension status:', { error, id, status });
             return null;
