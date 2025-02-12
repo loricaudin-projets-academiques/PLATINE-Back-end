@@ -5,7 +5,7 @@ export const createScheduleRouter = (controller: ScheduleController ) => {
     const router = Router();
     
     router.post("/export", controller.Export)
-    router.get("/",controller.GetByDate)
+    router.post("/",controller.GetByDate)
 
     return router;
 }

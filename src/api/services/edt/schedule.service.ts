@@ -2,9 +2,9 @@ import prisma from "@/libs/prisma";
 import axios from "axios";
 
 export class ScheduleService {
-    async Export(create: any): Promise<unknown> {  // TODO : change return type because unknown makes me wanna jump off the window
+    async Export(resources: any): Promise<unknown> {  // TODO : change return type because unknown makes me wanna jump off the window
         try{
-            const response = await axios.get(`https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=${create}&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01`);
+            const response = await axios.get(`https://adelb.univ-lyon1.fr/jsp/custom/modules/plannings/anonymous_cal.jsp?resources=${resources}&projectId=0&calType=ical&firstDate=2024-08-19&lastDate=2025-08-01`);
             if(response.data) {
                 return response.data;
             } else {

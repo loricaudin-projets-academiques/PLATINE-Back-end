@@ -611,7 +611,7 @@ async function CreateGroups(adminUser: string, semesterList: string[]) {
     for (const item of data) {
         await prisma.group.create({
             data: {
-                group_name: item.name,
+                group_name: item.name, resourceCode: item.resourceCode,
                 semester: {
                     connect: { id_semester: semesterList[item.semester - 1] }
                 },

@@ -1,5 +1,5 @@
 import { RessourceService } from "@/api/services/edt/ressource.service";
-import { GroupRessourceType, UserRessourceType } from "@/types/edt/ressource.types";
+import { AllRessourcesType, GroupRessourceType, UserRessourceType } from "@/types/edt/ressource.types";
 import { Request, Response } from 'express';
 
 export class RessourceController {
@@ -54,4 +54,24 @@ export class RessourceController {
         }
     }
 
+    GetAllResource = async(req: Request, res:Response) => {
+        try{
+            const resultTeacher: UserRessourceType[] = await this.ressourceService.GetTeacherRessource();
+            const resultGroup: GroupRessourceType[] = await this.ressourceService.GetGroupRessource();
+            const result: AllRessourcesType = {
+                teachers: resultTeacher,
+                groups: resultGroup,
+                rooms: []
+            }
+            if(resultTeacher && resultGroup){
+                res.status(200).json(result)
+            }
+            else{
+                res.status(400).json({ error: 'EDT-RS-GUR-001', message: "Error during getting all resources" });
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-', message: "Internal server error" });
+        }
+    }
 }

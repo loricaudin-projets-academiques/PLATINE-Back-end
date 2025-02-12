@@ -42,7 +42,7 @@ export class RessourceService {
                 },
                 where:{
                     NOT:{
-                        ressourceCode: null
+                        resourceCode: null
                     }
                 }
             })
@@ -68,11 +68,11 @@ export class RessourceService {
                     id_user: true,
                     first_name: true,
                     last_name: true,
-                    ressourceCode: true ,
+                    resourceCode: true,
                 },
                 where:{
                     NOT:{
-                        ressourceCode: null
+                        resourceCode: null
                     },
                     user_role: {
                         some:{

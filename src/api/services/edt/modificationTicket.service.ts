@@ -15,19 +15,17 @@ export class ModificationTicketService {
                     status: create.status,
 
                     created_by_user_id: create.created_by_user_id,
-                    updated_by_user_id: create.created_by_user_id
-                }
-            })
+                    updated_by_user_id: create.created_by_user_id,
+                },
+            });
             if (newTicket) {
-                return true
+                return true;
+            } else {
+                return false;
             }
-            else {
-                return false
-            }
-        }
-        catch (error) {
-            console.log(error)
-            return false
+        } catch (error) {
+            console.log(error);
+            return false;
         }
     }
     async Update(modif: Prisma.Ticket_modificationUncheckedUpdateInput): Promise<boolean> {
@@ -41,46 +39,40 @@ export class ModificationTicketService {
                         status: modif.status,
 
                         updated_by_user_id: modif.updated_by_user_id,
-                        updated_date: new Date()
+                        updated_date: new Date(),
                     },
                     where: {
-                        id_ticket_modification: modif.id_ticket_modification as string
-                    }
-
-                })
+                        id_ticket_modification: modif.id_ticket_modification as string,
+                    },
+                });
 
                 if (updateTicket) {
-                    return true
+                    return true;
+                } else {
+                    return false;
                 }
-                else {
-                    return false
-                }
+            } else {
+                return false;
             }
-            else {
-                return false
-            }
-
-        }
-        catch {
-            return false
+        } catch {
+            return false;
         }
     }
     async UpdateStatus(status: status, id: string) {
         try {
             const modifTicket = await prisma.ticket_modification.update({
                 data: {
-                    status: status
+                    status: status,
                 },
                 where: {
-                    id_ticket_modification: id
-                }
-            })
+                    id_ticket_modification: id,
+                },
+            });
             if (modifTicket) {
-                return true
+                return true;
             }
-        }
-        catch {
-            return false
+        } catch {
+            return false;
         }
     }
     async GetAll() {
@@ -94,8 +86,8 @@ export class ModificationTicketService {
                         select: {
                             id_user: true,
                             first_name: true,
-                            last_name: true
-                        }
+                            last_name: true,
+                        },
                     },
                     old_lesson: {
                         select: {
@@ -107,34 +99,17 @@ export class ModificationTicketService {
                                 select: {
                                     id_user: true,
                                     first_name: true,
-                                    last_name: true
-                                }
+                                    last_name: true,
+                                },
                             },
                             module: {
                                 select: {
                                     id_module: true,
                                     title: true,
-                                    code: true
-                                }
+                                    code: true,
+                                },
                             },
-                            class: {
-                                select: {
-                                    id_class: true,
-
-                                    groups: {
-                                        select: {
-                                            group_name: true
-                                        }
-                                    },
-                                    semester: {
-                                        select: {
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
-                                }
-                            }
-                        }
+                        },
                     },
                     new_lesson: {
                         select: {
@@ -146,56 +121,37 @@ export class ModificationTicketService {
                                 select: {
                                     id_user: true,
                                     first_name: true,
-                                    last_name: true
-                                }
+                                    last_name: true,
+                                },
                             },
                             module: {
                                 select: {
                                     id_module: true,
                                     title: true,
-                                    code: true
-                                }
+                                    code: true,
+                                },
                             },
-                            class: {
-                                select: {
-                                    id_class: true,
-                                    groups: {
-                                        select: {
-                                            group_name: true
-                                        }
-                                    },
-                                    semester: {
-                                        select: {
-                                            semester_number: true
-                                        }
-                                    },
-                                    class_name: true
-                                }
-                            }
-                        }
-                    }
+                        },
+                    },
                 },
                 where: {
-                    status: "pending"
-                }
-            })
-            return tickets
-        }
-        catch (error) {
-            console.log(error)
+                    status: "pending",
+                },
+            });
+            return tickets;
+        } catch (error) {
+            console.log(error);
             throw error;
         }
     }
 
     async GetValidate(startdate: string, enddate: string, ressourcecode: string) {
-        const startDate = new Date(startdate)
+        const startDate = new Date(startdate);
         const endDate = new Date(enddate);
-        const validSatatus = "validated"
+        const validSatatus = "validated";
         try {
             const tickets = await prisma.ticket_modification.findMany({
-                select: {
-
-                },
+                select: {},
                 where: {
                     AND: [
                         {
@@ -204,47 +160,40 @@ export class ModificationTicketService {
                                     old_lesson: {
                                         start_date: {
                                             gte: startDate,
-                                            lte: endDate
-                                        }
-                                    }
+                                            lte: endDate,
+                                        },
+                                    },
                                 },
                                 {
-                                    old_lesson:{
-                                        end_date:{
+                                    old_lesson: {
+                                        end_date: {
                                             gte: startDate,
-                                            lte: endDate
-                                        }
-                                    }
-                                }
+                                            lte: endDate,
+                                        },
+                                    },
+                                },
                             ],
                         },
                         {
-                            status: validSatatus
+                            status: validSatatus,
                         },
-                        {
-                            OR:[
-                                {
-                                    old_lesson:{
-                                        class:{
-                                            groups : {
-                                                
-                                            }
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-
-
-                }
-            })
-        }
-        catch (error) {
-            console.log(error)
+                        // {
+                        //     OR: [
+                        //         {
+                        //             old_lesson: {
+                        //                 class: {
+                        //                     groups: {},
+                        //                 },
+                        //             },
+                        //         },
+                        // ],
+                        // },
+                    ],
+                },
+            });
+        } catch (error) {
+            console.log(error);
             throw error;
         }
     }
-
-
 }
