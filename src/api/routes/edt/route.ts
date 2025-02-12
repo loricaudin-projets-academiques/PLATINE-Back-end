@@ -18,8 +18,6 @@ import { RessourceService } from "@/api/services/edt/ressource.service";
 import { LessonController } from "@/api/controller/Edt/lesson.controller";
 import { LessonService } from "@/api/services/edt/lesson.service";
 import { UserService } from "@/api/services/user/user.services";
-import { SemesterService } from "@/api/services/edt/semester.service";
-import { ClassService } from "@/api/services/edt/class.service";
 import { ModuleService } from "@/api/services/edt/module.service";
 import { createLessonRouter } from "./lesson/route";
 import { GroupService } from "@/api/services/edt/group.service";

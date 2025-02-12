@@ -1,18 +1,30 @@
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
-import { Prisma, Tutor } from "@prisma/client"
+import { Prisma, Tutor, User } from "@prisma/client"
 import logger from "@/utils/logger"
 
+export type TutorWithUser = Tutor & {
+    user: User;
+};
+
 export class TutorService {
-    async findById(id: string): Promise<Tutor | null> {
-        if (!checkStringNotEmpty(id)) return null
-        return await prisma.tutor.findUnique({
-            where: { id_tutor: id },
-            include: {
-                user: true,
-                jobs: true
-            }
-        })
+    async findById(id: string): Promise<TutorWithUser | null> {
+        if (!checkStringNotEmpty(id)) return null;
+        
+        try {
+            const tutor = await prisma.tutor.findUnique({
+                where: { id_tutor: id },
+                include: {
+                    user: true,
+                    jobs: true
+                }
+            });
+
+            return tutor as TutorWithUser;
+        } catch (error) {
+            logger.error('Error finding tutor by id:', { error, id });
+            return null;
+        }
     }
 
     async findByUserId(userId: string): Promise<Tutor | null> {

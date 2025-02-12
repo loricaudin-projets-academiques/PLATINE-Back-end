@@ -1,12 +1,12 @@
 import { JobOfferService } from "@/api/services/stag-alternance/jobOffer.service";
-import { JobOfferSchema } from "@/types/stag-alt/job.shema";
+import { JobOfferSchema } from "@/types/stag-alt/job.schema";
 import { Prisma } from "@prisma/client";
 import { Request, Response } from "express";
 import { CreateJobOfferRequest } from "@/types/stag-alt/job.types";
 import { CompanyService } from "@/api/services/stag-alternance/company.service";
-import { companyCreateShema } from "@/types/stag-alt/company.shema";
 import { JobService } from "@/api/services/stag-alternance/job.service";
 import { TutorService } from "@/api/services/stag-alternance/tutor.service";
+import { companyCreateSchema } from "@/types/stag-alt/company.schema";
 
 export class JobOfferController {
     constructor(private jobOfferService: JobOfferService, private companyService: CompanyService, private jobService: JobService, private tutorService: TutorService ) { }
@@ -21,9 +21,12 @@ export class JobOfferController {
         const jobOfferFound = await this.jobOfferService.findById(id)
         if (!jobOfferFound) {
             res.status(404).json({ error: "Offer not found !" })
-            return
+            if (!jobOfferFound) {
+                res.status(404).json({ error: "Offer not found !" })
+                return
+            }
+            res.status(200).json(jobOfferFound)
         }
-        res.status(200).json(jobOfferFound)
     }
 
     addOffer = async (req: Request, res: Response) => {
@@ -32,7 +35,7 @@ export class JobOfferController {
 
             if (!model.company_id) {
                 const jobOfferRequest = req.body as CreateJobOfferRequest;
-                var company_id = await this.companyService.create(companyCreateShema.parse(jobOfferRequest.company) as Prisma.CompanyUncheckedCreateInput)
+                var company_id = await this.companyService.create(companyCreateSchema.parse(jobOfferRequest.company) as Prisma.CompanyUncheckedCreateInput)
                 if (company_id) {
                     model.company_id = company_id;
                     console.log("company created successfully");
@@ -49,7 +52,7 @@ export class JobOfferController {
             res.status(201).json({ message: "Offer created !" });
         } catch (error) {
             console.error("Error while creating offer " + error);
-            res.status(500).json({ error: error });
+            res.status(500).json({ error:  (error as Error).message });
         }
 
     }

@@ -1,4 +1,3 @@
-// defense.validation.middleware.ts
 import { CreateDefenseSchema, CreateDefenseRangeSchema, CreateDisponibilitiesSchema } from "@/types/stag-alt/defense.schema";
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";

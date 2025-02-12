@@ -12,6 +12,6 @@ package-lock.json
 # Intellij
 .idea
 
-prisma/generated
 prisma/generated/*
+prisma/migrations/migration_lock.toml
 prisma/migrations/migration_lock.toml

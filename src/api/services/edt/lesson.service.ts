@@ -29,14 +29,18 @@ export class LessonService{
     //prof
     //nom
 
-    async GetByParams(start_date: Date, end_date: Date, class_id: string, teacher_id: string){
+    async GetByParams(start_date: Date, end_date: Date, group_id: string, teacher_id: string){
         try{
             const lesson = await prisma.lesson.findFirst({
                 where:{
                     start_date: start_date,
                     end_date: end_date,
                     teacher_id: teacher_id,
-                    class_id: class_id
+                    Lesson_group: {
+                        some: {
+                            group_id: group_id
+                        }
+                    }
                 }
             })
             return lesson;

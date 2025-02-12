@@ -1,3 +1,7 @@
+if(process.env.CURRENT_MODE === "production"){
+    require('module-alias/register');
+    require('dotenv').config()
+}
 import app from './app';
 import { Server } from 'http';
 import logger from './utils/logger';

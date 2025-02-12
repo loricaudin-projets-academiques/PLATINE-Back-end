@@ -1,5 +1,6 @@
 import prisma from '@/libs/prisma';
 import logger from '@/utils/logger';
+import { status } from '@prisma/client';
 
 export class ExtensionService {
 
@@ -42,7 +43,7 @@ export class ExtensionService {
         try {
             const extension = await prisma.extension_request.update({
                 where: { id_extension_request: id },
-                data: { request_status: status }
+                data: { request_status: status as status }
             });
 
             if (status === 'validated') {
