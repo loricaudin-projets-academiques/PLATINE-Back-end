@@ -650,24 +650,23 @@ async function CreateTeachers(authService: AuthService, id_role1: string, id_rol
         //     }
         // });
 
-    
-        await prisma.user_role.create({
-            data:{
-                role: {
-                    connect:{id_role: id_role1}
-                },
-                user: {
-                    connect:{ id_user: user.id_user}
-                },
-                created_by_user_id: adminUser
-            }
-        })
-
         if(user?.identifier === "Ariane.Baron" || user?.identifier === "Aude.Joubert") {
             await prisma.user_role.create({
                 data:{
                     role: {
                         connect:{id_role: id_role2}
+                    },
+                    user: {
+                        connect:{ id_user: user.id_user}
+                    },
+                    created_by_user_id: adminUser
+                }
+            })
+        } else {
+            await prisma.user_role.create({
+                data:{
+                    role: {
+                        connect:{id_role: id_role1}
                     },
                     user: {
                         connect:{ id_user: user.id_user}
