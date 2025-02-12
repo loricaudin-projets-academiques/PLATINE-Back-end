@@ -207,6 +207,8 @@ export class AuthService {
                 id_group: true,
                 user_role: true,
                 birth_date: true,
+                address: true,
+                phone_number:true
             }
 
         });
