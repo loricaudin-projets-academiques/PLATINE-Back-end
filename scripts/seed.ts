@@ -16,6 +16,8 @@ import defenseRangeService from "@/api/services/stag-alternance/defenseRange.ser
 import { RoleService } from "@/api/services/user/role.service";
 import { connect } from "http2";
 import fs from 'fs';
+import { AuthService } from "@/api/services/auth/auth.service";
+import bcrypt from "bcrypt"
 
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
@@ -31,29 +33,55 @@ async function seed() {
     const defenseService = new DefenseService(defenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
-    const roleService = new RoleService();
+    const roleService=new RoleService();
+    const authService = new AuthService();
 
     try {
         logger.info("Starting seed process...");
 
         // Create initial admin user
         logger.info("Creating admin user...");
-        const adminUser = await prisma.user.create({
-            data: {
-                identifier: "admin.user",
-                password: "$2b$10$uvDN2jWh5MPAEzA/dUkQJOdNpkkFrINg/8PSlexj9LVvtqs4LYZqC",
-                first_name: "Admin",
-                last_name: "User",
-                address: "123 Admin Street",
-                phone_number: "0123456789",
-                birth_date: new Date("1990-01-01"),
-                univ_email: "admin@university.com",
-            }
+        // const adminUser = await prisma.user.create({
+        //     data: {
+        //         identifier: "admin.user",
+        //         password: "$2b$10$uvDN2jWh5MPAEzA/dUkQJOdNpkkFrINg/8PSlexj9LVvtqs4LYZqC",
+        //         first_name: "Admin",
+        //         last_name: "User",
+        //         address: "123 Admin Street",
+        //         phone_number: "0123456789",
+        //         birth_date: new Date("1990-01-01"),
+        //         univ_email: "admin@university.com",
+        //     }
+        // });
 
+
+        await authService.Register({
+            identifier: "admin.user",
+            password: "securePassword123$",
+            first_name: "Admin",
+            last_name: "User",
+            address: "123 Admin Street",
+            phone_number: "0123456789",
+            birth_date: new Date("1990-01-01"),
+            univ_email: "admin@university.com",
+        })
+
+        const adminUser =  await prisma.user.findFirst({
+            where: { identifier: "admin.user" }
         });
 
         //Create role
-        logger.info("Creating role...");
+        logger.info("Creating teacher role...");
+        const roleStudent = await prisma.role.create({
+            data: {
+                role_name: "Student",
+                created_by: {
+                    connect: {id_user: adminUser.id_user}
+                }
+            }
+        });
+
+        logger.info("Creating teacher role...");
         const roleTeacher = await prisma.role.create({
             data: {
                 role_name: "Teacher",
@@ -61,7 +89,17 @@ async function seed() {
                     connect: {id_user: adminUser.id_user}
                 }
             }
-        })
+        });
+
+        logger.info("Creating schedule admin role...");
+        const roleSchedAdmin = await prisma.role.create({
+            data: {
+                role_name: "Schedule_Admin",
+                created_by: {
+                    connect: {id_user: adminUser.id_user}
+                }
+            }
+        });
 
         //#region Create semester
         logger.info("Creating semester...");
@@ -177,37 +215,73 @@ async function seed() {
 
         // Create regular user (future tutor)
         logger.info("Creating regular user...");
-        const regularUser = await prisma.user.create({
-            data: {
-                identifier: "regular.user",
-                password: "hashed_password_here",
-                first_name: "Regular",
-                last_name: "User",
-                address: "456 User Street",
-                phone_number: "9876543210",
-                birth_date: new Date("1995-05-15"),
-                id_group: defaultGroup.id_group,
-                univ_email: "user@university.com",
-            }
+        // const regularUser = await prisma.user.create({
+        //     data: {
+        //         identifier: "regular.user",
+        //         password: "hashed_password_here",
+        //         first_name: "Regular",
+        //         last_name: "User",
+        //         address: "456 User Street",
+        //         phone_number: "9876543210",
+        //         birth_date: new Date("1995-05-15"),
+        //         id_group: defaultGroup.id_group,
+        //         univ_email: "user@university.com",
+        //     }
+        // });
+
+        await authService.Register({
+            identifier: "regular.user",
+            password: "securePassword123$",
+            first_name: "Regular",
+            last_name: "User",
+            address: "456 User Street",
+            phone_number: "9876543210",
+            birth_date: new Date("1995-05-15"),
+            id_group: defaultGroup.id_group,
+            univ_email: "user@university.com"
+        })
+        
+
+        const regularUser = await prisma.user.findFirst({
+            where: { identifier: "regular.user" }
         });
 
         // Create student user
         logger.info("Creating student user...");
-        const studentUser = await prisma.user.create({
-            data: {
-                identifier: "student.user",
-                password: "hashed_password_here",
-                first_name: "Student",
-                last_name: "User",
-                address: "789 Student Street",
-                phone_number: "5555555555",
-                birth_date: new Date("2000-09-20"),
-                id_group: defaultGroup.id_group,
-                univ_email: "student@university.com",
-                legal_guardian_phone: "1234567890",
-                legal_guardian_firstname: "Parent",
-                legal_guardian_lastname: "Guardian",
-            }
+        // const studentUser = await prisma.user.create({
+        //     data: {
+        //         identifier: "student.user",
+        //         password: "hashed_password_here",
+        //         first_name: "Student",
+        //         last_name: "User",
+        //         address: "789 Student Street",
+        //         phone_number: "5555555555",
+        //         birth_date: new Date("2000-09-20"),
+        //         id_group: defaultGroup.id_group,
+        //         univ_email: "student@university.com",
+        //         legal_guardian_phone: "1234567890",
+        //         legal_guardian_firstname: "Parent",
+        //         legal_guardian_lastname: "Guardian",
+        //     }
+        // });
+
+        await authService.Register({
+            identifier: "student.user",
+            password: "securePassword123$",
+            first_name: "Student",
+            last_name: "User",
+            address: "789 Student Street",
+            phone_number: "5555555555",
+            birth_date: new Date("2000-09-20"),
+            id_group: defaultGroup.id_group,
+            univ_email: "student@university.com",
+            legal_guardian_phone: "1234567890",
+            legal_guardian_firstname: "Parent",
+            legal_guardian_lastname: "Guardian",
+        })
+
+        const studentUser = await prisma.user.findFirst({
+            where: { identifier: "student.user" }
         });
 
         // Create a company
@@ -486,7 +560,7 @@ async function seed() {
         const semesterList = [semester1.id_semester, semester2.id_semester, semester3.id_semester, semester4.id_semester, semester5.id_semester, semester6.id_semester]
 
         await CreateModule(adminUser.id_user, curriculum.id_curriculum)
-        await CreateeTeachers(roleTeacher.id_role, adminUser.id_user)
+        await CreateTeachers(authService, roleTeacher.id_role, roleSchedAdmin.id_role, adminUser.id_user, defaultGroup)
         await CreateGroups(adminUser.id_user, semesterList)
         await CreateRooms(adminUser.id_user)
 
@@ -515,7 +589,7 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/module.json", 'utf8')).data;
 
-    console.log(`Insertion de ${data.length} modules...`);
+    logger.info(`Insertion de ${data.length} modules...`);
 
     for (const item of data) {
         await prisma.module.create({
@@ -536,36 +610,71 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
 }
 
-async function CreateeTeachers(id_role: string, adminUser: string) {
+async function CreateTeachers(authService: AuthService, id_role1: string, id_role2: string, adminUser: string, defaultGroup: any) { // change any
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/teachers.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} teachers...`);
+    logger.info(`Insertion de ${data.length} teachers...`);
 
     for (const item of data) {
-        const user = await prisma.user.create({
-            data: {
-                identifier: item.firstName + "." + item.lastName,
-                password: item.firstName + "_" + item.lastName,
-                first_name: item.firstName,
-                last_name: item.lastName,
-                resourceCode: item.resourceCode,
-                address: "123 Admin Street",
-                phone_number: "0123456789",
-                birth_date: new Date("1990-01-01"),
-                univ_email: item.firstName + "." + item.lastName + "@university.com",
-            }
+
+        const firstName: string = item.firstName.replace(/\s/g, "-");
+        const lastName: string = item.lastName.replace(/\s/g, "-");
+
+        await authService.Register({
+            identifier: firstName.replace(" ", "-") + "." + lastName,
+            password: firstName + "_" + lastName + "9",
+            first_name: firstName,
+            last_name: lastName,
+            resourceCode: item.resourceCode,
+            address: "123 Admin Street",
+            phone_number: "0123456789",
+            birth_date: new Date("1990-01-01"),
+            id_group: defaultGroup.id_group,
+            univ_email: firstName + "." + lastName + "@university.com",
         });
 
-        await prisma.user_role.create({
-            data:{
-                role: {
-                    connect:{id_role: id_role}
-                },
-                user: {
-                    connect:{ id_user: user.id_user}
-                },
-                created_by_user_id: adminUser
-            }
-        })
+        const user = await prisma.user.findFirst({
+            where: { identifier: firstName + "." + lastName }
+        });
+
+        // const user = await prisma.user.create({
+        //     data: {
+        //         identifier: ,
+        //         password: bcrypt.hash(item.firstName + "_" + item.lastName),
+        //         first_name: item.firstName,
+        //         last_name: item.lastName,
+        //         resourceCode: item.resourceCode,
+        //         address: "123 Admin Street",
+        //         phone_number: "0123456789",
+        //         birth_date: new Date("1990-01-01"),
+        //         univ_email: item.firstName + "." + item.lastName + "@university.com",
+        //     }
+        // });
+
+        if(user?.identifier === "Ariane.Baron" || user?.identifier === "Aude.Joubert") {
+            await prisma.user_role.create({
+                data:{
+                    role: {
+                        connect:{id_role: id_role2}
+                    },
+                    user: {
+                        connect:{ id_user: user.id_user}
+                    },
+                    created_by_user_id: adminUser
+                }
+            })
+        } else {
+            await prisma.user_role.create({
+                data:{
+                    role: {
+                        connect:{id_role: id_role1}
+                    },
+                    user: {
+                        connect:{ id_user: user.id_user}
+                    },
+                    created_by_user_id: adminUser
+                }
+            })
+        }
 
     }
 
@@ -606,7 +715,7 @@ async function CreateeTeachers(id_role: string, adminUser: string) {
 
 async function CreateGroups(adminUser: string, semesterList: string[]) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/groups.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} groups...`);
+    logger.info(`Insertion de ${data.length} groups...`);
 
     for (const item of data) {
         await prisma.group.create({
@@ -627,7 +736,7 @@ async function CreateGroups(adminUser: string, semesterList: string[]) {
 
 async function CreateRooms(adminUser: string) {
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/rooms.json", 'utf8')).data;
-    console.log(`Insertion de ${data.length} rooms...`);
+    logger.info(`Insertion de ${data.length} rooms...`);
 
     for (const item of data) {
         await prisma.room.create({

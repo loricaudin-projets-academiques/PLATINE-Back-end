@@ -2,9 +2,10 @@ import { ClassService } from "@/api/services/edt/class.service";
 import { GroupService } from "@/api/services/edt/group.service";
 import { LessonService } from "@/api/services/edt/lesson.service";
 import { ModuleService } from "@/api/services/edt/module.service";
+import { RoomService } from "@/api/services/edt/room.service";
 import { SemesterService } from "@/api/services/edt/semester.service";
 import { EnumService } from "@/api/services/enum.service";
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 import { LessonEdtUnivType } from "@/types/edt/lesson.types";
 import { LessonType, Prisma } from "@prisma/client";
 import { Request, Response } from 'express';
@@ -17,7 +18,8 @@ export class LessonController {
         private userService: UserService,
         private groupService: GroupService,
         private moduleService: ModuleService,
-        private enumService: EnumService
+        private enumService: EnumService,
+        private roomService: RoomService
     ) { }
 
     GestFromEDT = async (req: Request, res: Response) => {
@@ -28,17 +30,17 @@ export class LessonController {
             const semester_number = this.semesterByGroup(newLesson.start, firstValue)
             const { firstValue: first_name, lastValue: last_name } = this.splitText(newLesson.teacher_name);
 
+            const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
+            if(lesson){
+                const nles = await this.lessonService.updateCom(lesson.id_lesson!, newLesson.comment)
+                res.status(200).json(nles);
+                return
+            }
+
             if (!this.enumService.isValidLessonType(info?.type as string)) {
                 res.status(400).json({ error: 'EDT-L-G-001', message: "Lesson type not found" });
                 return
             }
-
-            // //semester
-            // const semester = await this.semesterService.GetByParam(this.getAcademicYear(newLesson.start), semester_number.toString());
-            // if (!semester) {
-            //     res.status(400).json({ error: 'EDT-L-G-002', message: "semester not found" });
-            //     return
-            // }
 
             const group = await this.groupService.getByResourceCode(newLesson.resource_code);
             if(!group){
@@ -53,6 +55,12 @@ export class LessonController {
                 return
             }
 
+            //room
+            const room = await this.roomService.GetByName(newLesson.location) as string | null
+            if(!room){
+                res.status(400).json({ error: 'EDT-L-G-003', message: "Room not found" })
+            }
+
             // //class
             // const classResult = await this.classService.GetByParam(lastValue, semester!.id_semester)
             // if (!classResult) {
@@ -61,10 +69,10 @@ export class LessonController {
             // }
 
             //lesson
-            const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
-            if (lesson) {
-                res.status(200).json(lesson)
-            }
+            // const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
+            // if (lesson) {
+            //     res.status(200).json(lesson)
+            // }
             else {
                 //module
                 const module = await this.moduleService.GetByParam(info?.code!)
@@ -74,13 +82,13 @@ export class LessonController {
                 }
 
                 const lessonParam: Prisma.LessonUncheckedCreateInput = {
-                    room: newLesson.location,
+                    room_id: room!,
                     start_date: newLesson.start,
                     end_date: newLesson.end,
                     teacher_id: teacher.id_user,
-                    class_id: group.class_id,
                     created_by_user_id: newLesson.user_id,
                     type: info?.type as LessonType,
+                    ade_id: newLesson.uid,
                     module_id: module?.id_module!
                 }
                 const lesson = await this.lessonService.Create(lessonParam)
@@ -152,4 +160,6 @@ export class LessonController {
         return semester
 
     }
+
+
 }

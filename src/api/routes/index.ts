@@ -15,7 +15,7 @@ import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
-import { UserService } from "../services/user/user.services";
+import { UserService } from "../services/user/user.service";
 import { TutorController } from "../controller/stage-alternance/tutor.controller";
 import { TutorService } from "../services/stag-alternance/tutor.service";
 import { DefenseController } from "../controller/stage-alternance/defense.controller";
@@ -41,12 +41,13 @@ import {UserDataService} from '@/api/services/rgpd/userdata.service';
 
 const router = express.Router();
 
-// router.use((req, res, next) => {
-//     if (req.path === '/auth/login' ) {
-//         return next();
-//     }
-//     authorizationMiddleware(req, res, next);
-// });
+router.use((req, res, next) => {
+    if (req.path === '/auth/login' ) {
+        return next();
+    }
+    //  authorizationMiddleware(req, res, next);
+    next()
+});
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" });
@@ -92,3 +93,4 @@ router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 
 export default router;
+  

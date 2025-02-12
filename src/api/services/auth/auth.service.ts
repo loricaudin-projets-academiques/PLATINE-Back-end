@@ -38,7 +38,7 @@ export class AuthService {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!emailRegex.test(create.univ_email)) {
-            throw new Error("Invalid email format");
+            throw new Error("Invalid email format : " + create.univ_email);
         }
 
         if (create.password.length < 8) {
@@ -48,7 +48,7 @@ export class AuthService {
         const hasUpperCase = /[A-Z]/.test(create.password);
         const hasLowerCase = /[a-z]/.test(create.password);
         const hasNumber = /\d/.test(create.password);
-        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(create.password);
+        const hasSpecialChar = /[!@#$%^&*()_,.?":{}|<>]/.test(create.password);
 
         if (!hasUpperCase || !hasLowerCase || !hasNumber || !hasSpecialChar) {
             throw new Error("Password must contain at least one uppercase letter, lowercase letter, number, and special character");
@@ -97,7 +97,7 @@ export class AuthService {
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
-            throw new Error("Invalid credentials");
+            throw new Error(`Invalid credentials 2 : ${password}, ${user.password}, ${bcrypt.compareSync(password, user.password)}`);
         }
 
         const accessToken = jwt.sign({
@@ -110,6 +110,7 @@ export class AuthService {
         const refreshToken = jwt.sign(
             {
                 userId: user.id_user,
+                email: user.univ_email,
             },
             process.env.PLATINE_API_KEY || "secret",
             {
@@ -117,27 +118,16 @@ export class AuthService {
             }
         );
 
-        await prisma.user.update({
-            where: {
-                id_user: user.id_user
-            },
-            data: {
-                refresh_token: refreshToken
-            }
-        })
-
         res.cookie("accessToken", accessToken, {
-            httpOnly: true,
             secure: true,
             sameSite: "strict",
             maxAge: 6 * 60 * 60 * 1000,
         })
 
         res.cookie("refreshToken", refreshToken, {
-            httpOnly: true,
             secure: true,
             sameSite: "strict",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
+            maxAge: 24 * 60 * 60 * 1000,
         })
 
 
@@ -162,7 +152,7 @@ export class AuthService {
                 }
             });
 
-            if (!user || user.refresh_token !== refreshToken) {
+            if (!user) {
                 throw new Error("Invalid refresh token");
             }
 

@@ -241,6 +241,8 @@ model Lesson {
   start_date DateTime
   end_date   DateTime
   teacher_id String
+  comment String?
+  ade_id String?
 
   module_id  String
   type       LessonType

@@ -14,13 +14,14 @@ import { RessourceController } from "@/api/controller/Edt/ressource.controller";
 import { RessourceService } from "@/api/services/edt/ressource.service";
 import { LessonController } from "@/api/controller/Edt/lesson.controller";
 import { LessonService } from "@/api/services/edt/lesson.service";
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 import { ModuleService } from "@/api/services/edt/module.service";
 import { createLessonRouter } from "./lesson/route";
 import { GroupService } from "@/api/services/edt/group.service";
 import { ScheduleService } from "@/api/services/edt/schedule.service";
 import { ScheduleController } from "@/api/controller/Edt/schedule.controller";
 import { createScheduleRouter } from "./schedule/route";
+import { RoomService } from "@/api/services/edt/room.service";
 
 
 const router = express.Router();
@@ -35,14 +36,14 @@ const lessonService = new LessonService();
 const userService = new UserService();
 const moduleService = new ModuleService();
 const groupService = new GroupService();
-
+const roomService = new RoomService();
 
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService);
 const requestController = new RequestController(requestService, modificationTicketService, enumService);
 const availabilityController = new AvailabilityController(availabilityService, enumService);
-const scheduleController = new ScheduleController(scheduleService, enumService);
+const scheduleController = new ScheduleController(scheduleService, modificationTicketService, enumService, lessonService);
 const ressourceController = new RessourceController(ressourceService);
-const lessoncontroller = new LessonController(lessonService, userService, groupService, moduleService, enumService)
+const lessoncontroller = new LessonController(lessonService, userService, groupService, moduleService, enumService, roomService)
 
 router.use("/ticket", createModificationTicketRouter(modificationTicketController));
 router.use("/request", createRequestRouter(requestController));
