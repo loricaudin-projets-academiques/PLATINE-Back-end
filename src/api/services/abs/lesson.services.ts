@@ -15,16 +15,16 @@ export class LessonAbsService {
         })
     }
 
-    async findByClassAndDate(id_class: string, start_date: Date, end_date: Date): Promise<Lesson[] | null> {
-        if (!checkStringNotEmpty(id_class)) return null
-        const classData = await prisma.class.findUnique({
-            where: { id_class: id_class },
+    async findByClassAndDate(id_group: string, start_date: Date, end_date: Date): Promise<Lesson[] | null> {
+        if (!checkStringNotEmpty(id_group)) return null
+        const groupData = await prisma.group.findUnique({
+            where: { id_group: id_group },
         });
 
-        if (!classData) return null
+        if (!groupData) return null
         return await prisma.lesson.findMany({
             where: {
-                class_id: id_class,
+                class_id: groupData.class_id,
                 start_date: start_date,
                 end_date: end_date
             }

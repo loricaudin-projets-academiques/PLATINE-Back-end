@@ -1,7 +1,7 @@
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
 import logger from "@/utils/logger"
-import { Prisma, Absence } from "@prisma/client"
+import { Prisma, Absence, Justification } from "@prisma/client"
 
 export class AbsenceService {
     async findAll(): Promise<Absence[]> {
@@ -12,7 +12,8 @@ export class AbsenceService {
                         module: true,
                         class: true
                     }
-                }
+                },
+                justifications: true
             }
         })
     }
@@ -76,6 +77,22 @@ export class AbsenceService {
             console.log("error", error)
             logger.error('Failed to create justificatif', { error })
             return null
+        }
+    }
+
+    async updateJustificatif(id_justification: string, data: Partial<Justification>){
+        try {
+            await prisma.justification.update({
+                where: { id_justification: id_justification },
+                data: {
+                    ...data,
+                    updated_date: new Date()
+                }
+            })
+            return true
+        } catch (error) {
+            logger.error('Failed to update absence', { error })
+            return false
         }
     }
 }

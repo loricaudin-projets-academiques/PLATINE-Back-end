@@ -24,7 +24,15 @@ export class AbsenceController {
 
     addAbsence = async (req: Request, res: Response) => {
         try {
-            const newAbsence = req.body as Prisma.AbsenceUncheckedCreateInput;
+            const id_lesson = req.body.id_lesson;
+            const reason = req.body.reason;
+            const user = await this.authService.fetchCurrentUser(req);
+            const newAbsence: Prisma.AbsenceUncheckedCreateInput = {
+                reason: reason,
+                lesson_id: id_lesson,
+                user_id: user.id_user,
+                created_by_user_id: user.id_user
+            };
             const result = await this.absenceService.create(newAbsence);
             if (!result) {
                 throw new Error("Error while creating absence");
@@ -59,8 +67,9 @@ export class AbsenceController {
     getLesson = async (req: Request, res: Response) => {
         try {
             const user = await this.authService.fetchCurrentUser(req);
-            const { start_date, end_date } = req.body;
-            const lessons = await this.lessonService.findByClassAndDate(user.class_id, new Date(start_date), new Date(end_date))
+            const start_date = req.query.start_date as string;
+            const end_date = req.query.end_date as string;
+            const lessons = await this.lessonService.findByClassAndDate(user.id_group, new Date(start_date), new Date(end_date))
             res.status(200).json(lessons)
         } catch (error) {
             res.status(500).json({ error: (error as Error).message });
@@ -68,45 +77,68 @@ export class AbsenceController {
     }
 
     getJustificatif = async (req: Request, res: Response) => {
+        const { id } = req.params
+
         try {
-            const user = await this.authService.fetchCurrentUser(req);
-            const { start_date, end_date } = req.body;
-            const lessons = await this.lessonService.findByClassAndDate(user.class_id, new Date(start_date), new Date(end_date))
-            res.status(200).json(lessons)
+            const pdfFile = await prisma.justification.findUnique({
+                where: { id_justification: id },
+            })
+
+            if (!pdfFile) {
+                res.status(404).json({ message: "PDF non trouvé" })
+                return;
+            }
+
+            res.setHeader("Content-Type", "application/pdf")
+            res.setHeader("Content-Disposition", `inline; filename="pdf justificatif"`)
+            res.send(pdfFile.file)
         } catch (error) {
-            res.status(500).json({ error: (error as Error).message });
+            console.error("Erreur lors de la récupération du PDF:", error)
+            res.status(500).json({ message: "Erreur lors de la récupération du PDF" })
         }
     }
 
     addJustificatif = async (req: Request, res: Response) => {
         try {
-            if (!req.body) {
-              res.status(400).json({ error: 'Aucun fichier fourni' });
-              return;
+            const { absence_id, content } = req.body;
+            if (!content) {
+                res.status(400).json({ message: "Le nom du fichier et le contenu sont requis." })
+                return
             }
-        
             const user = await this.authService.fetchCurrentUser(req);
             const newJustification = {
-                file: req.body.buffer,
+                file: Buffer.from(content),
                 is_justified: false,
-                student_id: user.user_id,
-                absence_id: req.body.absence_id,
+                student_id: user.id_user,
+                absence_id: absence_id,
                 created_date: new Date(),
                 updated_date: new Date(),
-                created_by_user_id: user.user_id,
+                created_by_user_id: user.id_user,
             }
             const result = await this.absenceService.addJustificatif(newJustification as unknown as Prisma.JustificationCreateInput);
             if (result) {
-                
+                res.status(201).json({ 
+                    message: 'PDF uploadé avec succès',
+                });
+                return
             }
-            res.status(201).json({ 
-              message: 'PDF uploadé avec succès',
-            });
           } catch (error) {
             console.error('Erreur lors de l\'upload:', error);
             res.status(500).json({ error: 'Erreur lors du traitement du fichier' });
           }
         };
+    
+    updateJustificatif = async (req: Request, res: Response) => {
+        try {
+            const { id_justification, status } = req.body;
+            const result = await this.absenceService.updateJustificatif(id_justification, status);
+            res.status(200).json('Modification de la justification');
+        }
+        catch (error) {
+            console.error('Erreur lors de la modification:', error);
+            res.status(500).json({ error: 'Erreur lors de la modification du status' });
+          }
+    }
 
 }
 
