@@ -71,7 +71,17 @@ async function seed() {
         });
 
         //Create role
-        logger.info("Creating role...");
+        logger.info("Creating teacher role...");
+        const roleStudent = await prisma.role.create({
+            data: {
+                role_name: "Student",
+                created_by: {
+                    connect: {id_user: adminUser.id_user}
+                }
+            }
+        });
+
+        logger.info("Creating teacher role...");
         const roleTeacher = await prisma.role.create({
             data: {
                 role_name: "Teacher",
@@ -79,7 +89,17 @@ async function seed() {
                     connect: {id_user: adminUser.id_user}
                 }
             }
-        })
+        });
+
+        logger.info("Creating schedule admin role...");
+        const roleSchedAdmin = await prisma.role.create({
+            data: {
+                role_name: "Schedule_Admin",
+                created_by: {
+                    connect: {id_user: adminUser.id_user}
+                }
+            }
+        });
 
         //#region Create semester
         logger.info("Creating semester...");
@@ -218,8 +238,9 @@ async function seed() {
             phone_number: "9876543210",
             birth_date: new Date("1995-05-15"),
             id_group: defaultGroup.id_group,
-            univ_email: "user@university.com",
+            univ_email: "user@university.com"
         })
+        
 
         const regularUser = await prisma.user.findFirst({
             where: { identifier: "regular.user" }
@@ -539,7 +560,7 @@ async function seed() {
         const semesterList = [semester1.id_semester, semester2.id_semester, semester3.id_semester, semester4.id_semester, semester5.id_semester, semester6.id_semester]
 
         await CreateModule(adminUser.id_user, curriculum.id_curriculum)
-        await CreateTeachers(authService, roleTeacher.id_role, adminUser.id_user, defaultGroup)
+        await CreateTeachers(authService, roleTeacher.id_role, roleSchedAdmin.id_role, adminUser.id_user, defaultGroup)
         await CreateGroups(adminUser.id_user, semesterList)
         await CreateRooms(adminUser.id_user)
 
@@ -589,7 +610,7 @@ async function CreateModule(adminUser: string, id_curriculum: string) {
 
 }
 
-async function CreateTeachers(authService: AuthService, id_role: string, adminUser: string, defaultGroup: any) { // change any
+async function CreateTeachers(authService: AuthService, id_role1: string, id_role2: string, adminUser: string, defaultGroup: any) { // change any
     const data = JSON.parse(fs.readFileSync("./scripts/dataFile/teachers.json", 'utf8')).data;
     logger.info(`Insertion de ${data.length} teachers...`);
 
@@ -633,7 +654,7 @@ async function CreateTeachers(authService: AuthService, id_role: string, adminUs
         await prisma.user_role.create({
             data:{
                 role: {
-                    connect:{id_role: id_role}
+                    connect:{id_role: id_role1}
                 },
                 user: {
                     connect:{ id_user: user.id_user}
@@ -641,6 +662,20 @@ async function CreateTeachers(authService: AuthService, id_role: string, adminUs
                 created_by_user_id: adminUser
             }
         })
+
+        if(user?.identifier === "Ariane.Baron" || user?.identifier === "Aude.Joubert") {
+            await prisma.user_role.create({
+                data:{
+                    role: {
+                        connect:{id_role: id_role2}
+                    },
+                    user: {
+                        connect:{ id_user: user.id_user}
+                    },
+                    created_by_user_id: adminUser
+                }
+            })
+        }
 
     }
 
