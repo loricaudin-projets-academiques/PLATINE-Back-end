@@ -62,6 +62,29 @@ export class RoleService {
         }
     }
 
+    async getRole(id_role: string): Promise<string> {
+        try {
+            const role = await prisma.role.findUnique({
+                select:{
+                    role_name: true
+                },
+                where: {
+                    id_role: id_role
+                }
+            })
+
+            if(role){
+                return role.role_name;
+            }
+            else{
+                throw new Error;
+            }
+        }
+        catch(error) {
+            throw error;
+        }
+    }
+
     async updateRole(name: string, creatorId: string, access: Array<string>, modified_role_id: string): Promise<boolean> {
         try{
             await prisma.$transaction(async (prisma) => {

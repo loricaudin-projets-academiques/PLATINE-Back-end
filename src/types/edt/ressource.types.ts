@@ -10,3 +10,15 @@ export interface UserRessourceType{
     last_name: string;
     resourceCode: number;
 }
+
+export interface RoomType{
+    name: string;
+    id_room: string;
+    ressource_code: number;
+}
+
+export interface AllRessourcesType{
+    teachers: UserRessourceType[];
+    groups: GroupRessourceType[];
+    rooms: RoomType[];
+}

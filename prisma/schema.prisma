@@ -17,7 +17,7 @@ model User {
   address                  String
   phone_number             String
   birth_date               DateTime
-  resourceCode            Int?
+  resourceCode             Int?
   legal_guardian_phone     String?
   legal_guardian_firstname String?
   legal_guardian_lastname  String?
@@ -241,6 +241,8 @@ model Lesson {
   start_date DateTime
   end_date   DateTime
   teacher_id String
+  comment String?
+  ade_id String?
 
   module_id  String
   type       LessonType

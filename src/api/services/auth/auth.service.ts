@@ -37,7 +37,7 @@ export class AuthService {
 
         const emailRegex = /^[^\s@]+@(?:etu\.univ-lyon1\.fr|[^\s@]+\.[^\s@]+)$/;
         if (!emailRegex.test(create.univ_email)) {
-            throw new Error("Invalid email format");
+            throw new Error("Invalid email format : " + create.univ_email);
         }
 
         if (create.password.length < 8) {
@@ -47,7 +47,7 @@ export class AuthService {
         const hasUpperCase = /[A-Z]/.test(create.password);
         const hasLowerCase = /[a-z]/.test(create.password);
         const hasNumber = /\d/.test(create.password);
-        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(create.password);
+        const hasSpecialChar = /[!@#$%^&*()_,.?":{}|<>]/.test(create.password);
 
         if (!hasUpperCase || !hasLowerCase || !hasNumber || !hasSpecialChar) {
             throw new Error("Password must contain at least one uppercase letter, lowercase letter, number, and special character");
@@ -96,7 +96,7 @@ export class AuthService {
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
-            throw new Error("Invalid credentials");
+            throw new Error(`Invalid credentials 2 : ${password}, ${user.password}, ${bcrypt.compareSync(password, user.password)}`);
         }
 
         const accessToken = jwt.sign({

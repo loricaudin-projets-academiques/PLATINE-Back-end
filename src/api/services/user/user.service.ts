@@ -87,7 +87,7 @@ export class UserService {
         if(user != null) {
             return user;
         } else {
-            throw "L'utilisateur est introuvable"
+            throw "Cannot find user"
         }
     }
 
