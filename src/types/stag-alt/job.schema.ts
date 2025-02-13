@@ -21,7 +21,6 @@ const JobUncheckedCreateNestedManyWithoutJobOfferInput = z.object({
 
 
 export const JobOfferSchema = z.object({
-    company_id: z.string(),
     name: z.string(),
     description: z.string(),
     address: z.string(),
@@ -45,7 +44,7 @@ export const JobOfferSchema = z.object({
 export const JobSchema = z.object({
     id_job: z.string().optional(),
     user_id: z.string().nonempty("User ID is required"),
-    company_id: z.string().nonempty("Company ID is required"),
+    company_id: z.string().optional(),
     job_offer_id: z.string().optional(),
     tutor_id: z.string().nonempty("Tutor ID is required"),
     start_date: z
@@ -69,24 +68,22 @@ export const JobSchema = z.object({
 });
 
 
-export const JobOfferInputSchema = z.object({
+export const JobOfferInputSchema = z
+  .object({
     job_offer_id: z.string().optional(),
     job_offer: JobOfferSchema.optional(),
-}).refine(
-    (data) => !!data.job_offer_id !== !!data.job_offer,
-    {
-        message: "You must provide either 'job_offer_id' or 'job_offer', but not both.",
-        path: [],
-    }
-);
+  })
+  .refine((data) => (data.job_offer_id !== undefined) !== (data.job_offer !== undefined), {
+    message: "You must provide either 'job_offer_id' or 'job_offer', but not both or neither.",
+    path: [],
+  })
 
-export const CompanyInputSchema = z.object({
+export const CompanyInputSchema = z
+  .object({
     company_id: z.string().optional(),
     company: companyCreateSchema.optional(),
-}).refine(
-    (data) => !!data.company_id !== !!data.company,
-    {
-        message: "You must provide either 'company_id' or 'company', but not both.",
-        path: [],
-    }
-);
+  })
+  .refine((data) => (data.company_id !== undefined) !== (data.company !== undefined), {
+    message: "You must provide either 'company_id' or 'company', but not both or neither.",
+    path: [],
+  })

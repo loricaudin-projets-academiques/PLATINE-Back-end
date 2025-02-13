@@ -23,23 +23,24 @@ import { DefenseService } from "../services/stag-alternance/defense.service";
 import { DefenseRangeService } from "../services/stag-alternance/defenseRange.service";
 import { TutorDisponibilityService } from "../services/stag-alternance/tutorDisponibility.service";
 import { MentorDisponibilityService } from "../services/stag-alternance/mentorDisponibility.service";
-import {ModuleService} from '@/api/services/grade/module.service';
-import {ModuleController} from '@/controller/grade/module.controller';
-import { EvaluationController} from '@/controller/grade/evaluation.controller';
-import {createGradeRouter} from '@/routes/grade';
+import { ModuleService } from '@/api/services/grade/module.service';
+import { ModuleController } from '@/controller/grade/module.controller';
+import { EvaluationController } from '@/controller/grade/evaluation.controller';
+import { createGradeRouter } from '@/routes/grade';
 import { EvaluationService } from "../services/grade/evaluation.service";
 
 import { RoleController } from "@/controller/user/role.controller";
 import { RoleService } from "../services/user/role.service";
 
 import { DefenseSchedulerService } from "../services/stag-alternance/defense-scheduler.service";
-import {ExtensionService} from '@/api/services/grade/extension.service';
-import {ExtensionController} from '@/controller/grade/extension.controller';
+import { ExtensionService } from '@/api/services/grade/extension.service';
+import { ExtensionController } from '@/controller/grade/extension.controller';
 
-import {RgpdController} from '@/controller/rgpd/rgpd.controller';
-import {createRgpdRouter} from '@/routes/rgpd/index';
-import {UserDataService} from '@/api/services/rgpd/userdata.service';
+import { RgpdController } from '@/controller/rgpd/rgpd.controller';
+import { createRgpdRouter } from '@/routes/rgpd/index';
+import { UserDataService } from '@/api/services/rgpd/userdata.service';
 import { StudyReportController } from "@/controller/grade/studyReportController";
+import { CompanyController } from "../controller/stage-alternance/company.controller";
 
 const router = express.Router();
 
@@ -78,21 +79,23 @@ const authController = new AuthController(authService)
 const userController = new UserController(userService)
 const jobController = new JobController(jobService, jobOfferService, companyService);
 const tutorController = new TutorController(tutorService, jobService)
-const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService, defenseSchedulerService, jobService, tutorService )
+const defenseController = new DefenseController(defenseService, defenseRangeService, tutorDisponibilityService, mentorDisponilityService, defenseSchedulerService, jobService, tutorService)
 const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)
 const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const studyReportController = new StudyReportController();
-const rgpdController = new RgpdController(rgpdService,authService);
+const rgpdController = new RgpdController(rgpdService, authService)
+const companyController = new CompanyController(companyService)
 
-router.use("/ress",ress)
+
 
 router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
-router.use("ress",ress)
-router.use("/mail",mail)
+router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
+router.use("/ress", ress)
+router.use("/mail", mail)
 
 export default router;

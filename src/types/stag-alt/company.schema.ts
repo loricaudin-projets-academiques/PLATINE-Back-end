@@ -1,14 +1,23 @@
 import { z } from "zod";
 
-export const companyCreateSchema = z.object({
-    name: z.string(), 
-    description: z.string().optional(), 
-    address: z.string().optional(), 
-    status: z.literal("close"),
-    tags: z.array(z.string()).min(0), 
-    company_admin_id: z.string(),
-    naf_code: z.string(),
-    email: z.string().email(),
-    phone: z.string(), 
+export const statusEnum = z.enum(["RH", "TUTOR", "DIRECTOR", "CTO"]);
+
+export const contactSchema = z.object({
+    email: z.string().email().optional(),
+    phone: z.string().optional(),
+    name: z.string(),
+    archived: z.boolean().optional(),
+    company_id: z.string(),
     created_by_user_id: z.string(),
+    status: statusEnum.optional(),
 });
+
+export const companyCreateSchema = z.object({
+    name: z.string(),
+    address: z.string().optional(),
+    company_admin_id: z.string().optional(),
+    naf_code: z.string(),
+    created_by_user_id: z.string(),
+    contacts: z.array(contactSchema).optional(),
+});
+
