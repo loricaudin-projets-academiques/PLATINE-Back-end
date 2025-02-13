@@ -23,6 +23,8 @@ const {
   Public,
   getRuntime,
   createParam,
+  getRuntime,
+  createParam,
 } = require('./runtime/edge.js')
 
 
@@ -176,6 +178,7 @@ config.runtimeDataModel = JSON.parse("{\"models\":{\"EncryptionKey\":{\"dbName\"
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = undefined
 config.compilerWasm = undefined
+
 
 config.injectableEdgeEnv = () => ({
   parsed: {

@@ -41,7 +41,6 @@ export class ScheduleController {
             if (result) {
                 let tab = this.stringToLessonTypeCal(result, listresource);
                 if (tab) {
-                    tab = await this.compareWhithLesson(tab ,startDate, endDate )
                     res.status(200).json(tab);
                 } else {
                     res.status(400).json({ error: "EDT-S-GBD-003", message: "Error during getting schedule" });
@@ -55,11 +54,11 @@ export class ScheduleController {
     };
 
     formateDate(date: string) {
-        let new_date = ""
-        let str_hour = ""
-        const tabdate = date.split('T')
-        let tabhour = tabdate[1].split(':')
-        let temp_hour = Number(tabhour[0]) + 1
+        let new_date = "";
+        let str_hour = "";
+        const tabdate = date.split("T");
+        let tabhour = tabdate[1].split(":");
+        let temp_hour = Number(tabhour[0]) + 1;
 
         if (temp_hour < 10) {
             str_hour = "0" + temp_hour.toString();
@@ -80,10 +79,11 @@ export class ScheduleController {
                 const component = new ICAL.Component(jcalresult);
                 res = component.getAllSubcomponents("vevent").map((vevent, ind) => {
                     const event = new ICAL.Event(vevent);
-                    const uid = event.uid
+                    const uid = event.uid;
                     let start_date = this.formateDate(event.startDate.toString());
                     let end_date = this.formateDate(event.endDate.toString());
                     let description = event.description.split("(")[0];
+                    let location = event.location.toUpperCase();
                     let numCol = 0;
                     listresource.forEach((e, ind) => {
                         const last_caractere = e.slice(-1, e.length);
@@ -95,18 +95,18 @@ export class ScheduleController {
                             if (description.includes(e)) {
                                 numCol = ind % 12; // 12 est le nombre de couleur dispo dans le calendrier
                             }
-                        }
-                        else{
+                        } else {
                             if (description.includes(e.toUpperCase())) {
                                 numCol = ind % 12; // 12 est le nombre de couleur dispo dans le calendrier
                             }
+                            if (location.includes(e.toUpperCase())) {
+                                numCol = ind % 12;
+                            }
                         }
                     });
-                    console.log(numCol);
                     const lines = description.split("\n").filter(Boolean);
                     const group = lines[0];
                     const teacher = lines[1];
-
 
                     return {
                         id: ind,
@@ -128,19 +128,21 @@ export class ScheduleController {
         return res;
     }
 
-    async compareWhithLesson(tab: LessonTypeCal[], startdate: string, enddate: string) {
-        const list: lesson[] = await this.lessonService.GetLessonByDate(new Date(startdate), new Date(enddate)) as lesson[];
-    
-        list.forEach((lesson) => {
-            tab.forEach(item => {
-                if (item.uid === lesson.ade_id) {
-                    item.comment = lesson.comment; 
-                }
-            });
-        });
-        return tab
-    }
+    // async compareWhithLesson(tab: LessonTypeCal[], startdate: string, enddate: string) {
+    //     const list: lesson[] = (await this.lessonService.GetLessonByDate(
+    //         new Date(startdate),
+    //         new Date(enddate)
+    //     )) as lesson[];
 
+    //     list.forEach((lesson) => {
+    //         tab.forEach((item) => {
+    //             if (item.uid === lesson.ade_id) {
+    //                 item.comment = lesson.comment;
+    //             }
+    //         });
+    //     });
+    //     return tab;
+    // }
 
     // async compareWithModification(tab: LessonTypeCal[], startdate: string, enddate: string, resourceCode: number) {
     //     const startDate = new Date(startdate);
@@ -149,16 +151,16 @@ export class ScheduleController {
     //     const res: LessonTypeCal[] = tab
     //     tickets.forEach(ticket => {
     //         const lessonsToCompare = [ticket.old_lesson, ticket.new_lesson];
-    
+
     //         lessonsToCompare.forEach(lesson => {
-    //             if (!lesson) return; 
-    
+    //             if (!lesson) return;
+
     //             tab.forEach(event => {
     //                 const sameSchedule = new Date(event.start) === lesson.start_date && new Date(event.end) === lesson.end_date;
     //                 const sameGroup = lesson.Lesson_group?.some(lg => lg.group.group_name === event.group);
     //                 const sameTeacher = lesson.teacher && `${lesson.teacher.first_name} ${lesson.teacher.last_name}` === event.teacher;
     //                 const sameUid = event.uid === lesson.ade_id && lesson.ade_id != null;
-    
+
     //                 if (sameSchedule && ((sameGroup && sameTeacher ) || sameUid)) {
     //                     switch(ticket.type){
     //                         case 'Deleted':
@@ -170,8 +172,7 @@ export class ScheduleController {
     //                             break;
     //                         case 'Change':
     //                             break;
-                            
-                            
+
     //                     }
     //                 }
 
@@ -182,7 +183,7 @@ export class ScheduleController {
 
     // private process(tab: LessonTypeCal[], tickets: any[]): LessonTypeCal[] {
     //     let result: LessonTypeCal[] = [...tab];
-    
+
     //     for (const ticket of tickets) {
     //         switch (ticket.type) {
     //             case 'Deleted':
@@ -190,25 +191,25 @@ export class ScheduleController {
     //                     result = result.filter(item => !this.compared(item, ticket.old_lesson!));
     //                 }
     //                 break;
-    
+
     //             case 'Update':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     result = result.map(item => this.compared(item, ticket.old_lesson!) ? { ...item, /* Mettez à jour les propriétés ici */ } : item);
     //                 }
     //                 break;
-    
+
     //             case 'Create':
     //                 if (ticket.new_lesson) {
     //                     // Ajoutez la nouvelle lesson à la liste result
     //                     result.push({ /* Créez un nouveau LessonTypeCal à partir de ticket.new_lesson */ });
     //                 }
     //                 break;
-    
+
     //             case 'Move':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     const oldIndex = result.findIndex(item => this.compared(item, ticket.old_lesson!));
     //                     const newIndex = result.findIndex(item => this.compared(item, ticket.new_lesson!));
-    
+
     //                     if (oldIndex !== -1 && newIndex !== -1) {
     //                         // Supprimez l'ancienne lesson et ajoutez la nouvelle
     //                         result.splice(oldIndex, 1);
@@ -222,12 +223,12 @@ export class ScheduleController {
     //                     }
     //                 }
     //                 break;
-    
+
     //             case 'Reverse':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     const oldIndex = result.findIndex(item => this.compared(item, ticket.old_lesson!));
     //                     const newIndex = result.findIndex(item => this.compared(item, ticket.new_lesson!));
-    
+
     //                     if (oldIndex !== -1 && newIndex !== -1) {
     //                         // Inversez les deux lessons
     //                         [result[oldIndex], result[newIndex]] = [result[newIndex], result[oldIndex]];
@@ -240,15 +241,14 @@ export class ScheduleController {
     //                     }
     //                 }
     //                 break;
-    
+
     //             default:
     //                 break;
     //         }
     //     }
-    
+
     //     return result;
     // }
-    
 
     // private compared(lessonADE :LessonTypeCal, lesson: any): boolean{
     //     const sameSchedule = new Date(lessonADE.start) === lesson.start_date && new Date(lessonADE.end) === lesson.end_date;
@@ -258,12 +258,7 @@ export class ScheduleController {
     //     return (sameSchedule && ((sameGroup && sameTeacher ) || sameUid));
     // }
 
-
     // private CreateLessonFromticket(ticket : any): LessonTypeCal{
     //     const lesson: LessonTypeCal = new LessonTypeCal
     // }
-    
-
-
-
 }
