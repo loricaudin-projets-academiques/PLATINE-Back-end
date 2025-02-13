@@ -13,7 +13,20 @@ export class AbsenceService {
                         class: true
                     }
                 },
-                justifications: true
+                justifications: true,
+                user: {
+                    include: {
+                        group: {
+                            include: {
+                                class: {
+                                    include: {
+                                        semester:true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         })
     }
@@ -22,6 +35,24 @@ export class AbsenceService {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.absence.findUnique({
             where: { id_absence: id },
+        })
+    }
+
+    async findByUserId(id: string): Promise<Absence[]> {
+        if (!checkStringNotEmpty(id)) return null
+        return await prisma.absence.findMany({
+            where: {
+                user_id: id
+            },
+            include: {
+                lesson: {
+                    include: {
+                        module: true,
+                        class: true
+                    }
+                },
+                justifications: true,
+            }
         })
     }
 
@@ -82,6 +113,7 @@ export class AbsenceService {
 
     async updateJustificatif(id_justification: string, data: Partial<Justification>){
         try {
+            console.log(data);
             await prisma.justification.update({
                 where: { id_justification: id_justification },
                 data: {

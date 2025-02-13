@@ -94,7 +94,7 @@ const evaluationController = new EvaluationController(evaluationService)
 const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
 const rgpdController = new RgpdController(rgpdService,authService);
-const absenceController = new AbsenceController(absenceService,lessonAbsService, authService);
+const absenceController = new AbsenceController(absenceService,lessonAbsService, authService, userService);
 
 router.use("/edt", edtRouteur)
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController));

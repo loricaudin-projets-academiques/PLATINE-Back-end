@@ -3,9 +3,10 @@ import { Request, Response } from "express";
 import absenceService, { AbsenceService } from "@/api/services/abs/absence.service";
 import { AuthService } from "@/api/services/auth/auth.service";
 import { LessonAbsService } from "@/api/services/abs/lesson.services";
+import { UserService } from "@/api/services/user/user.services";
 
 export class AbsenceController {
-    constructor(private absenceService: AbsenceService, private lessonService: LessonAbsService, private authService: AuthService) { }
+    constructor(private absenceService: AbsenceService, private lessonService: LessonAbsService, private authService: AuthService, private userService: UserService) { }
 
     getAll = async (req: Request, res: Response) => {
         const allAbsences = await this.absenceService.findAll()
@@ -13,8 +14,9 @@ export class AbsenceController {
     }
 
     getById = async (req: Request, res: Response) => {
-        const { id } = req.params
-        const absenceFound = await this.absenceService.findById(id)
+        let id_user = req.params.id;
+        console.log(id_user);
+        const absenceFound = await this.absenceService.findByUserId(id_user)
         if (!absenceFound) {
             res.status(404).json({ error: "Absence not found !" })
             return
@@ -26,12 +28,19 @@ export class AbsenceController {
         try {
             const id_lesson = req.body.id_lesson;
             const reason = req.body.reason;
-            const user = await this.authService.fetchCurrentUser(req);
+            let id_user;
+            if(req.params){
+                id_user = req.params.id;
+            } else {
+                const user = await this.authService.fetchCurrentUser(req);
+                id_user = user.id_user
+            }
+            console.log(id_user);
             const newAbsence: Prisma.AbsenceUncheckedCreateInput = {
                 reason: reason,
                 lesson_id: id_lesson,
-                user_id: user.id_user,
-                created_by_user_id: user.id_user
+                user_id: id_user,
+                created_by_user_id: id_user
             };
             const result = await this.absenceService.create(newAbsence);
             if (!result) {
@@ -67,6 +76,19 @@ export class AbsenceController {
     getLesson = async (req: Request, res: Response) => {
         try {
             const user = await this.authService.fetchCurrentUser(req);
+            const start_date = req.query.start_date as string;
+            const end_date = req.query.end_date as string;
+            const lessons = await this.lessonService.findByClassAndDate(user.id_group, new Date(start_date), new Date(end_date))
+            res.status(200).json(lessons)
+        } catch (error) {
+            res.status(500).json({ error: (error as Error).message });
+        }
+    }
+
+    getLessonAdmin = async (req: Request, res: Response) => {
+        try {
+            const {id_user} = req.params;
+            const user = await this.userService.GetUser(id_user);
             const start_date = req.query.start_date as string;
             const end_date = req.query.end_date as string;
             const lessons = await this.lessonService.findByClassAndDate(user.id_group, new Date(start_date), new Date(end_date))
@@ -131,7 +153,7 @@ export class AbsenceController {
     updateJustificatif = async (req: Request, res: Response) => {
         try {
             const { id_justification, status } = req.body;
-            const result = await this.absenceService.updateJustificatif(id_justification, status);
+            const result = await this.absenceService.updateJustificatif(id_justification, {is_justified: status});
             res.status(200).json('Modification de la justification');
         }
         catch (error) {
