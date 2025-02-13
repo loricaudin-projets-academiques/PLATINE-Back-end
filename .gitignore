@@ -2,9 +2,7 @@ node_modules/
 coverage/
 package-lock.json
 
-
 # Build directory
-.build_output/
 .build/
 
 # Env
@@ -14,4 +12,6 @@ package-lock.json
 # Intellij
 .idea
 
-prisma/generated/
+prisma/generated/*
+prisma/migrations/migration_lock.toml
+prisma/migrations/migration_lock.toml
