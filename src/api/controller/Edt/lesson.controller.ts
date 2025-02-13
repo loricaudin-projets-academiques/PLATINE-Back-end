@@ -30,8 +30,6 @@ export class LessonController {
             const { firstValue, lastValue } = this.splitText(newLesson.group);
             const semester_number = this.semesterByGroup(newLesson.start, firstValue)
             const { firstValue: last_name, lastValue: first_name } = this.splitText(newLesson.teacher);
-            console.log(first_name)
-            console.log(last_name)
 
             const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
             if (lesson) {
@@ -67,9 +65,9 @@ export class LessonController {
 
             //module
             const module = await this.moduleService.GetByParam(info?.code!)
-            if (!module) {
-                res.status(400).json({ error: 'EDT-L-G-005', message: "module not found" });
-                return
+            let module_uid: string | null = null
+            if (module) {
+               module_uid = module.id_module
             }
 
             const lessonParam: Prisma.LessonUncheckedCreateInput = {
@@ -80,7 +78,7 @@ export class LessonController {
                 created_by_user_id: user_id,
                 type: info?.type as LessonType,
                 ade_id: newLesson.uid,
-                module_id: module?.id_module!,
+                module_id: module_uid,
                 comment: newLesson.comment
             }
             const nlesson = await this.lessonService.Create(lessonParam)

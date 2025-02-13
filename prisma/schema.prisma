@@ -244,7 +244,7 @@ model Lesson {
   comment String?
   ade_id String?
 
-  module_id  String
+  module_id  String?
   type       LessonType
 
   created_date       DateTime @default(now())
@@ -256,7 +256,7 @@ model Lesson {
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User?   @relation(fields: [teacher_id], references: [id_user])
-  module  Module @relation(fields: [module_id], references: [id_module])
+  module  Module? @relation(fields: [module_id], references: [id_module])
   room Room? @relation(fields: [room_id], references: [id_room])
 
   old_lesson_requests             Request[]             @relation("OldLesson")
