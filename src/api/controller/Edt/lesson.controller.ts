@@ -5,7 +5,7 @@ import { RoomService } from "@/api/services/edt/room.service";
 import { SemesterService } from "@/api/services/edt/semester.service";
 import { EnumService } from "@/api/services/enum.service";
 import { UserService } from "@/api/services/user/user.service";
-import { LessonEdtUnivType } from "@/types/edt/lesson.types";
+import { LessonEdtUnivType, LessonTypeCal } from "@/types/edt/lesson.types";
 import { LessonType, Prisma } from "@prisma/client";
 import { Request, Response } from 'express';
 import { title } from "process";
@@ -23,14 +23,18 @@ export class LessonController {
 
     GestFromEDT = async (req: Request, res: Response) => {
         try {
-            const newLesson = req.body as LessonEdtUnivType;
+            // const user_id = req.user?.id_user;
+            const user_id ='add193f7-c37f-47b6-8bdf-b76f48a41143'
+            const newLesson = req.body as LessonTypeCal;
             const info = this.extractInfo(newLesson.title)
-            const { firstValue, lastValue } = this.splitText(newLesson.group_name);
+            const { firstValue, lastValue } = this.splitText(newLesson.group);
             const semester_number = this.semesterByGroup(newLesson.start, firstValue)
-            const { firstValue: first_name, lastValue: last_name } = this.splitText(newLesson.teacher_name);
+            const { firstValue: last_name, lastValue: first_name } = this.splitText(newLesson.teacher);
+            console.log(first_name)
+            console.log(last_name)
 
             const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
-            if(lesson){
+            if (lesson) {
                 const nles = await this.lessonService.updateCom(lesson.id_lesson!, newLesson.comment)
                 res.status(200).json(nles);
                 return
@@ -41,61 +45,79 @@ export class LessonController {
                 return
             }
 
-            const group = await this.groupService.getByResourceCode(newLesson.resource_code);
-            if(!group){
-                res.status(400).json({ error: 'EDT-L-G-002', message: "group not found" });
-                return
-            }
+            // const group = await this.groupService.getByResourceCode(newLesson.);
+            // if(!group){
+            //     res.status(400).json({ error: 'EDT-L-G-002', message: "group not found" });
+            //     return
+            // }
 
             //teacher
             const teacher = await this.userService.GetUserByName(first_name, last_name)
-            if (!teacher) {
-                res.status(400).json({ error: 'EDT-L-G-003', message: "Teacher not found" });
-                return
+            let teacher_uid: string | null = null
+            if(teacher){
+                teacher_uid = teacher.id_user;
             }
 
             //room
-            const room = (await this.roomService.GetByName(newLesson.location)).id_room as string | null
-            if(!room){
-                res.status(400).json({ error: 'EDT-L-G-003', message: "Room not found" })
+            const room = (await this.roomService.GetByName(newLesson.location))
+            let room_uid: string | null = null
+            if(room){
+                room_uid = room.id_room;
             }
 
-
-            //lesson
-            // const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
-            // if (lesson) {
-            //     res.status(200).json(lesson)
-            // }
-            else {
-                //module
-                const module = await this.moduleService.GetByParam(info?.code!)
-                if (!module) {
-                    res.status(400).json({ error: 'EDT-L-G-005', message: "module not found" });
-                    return
-                }
-
-                const lessonParam: Prisma.LessonUncheckedCreateInput = {
-                    room_id: room,
-                    start_date: newLesson.start,
-                    end_date: newLesson.end,
-                    teacher_id: teacher.id_user,
-                    created_by_user_id: newLesson.user_id,
-                    type: info?.type as LessonType,
-                    ade_id: newLesson.uid,
-                    module_id: module?.id_module!
-                }
-                const lesson = await this.lessonService.Create(lessonParam)
-
-                if (!lesson) {
-                    res.status(400).json({ error: 'EDT-L-G-006', message: "Error during creating lesson" });
-                    return
-                }
-                res.status(200).json(lesson)
+            //module
+            const module = await this.moduleService.GetByParam(info?.code!)
+            if (!module) {
+                res.status(400).json({ error: 'EDT-L-G-005', message: "module not found" });
+                return
             }
+
+            const lessonParam: Prisma.LessonUncheckedCreateInput = {
+                room_id: room_uid,
+                start_date: new Date(newLesson.start),
+                end_date: new Date(newLesson.end),
+                teacher_id: teacher_uid,
+                created_by_user_id: user_id,
+                type: info?.type as LessonType,
+                ade_id: newLesson.uid,
+                module_id: module?.id_module!,
+                comment: newLesson.comment
+            }
+            const nlesson = await this.lessonService.Create(lessonParam)
+
+            if (!nlesson) {
+                res.status(400).json({ error: 'EDT-L-G-006', message: "Error during creating lesson" });
+                return
+            }
+            res.status(200).json(nlesson)
+
         }
         catch (error) {
             console.log(error)
             res.status(500).json({ error: 'EDT-L-G-007', message: "Internal server error" });
+        }
+    }
+
+    GetComment = async (req: Request, res: Response) => {
+        try {
+            const uid = req.query.uid as string
+            if (uid && uid != '') {
+                const lesson = await this.lessonService.GetByAdeId(uid) as Prisma.LessonUncheckedCreateInput
+                if (lesson) {
+                    res.status(200).json(lesson.comment);
+                }
+                else {
+                    res.status(200).json(null)
+                }
+            }
+            else {
+                res.status(400).json({ error: 'EDT-L-GC-002', message: "uid null" })
+            }
+
+        }
+        catch (error) {
+            console.error(error)
+            res.status(500).json({ error: 'EDT-L-GC-001', message: "Internal server error" });
         }
     }
 
