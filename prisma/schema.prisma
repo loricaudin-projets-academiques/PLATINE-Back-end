@@ -839,6 +839,7 @@ model Job {
   company_id   String
   job_offer_id String
   tutor_id     String?
+  description  String
   start_date   DateTime
   end_date     DateTime
 

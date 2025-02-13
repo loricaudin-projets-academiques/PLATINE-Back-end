@@ -45,8 +45,9 @@ export const JobSchema = z.object({
     id_job: z.string().optional(),
     user_id: z.string().nonempty("User ID is required"),
     company_id: z.string().optional(),
+    description: z.string(),
     job_offer_id: z.string().optional(),
-    tutor_id: z.string().nonempty("Tutor ID is required"),
+    tutor_id: z.string().nonempty("Tutor ID is required").optional(),
     start_date: z
         .string()
         .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
