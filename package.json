@@ -14,7 +14,7 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "prisma:seed": "npx tsx ./scripts/seed.ts",
-        "prisma:seedRess": "npx tsx ./scripts/seedProfesseurRessources.ts",
+        "prisma:clear": "npx tsx ./scripts/clear.ts",
         "prisma:generate": "prisma generate && prisma generate --schema=./prisma/schema-keys.prisma",
         "build:full": "prisma db push && npm run db:migrate && npm run build",
         "prisma:migrate": "prisma migrate deploy && prisma migrate deploy --schema=./prisma/schema-keys.prisma",
@@ -26,6 +26,7 @@
         "ext": "js,json,hbs,html,ts"
     },
     "devDependencies": {
+        "@types/adm-zip": "^0.5.7",
         "@types/bcrypt": "^5.0.2",
         "@types/cookie-parser": "^1.4.8",
         "@types/cors": "^2.8.17",
@@ -33,6 +34,7 @@
         "@types/jest": "^29.5.13",
         "@types/jsonwebtoken": "^9.0.7",
         "@types/node": "^22.7.4",
+        "@types/pdfmake": "^0.2.11",
         "@types/supertest": "^6.0.2",
         "autoprefixer": "^10.4.20",
         "axios": "^1.7.9",
@@ -56,6 +58,7 @@
     },
     "dependencies": {
         "@prisma/client": "^5.20.0",
+        "adm-zip": "^0.5.16",
         "bcrypt": "^5.1.1",
         "bcryptjs": "^2.4.3",
         "cookie-parser": "^1.4.7",
@@ -65,10 +68,12 @@
         "jsonwebtoken": "^9.0.2",
         "mongoose": "^8.9.0",
         "node-mailer": "^0.1.1",
+        "pdfmake": "^0.2.18",
         "nodemailer": "^6.10.0",
         "prisma": "^5.22.0",
         "ts-jest": "^29.2.5",
-        "uuid": "^11.0.5",
+        "uuid": "^11.0.3",
+        "xlsx": "^0.18.5",
         "zod": "^3.24.1"
     },
     "_moduleAliases": {

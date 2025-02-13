@@ -1,5 +1,6 @@
-import { Request, Response } from 'express';
 import { EvaluationService } from '@/api/services/grade/evaluation.service';
+import { evaludationCreateSchema } from '@/types/grade/evaluationCreate.shema';
+import { Request, Response } from 'express';
 
 export class EvaluationController {
     constructor(private evaluationService: EvaluationService) {}
@@ -33,9 +34,13 @@ export class EvaluationController {
     }
 
     create = async (req: Request, res: Response) => {
-        const evaluationData = req.body;
+        const evaluationData: evaludationCreateSchema = req.body;
+
 
         try {
+            if(!evaluationData.evaluation_date || !evaluationData?.moduleId.trim() || !evaluationData?.newEvaluationName.trim() ){
+                res.status(400).json({error: "Missing on /more Evaluation info  : moduleId, evaluation_date, newEvaluationName "});
+            }
             const newEvaluation = await this.evaluationService.create(evaluationData);
             res.status(200).json(newEvaluation);
         } catch (error) {
@@ -49,6 +54,19 @@ export class EvaluationController {
 
         try {
             const updatedEvaluation = await this.evaluationService.updateEvaluationIsGraded(id, isGraded);
+            res.status(200).json(updatedEvaluation);
+        } catch (error) {
+            res.status(500).json({ error: 'Failed to update evaluation' });
+        }
+    }
+
+    updateGradeDeadline = async (req: Request, res: Response) => {
+        const { id } = req.params;
+        const { newGradeDeadlineChange } = req.body;
+        
+
+        try {
+            const updatedEvaluation = await this.evaluationService.updateEvaluationGradeDeadline(id, newGradeDeadlineChange);
             res.status(200).json(updatedEvaluation);
         } catch (error) {
             res.status(500).json({ error: 'Failed to update evaluation' });

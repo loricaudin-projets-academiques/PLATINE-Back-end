@@ -1,6 +1,7 @@
 import express from "express";
 import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
+import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
@@ -33,11 +34,12 @@ import { RoleService } from "../services/user/role.service";
 
 import { DefenseSchedulerService } from "../services/stag-alternance/defense-scheduler.service";
 import {ExtensionService} from '@/api/services/grade/extension.service';
-import {ExtensionController} from '@/controller/grade/extensionController';
+import {ExtensionController} from '@/controller/grade/extension.controller';
 
 import {RgpdController} from '@/controller/rgpd/rgpd.controller';
 import {createRgpdRouter} from '@/routes/rgpd/index';
 import {UserDataService} from '@/api/services/rgpd/userdata.service';
+import { StudyReportController } from "@/controller/grade/studyReportController";
 
 const router = express.Router();
 
@@ -81,12 +83,13 @@ const moduleController = new ModuleController(moduleService)
 const evaluationController = new EvaluationController(evaluationService)
 const roleController = new RoleController(roleService)
 const extensionController = new ExtensionController(extensionService);
+const studyReportController = new StudyReportController();
 const rgpdController = new RgpdController(rgpdService,authService);
 
 router.use("/ress",ress)
 
 router.use("/auth", createAuthRouter(authController));
-router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController));
+router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("ress",ress)

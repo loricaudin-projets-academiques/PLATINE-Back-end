@@ -9,10 +9,10 @@ import { UserDefenseService } from "@/api/services/stag-alternance/userDefense.s
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import prisma from "@/libs/prisma";
 import logger from "@/utils/logger";
-import { Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
+import { Company, Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
-import defenseRangeService from "@/api/services/stag-alternance/defenseRange.service";
+import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
 import { RoleService } from "@/api/services/user/role.service";
 import { connect } from "http2";
 import { AuthService } from "@/api/services/auth/auth.service";
@@ -28,7 +28,7 @@ async function seed() {
     const tutorService = new TutorService();
     const jobService = new JobService();
     const candidateInfoService = new CandidateInfoService();
-    const defenseService = new DefenseService(defenseRangeService);
+    const defenseService = new DefenseService(new DefenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
     const roleService=new RoleService();
@@ -68,46 +68,16 @@ async function seed() {
             where: { identifier: "admin.user" }
         });
 
+        if(!adminUser){
+            throw new Error("Failed to create admin user")
+        }
+        
         // Create semester
         logger.info("Creating semester...");
         const semester = await prisma.semester.create({
             data: {
                 semester_number: "S1",
                 academic_year: 2024,
-                created_by: {
-                    connect: { id_user: adminUser.id_user }
-                },
-                updated_by: {
-                    connect: { id_user: adminUser.id_user }
-                }
-            }
-        });
-
-        // Create class
-        logger.info("Creating class...");
-        const defaultClass = await prisma.class.create({
-            data: {
-                class_name: "Default Class",
-                semester: {
-                    connect: { id_semester: semester.id_semester }
-                },
-                created_by: {
-                    connect: { id_user: adminUser.id_user }
-                },
-                updated_by: {
-                    connect: { id_user: adminUser.id_user }
-                }
-            }
-        });
-
-        // Create class
-        logger.info("Creating class...");
-        const defaultClass = await prisma.class.create({
-            data: {
-                class_name: "Default Class",
-                semester: {
-                    connect: { id_semester: semester.id_semester }
-                },
                 created_by: {
                     connect: { id_user: adminUser.id_user }
                 },
@@ -134,8 +104,9 @@ async function seed() {
         //     }
         // });
 
-        // Create Group
-        await prisma.group.create({
+        // Create group
+        logger.info("Creating group...");
+        const defaultGroup = await prisma.group.create({
             data: {
                 group_name: "Default Group",
                 semester: { 
@@ -190,6 +161,8 @@ async function seed() {
             where: { identifier: "regular.user" }
         });
 
+        if(!regularUser) throw new Error("No regular user")
+
         // Create student user
         logger.info("Creating student user...");
         // const studentUser = await prisma.user.create({
@@ -227,18 +200,17 @@ async function seed() {
         const studentUser = await prisma.user.findFirst({
             where: { identifier: "student.user" }
         });
+        if(!studentUser) throw new Error("No student user")
 
         // Create a company
         logger.info("Creating company...");
-        const companyData = {
+        const companyData: Prisma.CompanyUncheckedCreateInput = {
             company_admin_id: adminUser.id_user,
             name: "Tech Solutions Inc.",
             naf_code: "6201Z",
             address: "123 Tech Street",
-            email: "contact@techsolutions.com",
-            phone: "0123456789",
             created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
+            updated_by_user_id: adminUser.id_user,
         };
         await companyService.create(companyData);
 
@@ -247,62 +219,18 @@ async function seed() {
         });
         if (!company) throw new Error("Company not found");
 
-        // Create a job offer
-        logger.info("Creating job offer...");
-        const jobOfferData = {
+        const contact: Prisma.ContactUncheckedCreateInput = {
             company_id: company.id_company,
-            name: "Full Stack Developer Intern",
-            description: "Looking for a passionate developer intern",
-            address: "123 Tech Street",
-            status: status.pending,
-            type: Offer_type.internship,
-            start_date: new Date("2024-09-01"),
-            end_date: new Date("2025-08-31"),
-            tags: ["javascript", "react", "node"],
-            created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
-        };
-        await jobOfferService.create(jobOfferData);
-
-        const jobOffer = await prisma.job_offer.findFirst({
-            where: { company_id: company.id_company }
-        });
-        if (!jobOffer) throw new Error("Job offer not found");
-
-        // Create a tutor
-        logger.info("Creating tutor...");
-        const tutorData = {
-            user_id: regularUser.id_user,
-            location_preferences: ["Paris", "Lyon"],
-            max_students_preference: 3,
-            created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
-        };
-        await tutorService.create(tutorData);
-
-        const tutor = await prisma.tutor.findFirst({
-            where: { user_id: regularUser.id_user }
-        });
-        if (!tutor) throw new Error("Tutor not found");
-
-        // Create a job
-        logger.info("Creating job...");
-        const jobData = {
-            user_id: studentUser.id_user,
-            company_id: company.id_company,
-            job_offer_id: jobOffer.id_job_offer,
-            tutor_id: tutor.id_tutor,
-            start_date: new Date("2024-09-01"),
-            end_date: new Date("2025-08-31"),
-            created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
-        };
-        await companyService.create(companyData);
-
-        const company = await prisma.company.findFirst({
-            where: { company_admin_id: adminUser.id_user }
-        });
-        if (!company) throw new Error("Company not found");
+            name: "Mec cool",
+            email: "contact@contact.com",
+            phone: "0690909090",
+            status: "CTO"
+        }
+        
+        const contactCreated = await prisma.contact.create({
+            data: contact
+        })
+        if(!contactCreated) throw new Error("Contact not found")
 
         // Create a job offer
         logger.info("Creating job offer...");
@@ -326,6 +254,7 @@ async function seed() {
             where: { company_id: company.id_company }
         });
         if (!jobOffer) throw new Error("Job offer not found");
+
 
         // Create a tutor
         logger.info("Creating tutor...");
@@ -530,14 +459,13 @@ async function seed() {
             }
         });
         // Create summary
-        // logger.info("Creating access...");
-        // const accessData = {
-        //     access_name: "edtAdmin",
-        //     description:"tu tournes",
-        //     created_by_user_id:adminUser.id_user,
-        //     updated_by_user_id:adminUser.id_user
-        // };
-        // await accessService.create(accessData);
+        logger.info("Creating access...");
+        const accessData = {
+            access_name: "edtAdmin",
+            description:"tu tournes",
+            created_by_user_id:adminUser.id_user,
+            updated_by_user_id:adminUser.id_user
+        };
 
         logger.success("Seed completed successfully!");
     } catch (error) {
