@@ -1,9 +1,13 @@
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
-import { Prisma, Defense, User_defense, Defense_user_type } from "@prisma/client"
+import { Prisma, Defense, User_defense, Defense_user_type, Defense_Range } from "@prisma/client"
 import logger from "@/utils/logger"
+import { DefenseRangeService } from "./defenseRange.service"
 
 export class DefenseService {
+    constructor(private defenseRangeService: DefenseRangeService) { }
+
+
     async findById(id: string): Promise<Defense | null> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.defense.findUnique({
@@ -19,14 +23,72 @@ export class DefenseService {
         })
     }
 
-    async create(defense: Prisma.DefenseUncheckedCreateInput): Promise<boolean> {
+    async create(defenseData: Prisma.DefenseUncheckedCreateInput): Promise<boolean> {
         try {
-            await prisma.defense.create({ data: defense })
-            logger.info('Defense created successfully')
-            return true
+            // Log des données entrantes
+            logger.info('Creating defense with data:', defenseData);
+
+            // Vérifier l'existence du job
+            const job = await prisma.job.findUnique({
+                where: { id_job: defenseData.job_id }
+            });
+
+            if (!job) {
+                logger.error('Job not found');
+                return false;
+            }
+            logger.info('Job found:', job);
+
+            // Vérifier l'existence du defense range avec plus de détails
+            const defenseRange = await prisma.defense_Range.findFirst({
+                where: {
+                    job_id: defenseData.job_id
+                }
+            });
+
+            if (!defenseRange) {
+                logger.error('Defense range not found for job:', defenseData.job_id);
+                return false;
+            }
+            logger.info('Defense range found:', defenseRange);
+
+            // Vérifier les relations users
+            const [tutor, candidate] = await Promise.all([
+                prisma.user.findUnique({ where: { id_user: defenseData.tutor_id } }),
+                prisma.user.findUnique({ where: { id_user: defenseData.candid_id } })
+            ]);
+
+            if (!tutor || !candidate) {
+                logger.error('Tutor or candidate not found');
+                return false;
+            }
+
+            // Créer l'objet defense avec les champs optionnels gérés correctement
+            const defenseToCreate = {
+                ...defenseData,
+                created_by_user_id: defenseData.created_by_user_id || null,
+                updated_by_user_id: defenseData.updated_by_user_id || null
+            };
+
+            // Créer la défense
+            const defense = await prisma.defense.create({
+                data: defenseToCreate
+            });
+
+            logger.info('Defense created successfully:', defense);
+            return true;
+
         } catch (error) {
-            logger.error('Failed to create defense', { error })
-            return false
+            // Log détaillé de l'erreur
+            logger.error('Failed to create defense:', {
+                error: error instanceof Error ? {
+                    message: error.message,
+                    stack: error.stack,
+                    name: error.name
+                } : error,
+                data: defenseData
+            });
+            return false;
         }
     }
 
@@ -127,5 +189,3 @@ export class DefenseService {
         }
     }
 }
-
-export default new DefenseService()

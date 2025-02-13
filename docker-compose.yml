@@ -9,11 +9,16 @@ services:
         command: npm run dev
         environment:
             DATABASE_URL: "postgresql://postgres:root@db:5432/platine_db"
-            DATABASE_KEYS_URL: "postgresql://postgres:root@db_keys:5432/serena_keys_db"
+            DATABASE_KEYS_URL: "postgresql://postgres:root@db_keys:5432/platine_key_db"
             PLATINE_API_KEY: "zapagnan"
             CURRENT_MODE: "development"
         networks:
             - platine-network
+        depends_on:
+            db:
+                condition: service_healthy
+            db_keys:
+                condition: service_healthy
         develop:
             watch:
                 - action: sync
@@ -39,6 +44,11 @@ services:
             - "5432:5432"
         networks:
             - platine-network
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
     
     db_keys:
         image: postgres:13
@@ -52,6 +62,11 @@ services:
             - "5433:5432"
         networks:
             - platine-network
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
 
 volumes:
   postgres_data:

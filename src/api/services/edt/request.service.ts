@@ -51,9 +51,13 @@ export class RequestService {
                             start_date: true,
                             end_date: true,
                             room: true,
-                            class:{
-                                select:{
-                                    class_name: true
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
+                                            group_name: true
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -64,9 +68,13 @@ export class RequestService {
                             start_date: true,
                             end_date: true,
                             room: true,
-                            class:{
-                                select:{
-                                    class_name: true
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
+                                            group_name: true
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -82,7 +90,7 @@ export class RequestService {
                 return requests
             }
             else{
-                // throw new error();
+                throw error();
             }
         }
         catch (error){
@@ -130,7 +138,7 @@ export class RequestService {
                 return res;
             }
             else{
-                // throw new error();
+                throw error();
             }
         }
         catch(error){
