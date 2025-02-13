@@ -76,7 +76,7 @@ export class AuthService {
         });
     }
 
-    async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
+    async Login(identifierOrEmail: string, password:string, req: Request, res: Response): Promise<{
         accessToken: string;
         refreshToken: string;
     }> {
@@ -129,6 +129,7 @@ export class AuthService {
             maxAge: 24 * 60 * 60 * 1000,
         })
 
+        req.user = user;
 
         return {
             accessToken,
