@@ -8,7 +8,7 @@ import { JobService } from "../services/stag-alternance/job.service";
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
 import mail from "./mail/index"
-
+import edtRouteur from "@/routes/edt/route"
 import { UserController } from "@/controller/user/user.controller";
 
 import { AuthService } from "@/api/services/auth/auth.service";
@@ -47,7 +47,7 @@ router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
-    //authorizationMiddleware(req, res, next);
+    // authorizationMiddleware(req, res, next);
     next();
 });
 
@@ -93,6 +93,7 @@ router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
+router.use("/edt", edtRouteur)
 router.use("ress",ress)
 router.use("/mail",mail)
 
