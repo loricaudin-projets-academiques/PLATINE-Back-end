@@ -1,8 +1,10 @@
 import express from "express";
 import ress from "./ress/index"
+import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
-import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
+import { JobController } from "../controller/stage-alternance/job.controller";
+import { JobService } from "../services/stag-alternance/job.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
@@ -49,14 +51,36 @@ router.use((req, res, next) => {
     }
     authorizationMiddleware(req, res, next);
 });
+router.use((req, res, next) => {
+    if (req.path === '/auth/login' ) {
+        return next();
+    }
+    authorizationMiddleware(req, res, next);
+});
 
 router.get("/", async (req, res) => {
+    res.status(200).json({ message: "Platine api works !" });
+})
     res.status(200).json({ message: "Platine api works !" });
 })
 
 //Service
 const jobOfferService = new JobOfferService()
 const companyService = new CompanyService()
+const authService = new AuthService()
+const userService = new UserService()
+const jobService = new JobService()
+const tutorService = new TutorService()
+const defenseRangeService = new DefenseRangeService()
+const defenseService = new DefenseService(defenseRangeService)
+const tutorDisponibilityService = new TutorDisponibilityService()
+const mentorDisponilityService = new MentorDisponibilityService()
+const moduleService = new ModuleService()
+const evaluationService = new EvaluationService()
+const roleService = new RoleService()
+const defenseSchedulerService = new DefenseSchedulerService(defenseService)
+const extensionService = new ExtensionService();
+const rgpdService = new UserDataService();
 const authService = new AuthService()
 const userService = new UserService()
 const jobService = new JobService()
@@ -97,4 +121,5 @@ router.use("ress",ress)
 router.use("/mail",mail)
 
 export default router;
+  
   
