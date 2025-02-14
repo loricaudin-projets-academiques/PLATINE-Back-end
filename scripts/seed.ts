@@ -521,6 +521,69 @@ async function seed() {
             }
         });
 
+        logger.info("Creating curriculum for BUT 1...");
+        const curriculumBUT1 = await prisma.curriculum.create({
+            data: {
+                title: 'BUT 1',
+                type: 'Formation initiale',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for BUT 2...");
+        const curriculumBUT2 = await prisma.curriculum.create({
+            data: {
+                title: 'BUT 2',
+                type: 'Formation initiale',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for BUT 2 DACS...");
+        const curriculumBUT2DACS = await prisma.curriculum.create({
+            data: {
+                title: 'BUT 2 DACS',
+                type: 'Alternance',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for BUT 3 AGED...");
+        const curriculumBUT3AGED = await prisma.curriculum.create({
+            data: {
+                title: 'BUT 3 AGED',
+                type: 'Alternance',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for BUT 3 DACS...");
+        const curriculumBUT3DACS = await prisma.curriculum.create({
+            data: {
+                title: 'BUT 3 DACS',
+                type: 'Alternance',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for Année spéciale...");
+        const curriculumAnneeSpeciale = await prisma.curriculum.create({
+            data: {
+                title: 'Année spéciale',
+                type: 'Formation initiale',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
+        logger.info("Creating curriculum for Licence professionnelle...");
+        const curriculumLicencePro = await prisma.curriculum.create({
+            data: {
+                title: 'Licence professionnelle',
+                type: 'Formation continue',
+                created_by_user_id: adminUser.id_user,
+            },
+        });
+
         // Create module
         logger.info("Creating module...");
         const module = await prisma.module.create({
