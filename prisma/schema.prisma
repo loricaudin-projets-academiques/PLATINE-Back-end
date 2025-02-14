@@ -621,7 +621,7 @@ model Notification {
 
 model Company {
   id_company       String  @id @default(uuid())
-  company_admin_id String
+  company_admin_id String?
   name             String
   naf_code         String
   address          String
@@ -632,7 +632,7 @@ model Company {
   created_by_user_id String
   updated_by_user_id String?
 
-  company_admin User        @relation(fields: [company_admin_id], references: [id_user])
+  company_admin User?        @relation(fields: [company_admin_id], references: [id_user])
   job_offers    Job_offer[]
   jobs          Job[]
   contacts      Contact[]
@@ -841,6 +841,7 @@ model Job {
   company_id   String
   job_offer_id String
   tutor_id     String?
+  description  String
   start_date   DateTime
   end_date     DateTime
 

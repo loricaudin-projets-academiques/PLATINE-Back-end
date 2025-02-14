@@ -371,7 +371,8 @@ async function seed() {
             start_date: new Date("2024-09-01"),
             end_date: new Date("2025-08-31"),
             created_by_user_id: adminUser.id_user,
-            updated_by_user_id: adminUser.id_user
+            updated_by_user_id: adminUser.id_user,
+            description: "Full Stack Developer Intern"
         };
         await jobService.createJob(jobData);
 

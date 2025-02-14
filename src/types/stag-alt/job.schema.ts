@@ -4,8 +4,12 @@ import { ContactSchema } from "./contact.schema";
 
 const OfferTypeEnum = z.enum(["internship", "alternation"]);
 
-// date ISO-8601 (YYYY-MM-DDTHH:mm:ss.sssZ)
-const isoDateRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
+// date ISO-8601 (YYYY-MM-DDTHH:mm:ss.sssZ) or date only (YYYY-MM-DD)
+const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z)?$/;
+const errorDateMessage = "Invalid date, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ) or date only (YYYY-MM-DD)";
+
+const parseToISO = (dateStr: string) => 
+  dateStr.match(/^\d{4}-\d{2}-\d{2}$/) ? `${dateStr}T00:00:00.000Z` : dateStr;
 
 const JobOfferCreateTagsInput = z.object({
     set: z.array(z.string()).optional(),
@@ -21,18 +25,20 @@ const JobUncheckedCreateNestedManyWithoutJobOfferInput = z.object({
 
 
 export const JobOfferSchema = z.object({
-    company_id: z.string(),
     name: z.string(),
     description: z.string(),
+    company_id: z.string().optional(),
     address: z.string(),
     status: z.string(),
     type: OfferTypeEnum,
     start_date: z
         .string()
-        .regex(isoDateRegex, "Invalid updated date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO),
     end_date: z
         .string()
-        .regex(isoDateRegex, "Invalid updated date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO),
     tags: z.union([JobOfferCreateTagsInput, z.array(z.string())]).optional(),
     created_by_user_id: z.string(),
     updated_by_user_id: z.union([z.string(), z.null()]).optional(),
@@ -45,22 +51,27 @@ export const JobOfferSchema = z.object({
 export const JobSchema = z.object({
     id_job: z.string().optional(),
     user_id: z.string().nonempty("User ID is required"),
-    company_id: z.string().nonempty("Company ID is required"),
+    company_id: z.string().optional(),
+    description: z.string(),
     job_offer_id: z.string().optional(),
-    tutor_id: z.string().nonempty("Tutor ID is required"),
+    tutor_id: z.string().nonempty("Tutor ID is required").optional(),
     start_date: z
         .string()
-        .regex(isoDateRegex, "Invalid start date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO),
     end_date: z
         .string()
-        .regex(isoDateRegex, "Invalid end date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)"),
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO),
     created_date: z
         .string()
-        .regex(isoDateRegex, "Invalid created date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO)
         .optional(),
     updated_date: z
         .string()
-        .regex(isoDateRegex, "Invalid updated date format, expected ISO-8601 format (YYYY-MM-DDTHH:mm:ss.sssZ)")
+        .regex(isoDateRegex, errorDateMessage)
+        .transform(parseToISO)
         .optional(),
     created_by_user_id: z.string().nonempty("Created By User ID is required"),
     updated_by_user_id: z.union([z.string(), z.null()]).optional(),
@@ -69,24 +80,22 @@ export const JobSchema = z.object({
 });
 
 
-export const JobOfferInputSchema = z.object({
+export const JobOfferInputSchema = z
+  .object({
     job_offer_id: z.string().optional(),
     job_offer: JobOfferSchema.optional(),
-}).refine(
-    (data) => !!data.job_offer_id !== !!data.job_offer,
-    {
-        message: "You must provide either 'job_offer_id' or 'job_offer', but not both.",
-        path: [],
-    }
-);
+  })
+  .refine((data) => (data.job_offer_id !== undefined) !== (data.job_offer !== undefined), {
+    message: "You must provide either 'job_offer_id' or 'job_offer', but not both or neither.",
+    path: [],
+  })
 
-export const CompanyInputSchema = z.object({
+export const CompanyInputSchema = z
+  .object({
     company_id: z.string().optional(),
     company: companyCreateSchema.optional(),
-}).refine(
-    (data) => !!data.company_id !== !!data.company,
-    {
-        message: "You must provide either 'company_id' or 'company', but not both.",
-        path: [],
-    }
-);
+  })
+  .refine((data) => (data.company_id !== undefined) !== (data.company !== undefined), {
+    message: "You must provide either 'company_id' or 'company', but not both or neither.",
+    path: [],
+  })

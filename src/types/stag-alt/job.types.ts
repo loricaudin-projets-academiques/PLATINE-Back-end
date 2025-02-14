@@ -2,7 +2,7 @@ import { Offer_type } from "@prisma/client"
 
 export interface CreateJobRequest {
     user_id: string
-    company_id: string
+    company_id?: string
     job_offer_id?: string
     tutor_id: string
     start_date: Date
@@ -20,7 +20,6 @@ export interface CreateJobRequest {
     }
     company?: {
         name: string
-        description?: string
         address?: string
         tags: []
         naf_code: string
