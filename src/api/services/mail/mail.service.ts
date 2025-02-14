@@ -1,5 +1,4 @@
-import Mailgun from "mailgun.js"
-import FormData from "form-data";
+import  nodemailer  from 'nodemailer';
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
 import { Prisma, Mail } from "@prisma/client"
@@ -29,40 +28,42 @@ export class MailService {
         try {
 
             const mail_sender = await prisma.user.findUnique({
-                where: {
+                where:{
                     id_user: mail.sender_id
                 }
             })
 
             const mail_receiver = await prisma.user.findUnique({
-                where: {
+                where:{
                     id_user: mail.receiver_id
                 }
             })
 
-            if (mail_receiver === null || mail_receiver.univ_email === null) {
+            if (mail_receiver === null || mail_receiver.univ_email === null ){
                 throw new Error("Id de l'expediteur invalide (introuvable en db)")
             }
-            if (mail_sender === null || mail_sender.univ_email == null) {
+            if (mail_sender === null || mail_sender.univ_email == null){
                 throw new Error("Id de celui qui recoit le mail invalide (introuvable en db)")
             }
             
-            console.log("prepretest")
-            const mailgun = new Mailgun(FormData);
-            console.log("pretest")
-            const mg = mailgun.client({ username: 'api', key:'key-c94c453105d964ee90c6b71db6576fc9-1654a412-9c1a652b'});
-            console.log("test")
-            await mg.messages.create('sandbox-123.mailgun.org', {
-                from: "Excited User <mailgun@sandbox33ca57fa61d94c119fc11da658f03ac0.mailgun.org>",
-                to: ["gheribij59@gmail.com"],
-                subject: "Hello",
-                text: "Testing some Mailgun awesomeness!",
-                html: "<h1>Testing some Mailgun awesomeness!</h1>"
-            })
-            .then(msg => console.log(msg)) // logs response data
-            .catch(err => console.log(err));
-
-            console.log("test2")
+            const transporter = nodemailer.createTransport({
+                host: 'smtp.mailersend.net', 
+                port: 587,
+                secure: false, 
+                auth: {
+                    user: 'MS_lkSfrY@trial-pr9084zqw9j4w63d.mlsender.net', 
+                    pass: 'UpcB0fBRECYBjdQM',          
+                },
+            });
+            const mailOptions = {
+                from: mail_sender.univ_email,       
+                to: mail_receiver.univ_email,       // Le destinataire
+                subject: mail.subject,      // Objet du mail
+                text: mail.message,         // Contenu textuel
+                // Ajout des pièces jointes (si elles existent)
+                // attachments:
+            };
+            await transporter.sendMail(mailOptions);
             await prisma.mail.create({ data: mail })
             return true
         } catch (error) {
