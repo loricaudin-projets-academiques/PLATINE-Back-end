@@ -1,6 +1,7 @@
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
 import { Prisma, Absence, Lesson } from "@prisma/client"
+import { group } from "console"
 
 export class LessonAbsService {
 
@@ -20,7 +21,7 @@ export class LessonAbsService {
         const groupData = await prisma.group.findUnique({
             where: { id_group: id_group },
         });
-
+        console.log(groupData);
         if (!groupData) return null
         return await prisma.lesson.findMany({
             where: {

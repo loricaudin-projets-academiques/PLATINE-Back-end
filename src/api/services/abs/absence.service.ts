@@ -38,11 +38,18 @@ export class AbsenceService {
         })
     }
 
-    async findByUserId(id: string): Promise<Absence[]> {
+    async findByUserId(id: string, semester_number:string): Promise<Absence[]> {
         if (!checkStringNotEmpty(id)) return null
         return await prisma.absence.findMany({
             where: {
-                user_id: id
+                user_id: id,
+                lesson: {
+                    class:{
+                        semester:{
+                            semester_number: semester_number
+                        }
+                    }
+                }
             },
             include: {
                 lesson: {

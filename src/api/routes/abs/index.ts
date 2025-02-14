@@ -7,7 +7,7 @@ export const createAbsenceRouter = (absenceController: AbsenceController) => {
     router.post("/add", absenceController.addAbsence)
     router.post("/add/:id", absenceController.addAbsence)
     router.get("/", absenceController.getAll)
-    router.get('/:id',absenceController.getById)
+    router.get('/:id/:semester',absenceController.getById)
     router.get('/remove/:id',absenceController.deleteAbsence)
     router.get('/date/lesson', absenceController.getLesson)
     router.get('/date/lesson/:id', absenceController.getLessonAdmin)

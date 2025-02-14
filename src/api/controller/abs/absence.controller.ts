@@ -15,8 +15,8 @@ export class AbsenceController {
 
     getById = async (req: Request, res: Response) => {
         let id_user = req.params.id;
-        console.log(id_user);
-        const absenceFound = await this.absenceService.findByUserId(id_user)
+        let semester_number = req.params.semester;
+        const absenceFound = await this.absenceService.findByUserId(id_user,semester_number)
         if (!absenceFound) {
             res.status(404).json({ error: "Absence not found !" })
             return
@@ -75,9 +75,12 @@ export class AbsenceController {
 
     getLesson = async (req: Request, res: Response) => {
         try {
+            console.log("au moins ça rentre");
             const user = await this.authService.fetchCurrentUser(req);
             const start_date = req.query.start_date as string;
             const end_date = req.query.end_date as string;
+            console.log(user.id_user);
+            console.log(start_date);
             const lessons = await this.lessonService.findByClassAndDate(user.id_group, new Date(start_date), new Date(end_date))
             res.status(200).json(lessons)
         } catch (error) {
@@ -87,10 +90,13 @@ export class AbsenceController {
 
     getLessonAdmin = async (req: Request, res: Response) => {
         try {
-            const {id_user} = req.params;
+            const id_user = req.params.id as string;
             const user = await this.userService.GetUser(id_user);
             const start_date = req.query.start_date as string;
             const end_date = req.query.end_date as string;
+            console.log(id_user);
+            console.log(start_date);
+            console.log(end_date);
             const lessons = await this.lessonService.findByClassAndDate(user.id_group, new Date(start_date), new Date(end_date))
             res.status(200).json(lessons)
         } catch (error) {
