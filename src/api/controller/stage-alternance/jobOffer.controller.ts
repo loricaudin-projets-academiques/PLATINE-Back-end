@@ -21,12 +21,9 @@ export class JobOfferController {
         const jobOfferFound = await this.jobOfferService.findById(id)
         if (!jobOfferFound) {
             res.status(404).json({ error: "Offer not found !" })
-            if (!jobOfferFound) {
-                res.status(404).json({ error: "Offer not found !" })
-                return
-            }
-            res.status(200).json(jobOfferFound)
+            return
         }
+        res.status(200).json(jobOfferFound)
     }
 
     addOffer = async (req: Request, res: Response) => {

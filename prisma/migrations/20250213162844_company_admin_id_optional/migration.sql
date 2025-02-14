@@ -38,6 +38,9 @@ ALTER TABLE "Application" DROP CONSTRAINT "Application_updated_by_user_id_fkey";
 ALTER TABLE "Candidate_info" DROP CONSTRAINT "Candidate_info_updated_by_user_id_fkey";
 
 -- DropForeignKey
+ALTER TABLE "Company" DROP CONSTRAINT "Company_company_admin_id_fkey";
+
+-- DropForeignKey
 ALTER TABLE "Company" DROP CONSTRAINT "Company_updated_by_user_id_fkey";
 
 -- DropForeignKey
@@ -72,12 +75,6 @@ ALTER TABLE "Justification" DROP CONSTRAINT "Justification_updated_by_user_id_fk
 
 -- DropForeignKey
 ALTER TABLE "Late_arrival" DROP CONSTRAINT "Late_arrival_updated_by_user_id_fkey";
-
--- DropForeignKey
-ALTER TABLE "Lesson" DROP CONSTRAINT "Lesson_room_id_fkey";
-
--- DropForeignKey
-ALTER TABLE "Lesson" DROP CONSTRAINT "Lesson_teacher_id_fkey";
 
 -- DropForeignKey
 ALTER TABLE "Lesson" DROP CONSTRAINT "Lesson_updated_by_user_id_fkey";
@@ -146,6 +143,7 @@ ALTER TABLE "Candidate_info" ALTER COLUMN "updated_by_user_id" DROP NOT NULL;
 
 -- AlterTable
 ALTER TABLE "Company" ADD COLUMN     "blacklisted" BOOLEAN NOT NULL DEFAULT false,
+ALTER COLUMN "company_admin_id" DROP NOT NULL,
 ALTER COLUMN "updated_by_user_id" DROP NOT NULL;
 
 -- AlterTable
@@ -183,9 +181,7 @@ ALTER TABLE "Late_arrival" ALTER COLUMN "updated_by_user_id" DROP NOT NULL;
 
 -- AlterTable
 ALTER TABLE "Lesson" ADD COLUMN     "type" "LessonType" NOT NULL,
-ALTER COLUMN "teacher_id" DROP NOT NULL,
-ALTER COLUMN "updated_by_user_id" DROP NOT NULL,
-ALTER COLUMN "room_id" DROP NOT NULL;
+ALTER COLUMN "updated_by_user_id" DROP NOT NULL;
 
 -- AlterTable
 ALTER TABLE "Mail" ALTER COLUMN "updated_by_user_id" DROP NOT NULL;
@@ -288,13 +284,7 @@ ALTER TABLE "Semester" ADD CONSTRAINT "Semester_updated_by_user_id_fkey" FOREIGN
 ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id_module") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_room_id_fkey" FOREIGN KEY ("room_id") REFERENCES "Room"("id_room") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Request" ADD CONSTRAINT "Request_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -349,6 +339,9 @@ ALTER TABLE "Summary" ADD CONSTRAINT "Summary_updated_by_user_id_fkey" FOREIGN K
 
 -- AddForeignKey
 ALTER TABLE "Notification" ADD CONSTRAINT "Notification_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Company" ADD CONSTRAINT "Company_company_admin_id_fkey" FOREIGN KEY ("company_admin_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Company" ADD CONSTRAINT "Company_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
