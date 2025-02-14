@@ -102,7 +102,7 @@ router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/mail", mail)
 router.use("/edt", edtRouteur)
-router.use("/mail",mail)
+router.use("/ress",ress)
 
 export default router;
   
