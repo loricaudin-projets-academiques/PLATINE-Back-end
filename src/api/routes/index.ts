@@ -8,14 +8,14 @@ import { JobService } from "../services/stag-alternance/job.service";
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
 import mail from "./mail/index"
-
+import edtRouteur from "@/routes/edt/route"
 import { UserController } from "@/controller/user/user.controller";
 
 import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
-import { UserService } from "../services/user/user.services";
+import { UserService } from "../services/user/user.service";
 import { TutorController } from "../controller/stage-alternance/tutor.controller";
 import { TutorService } from "../services/stag-alternance/tutor.service";
 import { DefenseController } from "../controller/stage-alternance/defense.controller";
@@ -43,12 +43,12 @@ import { StudyReportController } from "@/controller/grade/studyReportController"
 
 const router = express.Router();
 
-/*router.use((req, res, next) => {
+router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
     authorizationMiddleware(req, res, next);
-});*/
+});
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" });
@@ -92,7 +92,9 @@ router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
+router.use("/edt", edtRouteur)
 router.use("ress",ress)
 router.use("/mail",mail)
 
 export default router;
+  

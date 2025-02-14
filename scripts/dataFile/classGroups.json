@@ -1,0 +1,161 @@
+{
+    "data": [
+      {
+        "title": "G1S1",
+        "semester": 1,
+        "groups": [
+          { "name": "G1S1A", "resourceCode": 12096 },
+          { "name": "G1S1B", "resourceCode": 12102 }
+        ]
+      },
+      {
+        "title": "G2S1",
+        "semester": 1,
+        "groups": [
+          { "name": "G2S1A", "resourceCode": 12403 },
+          { "name": "G2S1B", "resourceCode": 12406 }
+        ]
+      },
+      {
+        "title": "G3S1",
+        "semester": 1,
+        "groups": [
+          { "name": "G3S1A", "resourceCode": 12419 },
+          { "name": "G3S1B", "resourceCode": 12425 }
+        ]
+      },
+      {
+        "title": "G4S1",
+        "semester": 1,
+        "groups": [
+          { "name": "G4S1A", "resourceCode": 12424 },
+          { "name": "G4S1B", "resourceCode": 12444 }
+        ]
+      },
+      {
+        "title": "G5S1",
+        "semester": 1,
+        "groups": [
+          { "name": "G5S1A", "resourceCode": 12460 },
+          { "name": "G5S1B", "resourceCode": 12461 }
+        ]
+      },
+      {
+        "title": "G1S2",
+        "semester": 2,
+        "groups": [
+          { "name": "G1S2A", "resourceCode": 51542 },
+          { "name": "G1S2B", "resourceCode": 51543 }
+        ]
+      },
+      {
+        "title": "G2S2",
+        "semester": 2,
+        "groups": [
+          { "name": "G2S2A", "resourceCode": 51545 },
+          { "name": "G2S2B", "resourceCode": 51546 }
+        ]
+      },
+      {
+        "title": "G3S2",
+        "semester": 2,
+        "groups": [
+          { "name": "G3S2A", "resourceCode": 51548 },
+          { "name": "G3S2B", "resourceCode": 51549 }
+        ]
+      },
+      {
+        "title": "G4S2",
+        "semester": 2,
+        "groups": [
+          { "name": "G4S2A", "resourceCode": 51551 },
+          { "name": "G4S2B", "resourceCode": 51552 }
+        ]
+      },
+      {
+        "title": "G5S2",
+        "semester": 2,
+        "groups": [
+          { "name": "G5S2A", "resourceCode": 51554 },
+          { "name": "G5S2B", "resourceCode": 51555 }
+        ]
+      },
+      {
+        "title": "G1S4",
+        "semester": 4,
+        "groups": [
+          { "name": "G1S4A", "resourceCode": 85875 },
+          { "name": "G1S4B", "resourceCode": 85876 }
+        ]
+      },
+      {
+        "title": "G2S4",
+        "semester": 4,
+        "groups": [
+          { "name": "G2S4A", "resourceCode": 85873 },
+          { "name": "G2S4B", "resourceCode": 85874 }
+        ]
+      },
+      {
+        "title": "G4S4",
+        "semester": 4,
+        "groups": [
+          { "name": "G4S4A", "resourceCode": 85877 },
+          { "name": "G4S4B", "resourceCode": 85878 }
+        ]
+      },
+      {
+        "title": "BUT3 RA1",
+        "semester": 5,
+        "groups": [
+          { "name": "BUT3 RA1A", "resourceCode": 6161 },
+          { "name": "BUT3 RA1B", "resourceCode": 6163 }
+        ]
+      },
+      {
+        "title": "BUT3 RA2",
+        "semester": 5,
+        "groups": [
+          { "name": "BUT3 RA2A", "resourceCode": 6165 },
+          { "name": "BUT3 RA2B", "resourceCode": 6168 }
+        ]
+      },
+      {
+        "title": "BUT3 RA3",
+        "semester": 5,
+        "groups": [
+          { "name": "BUT3 RA3A", "resourceCode": 14059 },
+          { "name": "BUT3 RA3B", "resourceCode": 14064 }
+        ]
+      },
+      {
+        "title": "BUT3 DACS",
+        "semester": 5,
+        "groups": [
+          { "name": "BUT3 DACS", "resourceCode": 6136 }
+        ]
+      },
+      {
+        "title": "BUT3 AGED",
+        "semester": 5,
+        "groups": [
+          { "name": "BUT3 AGED", "resourceCode": 6048 }
+        ]
+      },
+      {
+        "title": "LP DevOps",
+        "semester": 5,
+        "groups": [
+          { "name": "LP DevOps", "resourceCode": 9319 }
+        ]
+      },
+      {
+        "title": "LPESSIR",
+        "semester": 5,
+        "groups": [
+          { "name": "LPESSIR", "resourceCode": 5700 }
+        ]
+      }
+    ]
+  }
+  

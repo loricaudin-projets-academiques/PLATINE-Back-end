@@ -1,5 +1,5 @@
-import { UserService } from "@/api/services/user/user.services";
-import { User } from "@prisma/client";
+import { UserService } from "@/api/services/user/user.service";
+import { Prisma, User } from "@prisma/client";
 import { Request, Response } from 'express';
 
 export class UserController {
