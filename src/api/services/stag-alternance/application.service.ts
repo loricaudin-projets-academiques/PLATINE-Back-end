@@ -3,7 +3,7 @@ import { checkStringNotEmpty } from "@/utils/check";
 import { Prisma, Application } from "@prisma/client";
 import logger from "@/utils/logger";
 import { EncryptionService } from "@/utils/encryption/encryption.service";
-import { ApplicationCreateDTO } from "@/types/stag-alt/application.type";
+import { ApplicationCreateDTO } from "../../../types/stag-alt/application.type";
 
 interface ApplicationWithDecodedLetter extends Application {
     cover_letter: string;
