@@ -23,7 +23,7 @@ export type Module = {
     id: string,
     title: string,
     code: string,
-    type: string,
+    //type: string,
     semester: number,
     apogee_code: string,
     module_skills: Module_skill[]

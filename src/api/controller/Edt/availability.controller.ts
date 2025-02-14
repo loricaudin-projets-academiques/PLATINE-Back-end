@@ -12,6 +12,7 @@ export class AvailabilityController {
 
     Create = async (req: Request, res: Response) => {
         try {
+            const user_id = req.user?.id_user ;
             const newAvailability = req.body as Prisma.AvailabilityUncheckedCreateInput;
             if (!this.enumService.isValidAvailabilityStatus(newAvailability.status)) {
                 res.status(400).json({ error: 'EDT-A-C-001', message: "Status not valid" });
@@ -19,6 +20,12 @@ export class AvailabilityController {
             if (!this.enumService.isValidDayWeek(newAvailability.day)) {
                 res.status(400).json({ error: 'EDT-A-C-002', message: "Day of the week not valid" });
             }
+            if(user_id == undefined){
+                res.status(400).json({ error: 'EDT-A-C-005', message: "User id not found" });
+            }
+            
+            newAvailability.created_by_user_id = user_id!
+            newAvailability.user_id = user_id!
 
             const result = await this.availabilityService.Create(newAvailability);
 
@@ -36,6 +43,7 @@ export class AvailabilityController {
 
     CreateMany = async (req: Request, res: Response) => {
         try {
+            const user_id = req.user?.id_user;
             const newAvailabilityList = req.body as Prisma.AvailabilityUncheckedCreateInput[];
 
             newAvailabilityList.forEach(newAvailability => {
@@ -45,6 +53,12 @@ export class AvailabilityController {
                 if (!this.enumService.isValidDayWeek(newAvailability.day)) {
                     res.status(400).json({ error: 'EDT-A-CM-002', message: "Day of the week not valid" });
                 }
+                if(user_id == undefined){
+                    res.status(400).json({ error: 'EDT-A-C-005', message: "User id not found" });
+                }
+                
+                newAvailability.created_by_user_id = user_id!
+                newAvailability.user_id = user_id!
             });
 
             const result = await this.availabilityService.CreateMany(newAvailabilityList);
@@ -101,6 +115,7 @@ export class AvailabilityController {
         }
     }
     Update = async (req: Request, res: Response) => {
+        const user_id = req.user?.id_user;
         const availability = req.body as Prisma.AvailabilityUncheckedUpdateInput;
 
         if (!this.enumService.isValidAvailabilityStatus(availability.status as string)) {
@@ -109,6 +124,12 @@ export class AvailabilityController {
         if (!this.enumService.isValidDayWeek(availability.day as string)) {
             res.status(400).json({ error: 'EDT-A-C-002', message: "Day of the week not valid" });
         }
+        if(user_id == undefined){
+            res.status(400).json({ error: 'EDT-A-C-005', message: "User id not found" });
+        }
+        
+        availability.updated_by_user_id = user_id!
+        availability.user_id = user_id!
 
         const result = await this.availabilityService.Update(availability);
         if (result) {

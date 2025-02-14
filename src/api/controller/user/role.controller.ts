@@ -27,7 +27,7 @@ export class RoleController{
         }
         catch(error){
             console.log(error);
-            res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
+            res.status(500).json({ error: 'USR-CR-001', message: "Internal server error" });
         }
     }
 
@@ -41,7 +41,7 @@ export class RoleController{
                 res.status(200).json({message:"Role deletes"})
             }
             else{
-                res.status(400).json({ error: 'USR-CR-001', message: "Error during deleting role" });
+                res.status(400).json({ error: 'USR-CR-002', message: "Error during deleting role" });
             } 
         }
         catch(error){
@@ -50,28 +50,21 @@ export class RoleController{
         }
     }
 
-    UpdateRole = async(req: Request, res: Response) => {
-        try{
-            interface updateRoleInterface {
-                role_name: string;
-                userid: string;
-                accesslist: string[];
-                modified_role_id: string;
-            }
-            const { role_name, userid, accesslist, modified_role_id}: updateRoleInterface = req.body;
-
-            const result = this.roleService.updateRole(role_name,userid,accesslist, modified_role_id);
-            
-            if(await result){
-                res.status(200).json({message:"Role updates"})
-            }
-            else{
-                res.status(400).json({ error: 'USR-CR-001', message: "Error during updating role" });
+    GetRole = async(req: Request, res: Response) => {
+        try {
+            const role_id: string = req.body.idRole;
+            console.log("role id : " + role_id)
+            const result = await this.roleService.getRole(role_id);
+            console.log("result : " + result)
+            if(result) {
+                res.status(200).json(result);
+            } else {
+                res.status(500).json({error: 'USR-CR-003', message: "Error during fetching of roles"})
             }
         }
-        catch(error){
+        catch(error) {
             console.log(error);
-            res.status(500).json({ error: 'USR-CR-002', message: "Internal server error" });
+            res.status(500).json({ error: 'USR-CR-003', message: "Internal server error" });
         }
     }
 }

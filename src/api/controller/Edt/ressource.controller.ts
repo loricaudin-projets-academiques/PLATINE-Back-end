@@ -1,5 +1,5 @@
 import { RessourceService } from "@/api/services/edt/ressource.service";
-import { GroupRessourceType, UserRessourceType } from "@/types/edt/ressource.types";
+import { AllRessourcesType, GroupRessourceType, UserRessourceType, RoomType } from "@/types/edt/ressource.types";
 import { Request, Response } from 'express';
 
 export class RessourceController {
@@ -38,4 +38,41 @@ export class RessourceController {
         }
     }
 
+    GetTeacherRessource = async(req: Request, res: Response) => {
+        try{
+            const result: UserRessourceType[] = await this.ressourceService.GetTeacherRessource();
+
+            if(result){
+                res.status(200).json(result)
+            }
+            else{
+                res.status(400).json({ error: 'EDT-RS-GUR-001', message: "Error during getting Teacher resource" });
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-RS-GUR-002', message: "Internal server error" });
+        }
+    }
+
+    GetAllResource = async(req: Request, res:Response) => {
+        try{
+            const resultTeacher: UserRessourceType[] = await this.ressourceService.GetTeacherRessource();
+            const resultGroup: GroupRessourceType[] = await this.ressourceService.GetGroupRessource();
+            const room : RoomType[] = await this.ressourceService.GetRoomRessource();
+            const result: AllRessourcesType = {
+                teachers: resultTeacher,
+                groups: resultGroup,
+                rooms: room
+            }
+            if(resultTeacher && resultGroup){
+                res.status(200).json(result)
+            }
+            else{
+                res.status(400).json({ error: 'EDT-RS-GUR-001', message: "Error during getting all resources" });
+            }
+        }
+        catch(error){
+            res.status(500).json({ error: 'EDT-', message: "Internal server error" });
+        }
+    }
 }

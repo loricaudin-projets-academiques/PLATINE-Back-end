@@ -29,7 +29,9 @@ export class JobController {
 
             if (!job.job_offer_id) {
                 const jobRequest = req.body as CreateJobRequest;
-                var result = await this.jobOfferService.create(JobOfferSchema.parse(jobRequest.job_offer) as Prisma.Job_offerUncheckedCreateInput)
+                jobRequest.job_offer.company_id = job.company_id;
+                const newModel = { ...jobRequest, created_by:{connect:{id_user:jobRequest.created_by_user_id}} }
+                var result = await this.jobOfferService.create(JobOfferSchema.parse(newModel.job_offer) as Prisma.Job_offerUncheckedCreateInput)
                 if (result) {
                     job.job_offer_id = result;
                     console.log("jobOffer created successfully, id =", result);

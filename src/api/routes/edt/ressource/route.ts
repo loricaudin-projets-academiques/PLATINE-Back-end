@@ -6,6 +6,7 @@ export const createRessourceRouter = (controller: RessourceController) => {
 
     router.get("/group", controller.GetGroupRessource)
     router.get("/user", controller.GetUserRessource)
-
+    router.get("/teacher", controller.GetTeacherRessource)
+    router.get("/allRessources", controller.GetAllResource)
     return router
 }

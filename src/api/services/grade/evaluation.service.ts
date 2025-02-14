@@ -1,6 +1,6 @@
-import {EncryptionService} from '@/utils/encryption/encryption.service';
-import logger from '@/utils/logger';
 import prisma from '@/libs/prisma';
+import { evaludationCreateSchema } from '@/types/grade/EvaluationCreate.schema';
+import logger from '@/utils/logger';
 
 export class EvaluationService {
 
@@ -48,17 +48,29 @@ export class EvaluationService {
         }
     }
 
-    async create(evaluationData: any): Promise<any> {
+    async create(evaluationData: evaludationCreateSchema): Promise<any> {
         if (!evaluationData) {
             return null;
         }
+
+        if(!evaluationData?.user_id){
+            console.log("---No user if while creating an evaluation!")
+        }
+        // Devmod to 
+        if(!evaluationData?.created_by_user_id) evaluationData.created_by_user_id = evaluationData?.user_id 
 
         try {
             const evaluationDate = new Date(evaluationData.evaluation_date);
             evaluationData.grade_deadline = new Date(evaluationDate.getTime() + 3 * 7 * 24 * 60 * 60 * 1000); // Add 3 weeks
 
             const newEvaluation = await prisma.evaluation.create({
-                data: evaluationData
+                data: {
+                    module_id: evaluationData?.moduleId,
+                    name: evaluationData?.newEvaluationName,
+                    created_by_user_id: evaluationData?.created_by_user_id,
+                    evaluation_date: evaluationData?.evaluation_date,
+                    grade_deadline: evaluationData?.grade_deadline
+                }
             });
 
             return newEvaluation;
@@ -74,14 +86,33 @@ export class EvaluationService {
         }
 
         try {
-            await prisma.evaluation.update({
+            let newEval = await prisma.evaluation.update({
                 where: { id_evaluation: id_evaluation },
                 data: { is_graded: is_graded }
             });
 
-            return true;
+            return newEval;
         } catch (error) {
             logger.error('Error updating evaluation is graded:', { error, id_evaluation, is_graded });
+            return false;
+        }
+    }
+
+    async updateEvaluationGradeDeadline(id_evaluation: string, newGradeDeadlineChange: string): Promise<boolean> {
+        if (!id_evaluation || !newGradeDeadlineChange.trim()) {
+            return false;
+        }
+
+        try {
+            let newEval = await prisma.evaluation.update({
+                where: { id_evaluation: id_evaluation },
+                data: { grade_deadline: newGradeDeadlineChange }
+            });
+
+            
+            return newEval;newEval
+        } catch (error) {
+            logger.error('Error updating evaluation is graded:', { error, id_evaluation, newGradeDeadlineChange });
             return false;
         }
     }
