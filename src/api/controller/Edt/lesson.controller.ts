@@ -23,7 +23,6 @@ export class LessonController {
 
     GestFromEDT = async (req: Request, res: Response) => {
         try {
-<<<<<<< HEAD
             // const user_id = req.user?.id_user;
             const user_id ='add193f7-c37f-47b6-8bdf-b76f48a41143'
             const newLesson = req.body as LessonTypeCal;
@@ -36,16 +35,6 @@ export class LessonController {
 
             const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
             if (lesson) {
-=======
-            const newLesson = req.body as LessonEdtUnivType;
-            const info = this.extractInfo(newLesson.title)
-            const { firstValue, lastValue } = this.splitText(newLesson.group_name);
-            const semester_number = this.semesterByGroup(newLesson.start, firstValue)
-            const { firstValue: first_name, lastValue: last_name } = this.splitText(newLesson.teacher_name);
-
-            const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
-            if(lesson){
->>>>>>> dev/ress
                 const nles = await this.lessonService.updateCom(lesson.id_lesson!, newLesson.comment)
                 res.status(200).json(nles);
                 return
@@ -56,7 +45,6 @@ export class LessonController {
                 return
             }
 
-<<<<<<< HEAD
             // const group = await this.groupService.getByResourceCode(newLesson.);
             // if(!group){
             //     res.status(400).json({ error: 'EDT-L-G-002', message: "group not found" });
@@ -103,59 +91,6 @@ export class LessonController {
             }
             res.status(200).json(nlesson)
 
-=======
-            const group = await this.groupService.getByResourceCode(newLesson.resource_code);
-            if(!group){
-                res.status(400).json({ error: 'EDT-L-G-002', message: "group not found" });
-                return
-            }
-
-            //teacher
-            const teacher = await this.userService.GetUserByName(first_name, last_name)
-            if (!teacher) {
-                res.status(400).json({ error: 'EDT-L-G-003', message: "Teacher not found" });
-                return
-            }
-
-            //room
-            const room = (await this.roomService.GetByName(newLesson.location)).id_room as string | null
-            if(!room){
-                res.status(400).json({ error: 'EDT-L-G-003', message: "Room not found" })
-            }
-
-
-            //lesson
-            // const lesson = await this.lessonService.GetByParams(new Date(newLesson.start), new Date(newLesson.end), group.class_id, teacher!.id_user)
-            // if (lesson) {
-            //     res.status(200).json(lesson)
-            // }
-            else {
-                //module
-                const module = await this.moduleService.GetByParam(info?.code!)
-                if (!module) {
-                    res.status(400).json({ error: 'EDT-L-G-005', message: "module not found" });
-                    return
-                }
-
-                const lessonParam: Prisma.LessonUncheckedCreateInput = {
-                    room_id: room,
-                    start_date: newLesson.start,
-                    end_date: newLesson.end,
-                    teacher_id: teacher.id_user,
-                    created_by_user_id: newLesson.user_id,
-                    type: info?.type as LessonType,
-                    ade_id: newLesson.uid,
-                    module_id: module?.id_module!
-                }
-                const lesson = await this.lessonService.Create(lessonParam)
-
-                if (!lesson) {
-                    res.status(400).json({ error: 'EDT-L-G-006', message: "Error during creating lesson" });
-                    return
-                }
-                res.status(200).json(lesson)
-            }
->>>>>>> dev/ress
         }
         catch (error) {
             console.log(error)
@@ -163,7 +98,6 @@ export class LessonController {
         }
     }
 
-<<<<<<< HEAD
     GetComment = async (req: Request, res: Response) => {
         try {
             const uid = req.query.uid as string
@@ -187,8 +121,6 @@ export class LessonController {
         }
     }
 
-=======
->>>>>>> dev/ress
     private splitText(text: string): { firstValue: string; lastValue: string } {
         const parts = text.trim().split(" ");
         const firstValue = parts[0];
