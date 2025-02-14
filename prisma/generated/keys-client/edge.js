@@ -23,8 +23,6 @@ const {
   Public,
   getRuntime,
   createParam,
-  getRuntime,
-  createParam,
 } = require('./runtime/edge.js')
 
 
@@ -34,11 +32,11 @@ exports.Prisma = Prisma
 exports.$Enums = {}
 
 /**
- * Prisma Client JS version: 6.3.1
+ * Prisma Client JS version: 6.3.0
  * Query Engine version: acc0b9dd43eb689cbd20c9470515d719db10d0b0
  */
 Prisma.prismaVersion = {
-  client: "6.3.1",
+  client: "6.3.0",
   engine: "acc0b9dd43eb689cbd20c9470515d719db10d0b0"
 }
 
@@ -154,12 +152,13 @@ const config = {
     "rootEnvPath": null
   },
   "relativePath": "../..",
-  "clientVersion": "6.3.1",
+  "clientVersion": "6.3.0",
   "engineVersion": "acc0b9dd43eb689cbd20c9470515d719db10d0b0",
   "datasourceNames": [
     "db"
   ],
   "activeProvider": "postgresql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -178,7 +177,6 @@ config.runtimeDataModel = JSON.parse("{\"models\":{\"EncryptionKey\":{\"dbName\"
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = undefined
 config.compilerWasm = undefined
-
 
 config.injectableEdgeEnv = () => ({
   parsed: {
