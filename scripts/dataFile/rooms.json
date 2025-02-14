@@ -5,11 +5,7 @@
             "type": "Informatique",
             "resourceCode": 118
         },
-        {
-            "name": "S03",
-            "type": "Informatique",
-            "resourceCode": 119
-        },
+
         {
             "name": "S04 - Petite salle de réunion",
             "type": "Reunion",

@@ -37,7 +37,7 @@ export class AvailabilityService {
         }
     }
 
-    async GetByUserSemestre(user_id: string, semester_id: string){
+    async GetByUserSemestre(user_id: string, semester: number, year: number){
         try{
             const availabilityList = await prisma.availability.findMany({
                 select:{
@@ -45,12 +45,14 @@ export class AvailabilityService {
                     status: true,
                     priority: true,
                     day: true,
+                    comment: true,
                     start_hour: true,
                     end_hour: true
                 },
                 where:{
                     user_id: user_id,
-                    semester_id: semester_id
+                    semester: semester,
+                    year: year
                 }
             })
             if(availabilityList){
@@ -65,7 +67,7 @@ export class AvailabilityService {
         }
     }
 
-    async GetBySemestre(semester_id: string) {
+    async GetBySemestre(semester: number, year: number) {
         try{
             const availabilityList = await prisma.availability.findMany({
                 select:{
@@ -74,6 +76,7 @@ export class AvailabilityService {
                     priority: true,
                     day: true,
                     start_hour: true,
+                    comment: true,
                     end_hour: true,
                     user:{
                         select:{
@@ -84,7 +87,8 @@ export class AvailabilityService {
                     }
                 },
                 where:{
-                    semester_id: semester_id
+                    semester: semester,
+                    year: year
                 },
                 orderBy: [
                     {
@@ -118,32 +122,31 @@ export class AvailabilityService {
         }
     }
 
-    async Update(update: Prisma.AvailabilityUncheckedUpdateInput){
-        try{
-            const updateAvailability = await prisma.availability.update({
-                data:{
-                    semester_id: update.semester_id,
-                    status: update.status,
-                    priority: update.priority,
-                    day: update.day,
-                    start_hour: update.start_hour,
-                    end_hour: update.end_hour,
-                    updated_by_user_id : update.updated_by_user_id,
-                    updated_date: new Date()
-                },
-                where:{
-                    id_availability: update.id_availability as string
-                }
-            })
-            if(updateAvailability){
-                return true
-            }
-            else{
-                return false
-            }
-        }
-        catch {
-            return false
+    async UpdateMany(updates: Prisma.AvailabilityUncheckedUpdateInput[]) {
+        try {
+            const updatePromises = updates.map((update) =>
+                prisma.availability.updateMany({
+                    data: {
+                        status: update.status,
+                        priority: update.priority,
+                        start_hour: update.start_hour,
+                        end_hour: update.end_hour,
+                        comment: update.comment,
+                        updated_by_user_id: update.updated_by_user_id,
+                        updated_date: new Date(),
+                    },
+                    where: {
+                        id_availability: update.id_availability as string,
+                    },
+                })
+            );
+    
+            await Promise.all(updatePromises);
+            return true;
+        } catch (error) {
+            console.error("Erreur lors de la mise à jour des disponibilités :", error);
+            return false;
         }
     }
+    
 }
