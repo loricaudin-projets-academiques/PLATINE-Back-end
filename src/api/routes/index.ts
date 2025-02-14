@@ -41,15 +41,14 @@ import { UserDataService } from '@/api/services/rgpd/userdata.service';
 import { StudyReportController } from "@/controller/grade/studyReportController";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
 import { createStagAlternanceRouter } from "./stage-alternance";
+import { AbsenceService } from "@/api/services/abs/absence.service";
+import { AbsenceController } from "@/controller/abs/absence.controller";
+import { createAbsenceRouter } from "./abs";
+import { LessonService } from "../services/edt/lesson.service";
+import { LessonAbsService } from "../services/abs/lesson.services";
 
 const router = express.Router();
 
-router.use((req, res, next) => {
-    if (req.path === '/auth/login' ) {
-        return next();
-    }
-    authorizationMiddleware(req, res, next);
-});
 router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
@@ -78,6 +77,9 @@ const roleService = new RoleService()
 const defenseSchedulerService = new DefenseSchedulerService(defenseService)
 const extensionService = new ExtensionService();
 const rgpdService = new UserDataService();
+const absenceService = new AbsenceService();
+const lessonAbsService = new LessonAbsService();
+
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
 const authController = new AuthController(authService)
@@ -92,8 +94,7 @@ const extensionController = new ExtensionController(extensionService);
 const studyReportController = new StudyReportController();
 const rgpdController = new RgpdController(rgpdService, authService)
 const companyController = new CompanyController(companyService)
-
-
+const absenceController = new AbsenceController(absenceService,lessonAbsService, authService, userService);
 
 router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
@@ -103,6 +104,9 @@ router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferContro
 router.use("/mail", mail)
 router.use("/edt", edtRouteur)
 router.use("/ress",ress)
+router.use("/abs", createAbsenceRouter(absenceController));
+router.use("ress",ress)
+router.use("/mail",mail)
 
 export default router;
   

@@ -29,8 +29,6 @@ export class AuthController {
             identifierOrEmail,
             password
         } = req.body;
-
-
         try {
             const result =  await this.authService.Login(identifierOrEmail, password, req, res);
             res.json(result);

@@ -230,7 +230,6 @@ model Semester {
   // classes Class[]
   summary Summary[]
 
-  Availability Availability[]
 
   Group Group[]
 }
@@ -244,7 +243,7 @@ model Lesson {
   comment String?
   ade_id String?
 
-  module_id  String
+  module_id  String?
   type       LessonType
 
   created_date       DateTime @default(now())
@@ -256,7 +255,7 @@ model Lesson {
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User?   @relation(fields: [teacher_id], references: [id_user])
-  module  Module @relation(fields: [module_id], references: [id_module])
+  module  Module? @relation(fields: [module_id], references: [id_module])
   room Room? @relation(fields: [room_id], references: [id_room])
 
   old_lesson_requests             Request[]             @relation("OldLesson")
@@ -495,7 +494,7 @@ model Absence {
 
 model Justification {
   id_justification String  @id @default(uuid())
-  file_name        String
+  file        Bytes
   is_justified     Boolean
   student_id       String
   absence_id       String
@@ -815,13 +814,14 @@ model User_defense {
 
 model Availability {
   id_availability String              @id @default(uuid())
-  semester_id     String
+  year            Int
+  semester        Int
   status          Availability_status
   priority        Int?
   day             DayWeek
   comment         String?
-  start_hour      DateTime
-  end_hour        DateTime
+  start_hour      String
+  end_hour        String
   user_id         String
 
   created_date       DateTime @default(now())
@@ -832,7 +832,6 @@ model Availability {
   created_by User     @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User     @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
   user       User     @relation(fields: [user_id], references: [id_user])
-  semester   Semester @relation(fields: [semester_id], references: [id_semester])
 }
 
 model Job {
@@ -1030,6 +1029,7 @@ enum LessonType {
   TD
   PE
   DS
+  
 }
 
 enum StatusCompany {

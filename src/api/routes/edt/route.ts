@@ -41,7 +41,7 @@ const roomService = new RoomService();
 const modificationTicketController = new ModificationTicketController(modificationTicketService, enumService);
 const requestController = new RequestController(requestService, modificationTicketService, enumService);
 const availabilityController = new AvailabilityController(availabilityService, enumService);
-const scheduleController = new ScheduleController(scheduleService, modificationTicketService, enumService, lessonService);
+const scheduleController = new ScheduleController(scheduleService, modificationTicketService, enumService, lessonService, ressourceService);
 const ressourceController = new RessourceController(ressourceService);
 const lessoncontroller = new LessonController(lessonService, userService, groupService, moduleService, enumService, roomService)
 
