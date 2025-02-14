@@ -1,7 +1,4 @@
 -- CreateEnum
-CREATE TYPE "Job_Offer_Status" AS ENUM ('open', 'close');
-
--- CreateEnum
 CREATE TYPE "Event_type" AS ENUM ('registration', 'grade', 'validation');
 
 -- CreateEnum
@@ -28,12 +25,6 @@ CREATE TYPE "Availability_status" AS ENUM ('available', 'lowUnavailable', 'hight
 -- CreateEnum
 CREATE TYPE "DayWeek" AS ENUM ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
 
--- CreateEnum
-CREATE TYPE "LessonType" AS ENUM ('CM', 'TP', 'TD', 'PE', 'DS');
-
--- CreateEnum
-CREATE TYPE "RoomType" AS ENUM ('DS', 'Amphi', 'Reunion', 'Classique', 'Informatique', 'reseau');
-
 -- CreateTable
 CREATE TABLE "User" (
     "id_user" TEXT NOT NULL,
@@ -45,7 +36,6 @@ CREATE TABLE "User" (
     "address" TEXT NOT NULL,
     "phone_number" TEXT NOT NULL,
     "birth_date" TIMESTAMP(3) NOT NULL,
-    "resourceCode" INTEGER,
     "legal_guardian_phone" TEXT,
     "legal_guardian_firstname" TEXT,
     "legal_guardian_lastname" TEXT,
@@ -86,8 +76,7 @@ CREATE TABLE "Access" (
 CREATE TABLE "Group" (
     "id_group" TEXT NOT NULL,
     "group_name" TEXT NOT NULL,
-    "resourceCode" INTEGER,
-    "semester_id" TEXT NOT NULL,
+    "class_id" TEXT NOT NULL,
     "parent_group_id" TEXT,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -95,6 +84,19 @@ CREATE TABLE "Group" (
     "updated_by_user_id" TEXT,
 
     CONSTRAINT "Group_pkey" PRIMARY KEY ("id_group")
+);
+
+-- CreateTable
+CREATE TABLE "Class" (
+    "id_class" TEXT NOT NULL,
+    "class_name" TEXT NOT NULL,
+    "semester_id" TEXT NOT NULL,
+    "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "created_by_user_id" TEXT NOT NULL,
+    "updated_by_user_id" TEXT,
+
+    CONSTRAINT "Class_pkey" PRIMARY KEY ("id_class")
 );
 
 -- CreateTable
@@ -113,32 +115,18 @@ CREATE TABLE "Semester" (
 -- CreateTable
 CREATE TABLE "Lesson" (
     "id_lesson" TEXT NOT NULL,
-    "room_id" TEXT NOT NULL,
+    "room" TEXT NOT NULL,
     "start_date" TIMESTAMP(3) NOT NULL,
     "end_date" TIMESTAMP(3) NOT NULL,
     "teacher_id" TEXT NOT NULL,
+    "class_id" TEXT NOT NULL,
     "module_id" TEXT NOT NULL,
-    "type" "LessonType" NOT NULL,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
     "updated_by_user_id" TEXT,
 
     CONSTRAINT "Lesson_pkey" PRIMARY KEY ("id_lesson")
-);
-
--- CreateTable
-CREATE TABLE "Room" (
-    "id_room" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "resourceCode" INTEGER NOT NULL,
-    "type" "RoomType" NOT NULL,
-    "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT,
-
-    CONSTRAINT "Room_pkey" PRIMARY KEY ("id_room")
 );
 
 -- CreateTable
@@ -192,6 +180,7 @@ CREATE TABLE "Module" (
     "id_module" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "code" TEXT NOT NULL,
+    "type" TEXT NOT NULL,
     "semester" INTEGER NOT NULL,
     "td_hours" INTEGER NOT NULL,
     "tp_hours" INTEGER NOT NULL,
@@ -226,8 +215,6 @@ CREATE TABLE "Evaluation" (
     "module_id" TEXT NOT NULL,
     "evaluation_date" TIMESTAMP(3) NOT NULL,
     "grade_deadline" TIMESTAMP(3) NOT NULL,
-    "name" TEXT NOT NULL,
-    "is_graded" BOOLEAN NOT NULL DEFAULT false,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
@@ -405,7 +392,6 @@ CREATE TABLE "Company" (
     "address" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "phone" TEXT NOT NULL,
-    "blacklisted" BOOLEAN NOT NULL DEFAULT false,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
@@ -463,12 +449,12 @@ CREATE TABLE "Job_offer" (
     "id_job_offer" TEXT NOT NULL,
     "company_id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "description" TEXT,
-    "address" TEXT,
-    "status" "Job_Offer_Status" NOT NULL DEFAULT 'open',
+    "description" TEXT NOT NULL,
+    "address" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
     "type" "Offer_type" NOT NULL,
-    "start_date" TIMESTAMP(3),
-    "end_date" TIMESTAMP(3),
+    "start_date" TIMESTAMP(3) NOT NULL,
+    "end_date" TIMESTAMP(3) NOT NULL,
     "tags" TEXT[],
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -482,51 +468,15 @@ CREATE TABLE "Job_offer" (
 CREATE TABLE "Defense" (
     "id_defense" TEXT NOT NULL,
     "job_id" TEXT NOT NULL,
-    "tutor_id" TEXT NOT NULL,
-    "candid_id" TEXT NOT NULL,
-    "mentor" TEXT NOT NULL,
+    "jury_id" TEXT NOT NULL,
     "date" TIMESTAMP(3) NOT NULL,
     "duration" INTEGER NOT NULL,
-    "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "created_by_user_id" TEXT,
-    "updated_by_user_id" TEXT,
-
-    CONSTRAINT "Defense_pkey" PRIMARY KEY ("id_defense")
-);
-
--- CreateTable
-CREATE TABLE "Defense_Range" (
-    "defense_range_id" TEXT NOT NULL,
-    "job_id" TEXT NOT NULL,
-    "start_date" TIMESTAMP(3) NOT NULL,
-    "end_date" TIMESTAMP(3) NOT NULL,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
     "updated_by_user_id" TEXT,
 
-    CONSTRAINT "Defense_Range_pkey" PRIMARY KEY ("defense_range_id")
-);
-
--- CreateTable
-CREATE TABLE "Tutor_Disponibility" (
-    "tutor_disponibility_id" TEXT NOT NULL,
-    "date" TIMESTAMP(3) NOT NULL,
-    "defense_range_id" TEXT NOT NULL,
-    "creator_id" TEXT NOT NULL,
-
-    CONSTRAINT "Tutor_Disponibility_pkey" PRIMARY KEY ("tutor_disponibility_id")
-);
-
--- CreateTable
-CREATE TABLE "Mentor_Disponibility" (
-    "mentor_disponibility_id" TEXT NOT NULL,
-    "date" TIMESTAMP(3) NOT NULL,
-    "defense_range_id" TEXT NOT NULL,
-    "creator_id" TEXT NOT NULL,
-
-    CONSTRAINT "Mentor_Disponibility_pkey" PRIMARY KEY ("mentor_disponibility_id")
+    CONSTRAINT "Defense_pkey" PRIMARY KEY ("id_defense")
 );
 
 -- CreateTable
@@ -546,14 +496,9 @@ CREATE TABLE "User_defense" (
 -- CreateTable
 CREATE TABLE "Availability" (
     "id_availability" TEXT NOT NULL,
-    "semester_id" TEXT NOT NULL,
     "status" "Availability_status" NOT NULL,
-    "priority" INTEGER,
     "day" "DayWeek" NOT NULL,
-    "comment" TEXT,
-    "start_hour" TIMESTAMP(3) NOT NULL,
-    "end_hour" TIMESTAMP(3) NOT NULL,
-    "user_id" TEXT NOT NULL,
+    "hour" TEXT NOT NULL,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
@@ -568,13 +513,15 @@ CREATE TABLE "Job" (
     "user_id" TEXT NOT NULL,
     "company_id" TEXT NOT NULL,
     "job_offer_id" TEXT NOT NULL,
-    "tutor_id" TEXT,
+    "tutor_id" TEXT NOT NULL,
     "start_date" TIMESTAMP(3) NOT NULL,
     "end_date" TIMESTAMP(3) NOT NULL,
     "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT
+    "updated_by_user_id" TEXT,
+
+    CONSTRAINT "Job_pkey" PRIMARY KEY ("user_id","company_id","job_offer_id","tutor_id")
 );
 
 -- CreateTable
@@ -642,23 +589,8 @@ CREATE TABLE "User_role" (
     CONSTRAINT "User_role_pkey" PRIMARY KEY ("role_id","user_id")
 );
 
--- CreateTable
-CREATE TABLE "Lesson_group" (
-    "lesson_id" TEXT NOT NULL,
-    "group_id" TEXT NOT NULL,
-    "created_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "created_by_user_id" TEXT NOT NULL,
-    "updated_by_user_id" TEXT,
-
-    CONSTRAINT "Lesson_group_pkey" PRIMARY KEY ("lesson_id","group_id")
-);
-
 -- CreateIndex
 CREATE UNIQUE INDEX "User_identifier_key" ON "User"("identifier");
-
--- CreateIndex
-CREATE UNIQUE INDEX "User_univ_email_key" ON "User"("univ_email");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Job_id_job_key" ON "Job"("id_job");
@@ -691,7 +623,16 @@ ALTER TABLE "Group" ADD CONSTRAINT "Group_updated_by_user_id_fkey" FOREIGN KEY (
 ALTER TABLE "Group" ADD CONSTRAINT "Group_parent_group_id_fkey" FOREIGN KEY ("parent_group_id") REFERENCES "Group"("id_group") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Group" ADD CONSTRAINT "Group_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id_semester") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "Group" ADD CONSTRAINT "Group_class_id_fkey" FOREIGN KEY ("class_id") REFERENCES "Class"("id_class") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Class" ADD CONSTRAINT "Class_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Class" ADD CONSTRAINT "Class_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Class" ADD CONSTRAINT "Class_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id_semester") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Semester" ADD CONSTRAINT "Semester_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -709,16 +650,7 @@ ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_updated_by_user_id_fkey" FOREIGN KEY
 ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_teacher_id_fkey" FOREIGN KEY ("teacher_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_module_id_fkey" FOREIGN KEY ("module_id") REFERENCES "Module"("id_module") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_room_id_fkey" FOREIGN KEY ("room_id") REFERENCES "Room"("id_room") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Room" ADD CONSTRAINT "Room_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Room" ADD CONSTRAINT "Room_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Lesson" ADD CONSTRAINT "Lesson_class_id_fkey" FOREIGN KEY ("class_id") REFERENCES "Class"("id_class") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Request" ADD CONSTRAINT "Request_sender_id_fkey" FOREIGN KEY ("sender_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -961,37 +893,10 @@ ALTER TABLE "Job_offer" ADD CONSTRAINT "Job_offer_updated_by_user_id_fkey" FOREI
 ALTER TABLE "Defense" ADD CONSTRAINT "Defense_job_id_fkey" FOREIGN KEY ("job_id") REFERENCES "Job"("id_job") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Defense" ADD CONSTRAINT "Defense_tutor_id_fkey" FOREIGN KEY ("tutor_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Defense" ADD CONSTRAINT "Defense_candid_id_fkey" FOREIGN KEY ("candid_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Defense" ADD CONSTRAINT "Defense_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Defense" ADD CONSTRAINT "Defense_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Defense" ADD CONSTRAINT "Defense_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Defense_Range" ADD CONSTRAINT "Defense_Range_job_id_fkey" FOREIGN KEY ("job_id") REFERENCES "Job"("id_job") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Defense_Range" ADD CONSTRAINT "Defense_Range_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Defense_Range" ADD CONSTRAINT "Defense_Range_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Tutor_Disponibility" ADD CONSTRAINT "Tutor_Disponibility_creator_id_fkey" FOREIGN KEY ("creator_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Tutor_Disponibility" ADD CONSTRAINT "Tutor_Disponibility_defense_range_id_fkey" FOREIGN KEY ("defense_range_id") REFERENCES "Defense_Range"("defense_range_id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Mentor_Disponibility" ADD CONSTRAINT "Mentor_Disponibility_creator_id_fkey" FOREIGN KEY ("creator_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Mentor_Disponibility" ADD CONSTRAINT "Mentor_Disponibility_defense_range_id_fkey" FOREIGN KEY ("defense_range_id") REFERENCES "Defense_Range"("defense_range_id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "User_defense" ADD CONSTRAINT "User_defense_defense_id_fkey" FOREIGN KEY ("defense_id") REFERENCES "Defense"("id_defense") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1012,12 +917,6 @@ ALTER TABLE "Availability" ADD CONSTRAINT "Availability_created_by_user_id_fkey"
 ALTER TABLE "Availability" ADD CONSTRAINT "Availability_updated_by_user_id_fkey" FOREIGN KEY ("updated_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Availability" ADD CONSTRAINT "Availability_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Availability" ADD CONSTRAINT "Availability_semester_id_fkey" FOREIGN KEY ("semester_id") REFERENCES "Semester"("id_semester") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "Job" ADD CONSTRAINT "Job_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -1027,7 +926,7 @@ ALTER TABLE "Job" ADD CONSTRAINT "Job_company_id_fkey" FOREIGN KEY ("company_id"
 ALTER TABLE "Job" ADD CONSTRAINT "Job_job_offer_id_fkey" FOREIGN KEY ("job_offer_id") REFERENCES "Job_offer"("id_job_offer") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "Job" ADD CONSTRAINT "Job_tutor_id_fkey" FOREIGN KEY ("tutor_id") REFERENCES "Tutor"("id_tutor") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Job" ADD CONSTRAINT "Job_tutor_id_fkey" FOREIGN KEY ("tutor_id") REFERENCES "Tutor"("id_tutor") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Job" ADD CONSTRAINT "Job_created_by_user_id_fkey" FOREIGN KEY ("created_by_user_id") REFERENCES "User"("id_user") ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -1070,9 +969,3 @@ ALTER TABLE "User_role" ADD CONSTRAINT "User_role_user_id_fkey" FOREIGN KEY ("us
 
 -- AddForeignKey
 ALTER TABLE "User_role" ADD CONSTRAINT "User_role_role_id_fkey" FOREIGN KEY ("role_id") REFERENCES "Role"("id_role") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Lesson_group" ADD CONSTRAINT "Lesson_group_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "Lesson"("id_lesson") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Lesson_group" ADD CONSTRAINT "Lesson_group_group_id_fkey" FOREIGN KEY ("group_id") REFERENCES "Group"("id_group") ON DELETE RESTRICT ON UPDATE CASCADE;
