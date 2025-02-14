@@ -1,5 +1,6 @@
 import prisma from '@/libs/prisma';
 import logger from '@/utils/logger';
+import { status } from '@prisma/client';
 
 export class ExtensionService {
 
@@ -22,7 +23,11 @@ export class ExtensionService {
 
     async findAll(): Promise<any[]> {
         try {
-            const extensions = await prisma.extension_request.findMany();
+            const extensions = await prisma.extension_request.findMany({
+                include: {
+                    user: true,
+                }
+            });
             return extensions;
         } catch (error) {
             logger.error('Error finding extensions:', error);
@@ -36,11 +41,13 @@ export class ExtensionService {
         }
 
         try {
-            const extension = await prisma.extension_request.update({
-                where: { id_extension_request: id },
-                data: { request_status: status }
+            const extension = await prisma.extension_request.findUnique({
+                where: { id_extension_request: id }
             });
 
+
+            // update evalation
+            
             if (status === 'validated') {
                 const evaluation = await prisma.evaluation.findUnique({
                     where: { id_evaluation: extension.evaluation_id }
@@ -57,7 +64,13 @@ export class ExtensionService {
                 }
             }
 
-            return extension;
+                const deletedextension = await prisma.extension_request.delete({
+                    where: { id_extension_request: id }
+                });
+            
+           
+
+            return true;
         } catch (error) {
             logger.error('Error updating extension status:', { error, id, status });
             return null;

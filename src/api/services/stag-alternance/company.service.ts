@@ -51,6 +51,7 @@ export class CompanyService {
             logger.info('Company created successfully')
             return newCompany.id_company
         } catch (error) {
+            console.log("error",error)
             logger.error('Failed to create company', { error })
             return null
         }
@@ -87,17 +88,6 @@ export class CompanyService {
         }
     }
 
-    async findByEmail(email: string): Promise<Company | null> {
-        if (!checkStringNotEmpty(email)) return null
-        return await prisma.company.findFirst({
-            where: { email },
-            include: {
-                company_admin: true,
-                job_offers: true
-            }
-        })
-    }
-
     async findByNafCode(nafCode: string): Promise<Company[]> {
         if (!checkStringNotEmpty(nafCode)) return []
         return await prisma.company.findMany({
@@ -107,7 +97,7 @@ export class CompanyService {
             }
         })
     }
-    async blackListCompany(id: string): Promise<boolean>{
+    async blackListCompany(id: string): Promise<boolean> {
         if (!checkStringNotEmpty(id)) return false
         try {
             await prisma.company.update({
@@ -123,7 +113,7 @@ export class CompanyService {
         }
     }
 
-    async unblackListCompany(id: string): Promise<boolean>{
+    async unblackListCompany(id: string): Promise<boolean> {
         if (!checkStringNotEmpty(id)) return false
         try {
             await prisma.company.update({

@@ -35,10 +35,9 @@ export class AuthService {
             }
         }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+        const emailRegex = /^[^\s@]+@(?:etu\.univ-lyon1\.fr|[^\s@]+\.[^\s@]+)$/;
         if (!emailRegex.test(create.univ_email)) {
-            throw new Error("Invalid email format");
+            throw new Error("Invalid email format : " + create.univ_email);
         }
 
         if (!create.first_name) {
@@ -60,7 +59,7 @@ export class AuthService {
         const hasUpperCase = /[A-Z]/.test(create.password);
         const hasLowerCase = /[a-z]/.test(create.password);
         const hasNumber = /\d/.test(create.password);
-        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(create.password);
+        const hasSpecialChar = /[!@#$%^&*()_,.?":{}|<>]/.test(create.password);
 
         if (!hasUpperCase || !hasLowerCase || !hasNumber || !hasSpecialChar) {
             throw new Error("Password must contain at least one uppercase letter, lowercase letter, number, and special character");
@@ -89,7 +88,7 @@ export class AuthService {
         });
     }
 
-    async Login(identifierOrEmail: string, password:string, res: Response): Promise<{
+    async Login(identifierOrEmail: string, password:string, req: Request, res: Response): Promise<{
         accessToken: string;
         refreshToken: string;
     }> {
@@ -109,7 +108,7 @@ export class AuthService {
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
-            throw new Error("Invalid credentials");
+            throw new Error(`Invalid credentials 2 : ${password}, ${user.password}, ${bcrypt.compareSync(password, user.password)}`);
         }
 
         const accessToken = jwt.sign({
@@ -142,6 +141,7 @@ export class AuthService {
             maxAge: 24 * 60 * 60 * 1000,
         })
 
+        req.user = user;
 
         return {
             accessToken,
@@ -218,7 +218,13 @@ export class AuthService {
                 last_name: true,
                 univ_email: true,
                 id_group: true,
-                user_role: true
+                user_role: true,
+                birth_date: true,
+                address: true,
+                phone_number:true,
+                legal_guardian_phone: true,
+                legal_guardian_firstname: true,
+                legal_guardian_lastname: true
             }
 
         });

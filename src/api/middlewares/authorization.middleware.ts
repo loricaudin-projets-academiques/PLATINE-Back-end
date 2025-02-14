@@ -24,6 +24,12 @@ export const authorizationMiddleware = (req: any, res: any, next: any) => {
             return res.status(403).json({ error: "Invalid or expired token" });
         }
 
+        if(user.userId){
+            user.id_user = user.userId
+        }
+        if(user.user_id){
+            user.id_user = user.user_id
+        }
         req.user = user;
         next();
     });

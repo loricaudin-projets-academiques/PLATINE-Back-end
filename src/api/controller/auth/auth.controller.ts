@@ -32,7 +32,7 @@ export class AuthController {
 
 
         try {
-            const result =  await this.authService.Login(identifierOrEmail, password, res);
+            const result =  await this.authService.Login(identifierOrEmail, password, req, res);
             res.json(result);
         } catch (error) {
             if (error instanceof Error) {

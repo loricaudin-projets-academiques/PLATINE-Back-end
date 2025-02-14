@@ -51,9 +51,13 @@ export class RequestService {
                             start_date: true,
                             end_date: true,
                             room: true,
-                            class:{
-                                select:{
-                                    class_name: true
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
+                                            group_name: true
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -64,9 +68,13 @@ export class RequestService {
                             start_date: true,
                             end_date: true,
                             room: true,
-                            class:{
-                                select:{
-                                    class_name: true
+                            Lesson_group: {
+                                select: {
+                                    group: {
+                                        select: {
+                                            group_name: true
+                                        }
+                                    }
                                 }
                             }
                         }

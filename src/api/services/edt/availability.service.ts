@@ -22,7 +22,7 @@ export class AvailabilityService {
     async CreateMany(create: Prisma.AvailabilityUncheckedCreateInput[]): Promise<Boolean>{
         try{
             const newAvailibility = await prisma.availability.createMany({
-                data: create
+                data: create,
             })
             if(newAvailibility){
                 return true;
