@@ -3,7 +3,7 @@ import { Request, Response } from "express";
 import absenceService, { AbsenceService } from "@/api/services/abs/absence.service";
 import { AuthService } from "@/api/services/auth/auth.service";
 import { LessonAbsService } from "@/api/services/abs/lesson.services";
-import { UserService } from "@/api/services/user/user.services";
+import { UserService } from "@/api/services/user/user.service";
 
 export class AbsenceController {
     constructor(private absenceService: AbsenceService, private lessonService: LessonAbsService, private authService: AuthService, private userService: UserService) { }
