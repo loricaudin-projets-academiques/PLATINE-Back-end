@@ -25,7 +25,11 @@ export class LessonAbsService {
         if (!groupData) return null
         return await prisma.lesson.findMany({
             where: {
-                class_id: groupData.class_id,
+                Lesson_group:{
+                    some: {
+                        group_id: id_group,
+                    }
+                },
                 start_date: start_date,
                 end_date: end_date
             }

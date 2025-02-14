@@ -10,7 +10,6 @@ export class AbsenceService {
                 lesson: {
                     include: {
                         module: true,
-                        class: true
                     }
                 },
                 justifications: true,
@@ -18,11 +17,7 @@ export class AbsenceService {
                     include: {
                         group: {
                             include: {
-                                class: {
-                                    include: {
-                                        semester:true
-                                    }
-                                }
+                                semester:true
                             }
                         }
                     }
@@ -44,18 +39,22 @@ export class AbsenceService {
             where: {
                 user_id: id,
                 lesson: {
-                    class:{
-                        semester:{
-                            semester_number: semester_number
+                    Lesson_group:{
+                        some: {
+                            group:{
+                                semester:{
+                                    semester_number: semester_number
+                                }
+                            }
                         }
                     }
+                        
                 }
             },
             include: {
                 lesson: {
                     include: {
                         module: true,
-                        class: true
                     }
                 },
                 justifications: true,

@@ -495,7 +495,7 @@ model Absence {
 
 model Justification {
   id_justification String  @id @default(uuid())
-  file_name        String
+  file        Bytes
   is_justified     Boolean
   student_id       String
   absence_id       String

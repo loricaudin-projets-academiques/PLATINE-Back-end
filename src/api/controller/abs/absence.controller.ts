@@ -40,7 +40,9 @@ export class AbsenceController {
                 reason: reason,
                 lesson_id: id_lesson,
                 user_id: id_user,
-                created_by_user_id: id_user
+                created_by_user_id: id_user,
+                resource_id:"",
+                summary_id:"",
             };
             const result = await this.absenceService.create(newAbsence);
             if (!result) {
