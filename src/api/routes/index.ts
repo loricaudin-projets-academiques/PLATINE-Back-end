@@ -117,7 +117,6 @@ router.use("/grade", createGradeRouter(moduleController, evaluationController, e
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("/edt", edtRouteur)
-router.use("ress",ress)
 router.use("/mail",mail)
 
 export default router;
