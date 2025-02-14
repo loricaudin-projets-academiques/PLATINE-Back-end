@@ -73,8 +73,13 @@ export class RessourceService {
                 }
             });
 
+            if(response){
+                return response.resourceCode
+            }
+            else{
+                return null
+            }
             
-            return response.resourceCode
         }
         catch(error){
             throw error;

@@ -9,7 +9,7 @@ import { UserDefenseService } from "@/api/services/stag-alternance/userDefense.s
 import { EncryptionService } from "@/utils/encryption/encryption.service";
 import prisma from "@/libs/prisma";
 import logger from "@/utils/logger";
-import { Company, Defense_user_type, Offer_type, Prisma, status } from "@prisma/client";
+import { Company, Defense_user_type, LessonType, Offer_type, Prisma, RoomType, status } from "@prisma/client";
 import { DatabaseKeyProvider } from "@/utils/encryption/dbKey.service";
 import { CandidateInfoService } from "@/api/services/stag-alternance/candidate.service";
 import { DefenseRangeService } from "@/api/services/stag-alternance/defenseRange.service";
@@ -33,7 +33,7 @@ async function seed() {
     const defenseService = new DefenseService(new DefenseRangeService);
     const userDefenseService = new UserDefenseService();
     const summaryService = new SummaryService();
-    const roleService=new RoleService();
+    const roleService = new RoleService();
     const authService = new AuthService();
 
     try {
@@ -66,21 +66,21 @@ async function seed() {
             univ_email: "admin@university.com",
         })
 
-        const adminUser =  await prisma.user.findFirst({
+        const adminUser = await prisma.user.findFirst({
             where: { identifier: "admin.user" }
         });
 
-        if(!adminUser){
+        if (!adminUser) {
             throw new Error("Failed to create admin user")
         }
-        
+
         //Create role
         logger.info("Creating teacher role...");
         const roleStudent = await prisma.role.create({
             data: {
                 role_name: "Student",
                 created_by: {
-                    connect: {id_user: adminUser.id_user}
+                    connect: { id_user: adminUser.id_user }
                 }
             }
         });
@@ -90,7 +90,7 @@ async function seed() {
             data: {
                 role_name: "Teacher",
                 created_by: {
-                    connect: {id_user: adminUser.id_user}
+                    connect: { id_user: adminUser.id_user }
                 }
             }
         });
@@ -100,7 +100,7 @@ async function seed() {
             data: {
                 role_name: "Schedule_Admin",
                 created_by: {
-                    connect: {id_user: adminUser.id_user}
+                    connect: { id_user: adminUser.id_user }
                 }
             }
         });
@@ -244,13 +244,13 @@ async function seed() {
             id_group: defaultGroup.id_group,
             univ_email: "user@university.com"
         })
-        
+
 
         const regularUser = await prisma.user.findFirst({
             where: { identifier: "regular.user" }
         });
 
-        if(!regularUser) throw new Error("No regular user")
+        if (!regularUser) throw new Error("No regular user")
 
         // Create student user
         logger.info("Creating student user...");
@@ -289,7 +289,7 @@ async function seed() {
         const studentUser = await prisma.user.findFirst({
             where: { identifier: "student.user" }
         });
-        if(!studentUser) throw new Error("No student user")
+        if (!studentUser) throw new Error("No student user")
 
         // Create a company
         logger.info("Creating company...");
@@ -315,11 +315,11 @@ async function seed() {
             phone: "0690909090",
             status: "CTO"
         }
-        
+
         const contactCreated = await prisma.contact.create({
             data: contact
         })
-        if(!contactCreated) throw new Error("Contact not found")
+        if (!contactCreated) throw new Error("Contact not found")
 
         // Create a job offer
         logger.info("Creating job offer...");
@@ -473,6 +473,19 @@ async function seed() {
             })
         ]);
 
+        const room = await prisma.room.create({
+            data: {
+                name: "S03",
+                type: RoomType.Informatique,
+                resourceCode: 119,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+
+            }
+        })
+
+
+
         // Create user defense
         /*
         logger.info("Creating user defense...");
@@ -537,6 +550,71 @@ async function seed() {
                 created_by_user_id: adminUser.id_user,
             }
         });
+
+        const lesson1 = await prisma.lesson.create({
+            data: {
+                room_id: room.id_room,
+                start_date: new Date("2025-06-11T14:00:00Z"),
+                end_date: new Date("2025-06-11T16:00:00Z"),
+                teacher_id: adminUser.id_user,
+                comment: '',
+                ade_id: '',
+                module_id: module.id_module,
+                type: LessonType.TD,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        })
+        const lesson2 = await prisma.lesson.create({
+            data: {
+                room_id: room.id_room,
+                start_date: new Date("2025-07-11T08:00:00Z"),
+                end_date: new Date("2025-07-11T10:00:00Z"),
+                teacher_id: adminUser.id_user,
+                comment: '',
+                ade_id: '',
+                module_id: module.id_module,
+                type: LessonType.TD,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+
+        })
+
+
+        const modificationTicket1 = await prisma.ticket_modification.create({
+            data: {
+                type: 'Change',
+                old_lesson_id: lesson1.id_lesson,
+                new_lesson_id: lesson2.id_lesson,
+                user_id: adminUser.id_user,
+                status: status.pending,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        })
+        const modificationTicket2 = await prisma.ticket_modification.create({
+            data: {
+                type: 'Change',
+                old_lesson_id: lesson1.id_lesson,
+                new_lesson_id: lesson2.id_lesson,
+                user_id: adminUser.id_user,
+                status: status.pending,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        })
+        const modificationTicket3 = await prisma.ticket_modification.create({
+            data: {
+                type: 'Change',
+                old_lesson_id: lesson1.id_lesson,
+                new_lesson_id: lesson2.id_lesson,
+                user_id: adminUser.id_user,
+                status: status.pending,
+                created_by_user_id: adminUser.id_user,
+                updated_by_user_id: adminUser.id_user
+            }
+        })
 
         // Create user module
         logger.info("Creating user module...");
@@ -658,26 +736,26 @@ async function CreateTeachers(authService: AuthService, id_role1: string, id_rol
         //     }
         // });
 
-        if(user?.identifier === "Ariane.Baron" || user?.identifier === "Aude.Joubert") {
+        if (user?.identifier === "Ariane.Baron" || user?.identifier === "Aude.Joubert") {
             await prisma.user_role.create({
-                data:{
+                data: {
                     role: {
-                        connect:{id_role: id_role2}
+                        connect: { id_role: id_role2 }
                     },
                     user: {
-                        connect:{ id_user: user.id_user}
+                        connect: { id_user: user.id_user }
                     },
                     created_by_user_id: adminUser
                 }
             })
         } else {
             await prisma.user_role.create({
-                data:{
+                data: {
                     role: {
-                        connect:{id_role: id_role1}
+                        connect: { id_role: id_role1 }
                     },
                     user: {
-                        connect:{ id_user: user.id_user}
+                        connect: { id_user: user.id_user }
                     },
                     created_by_user_id: adminUser
                 }
