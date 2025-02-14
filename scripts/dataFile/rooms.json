@@ -1,0 +1,149 @@
+{
+    "data": [
+        {
+            "name": "S01",
+            "type": "Informatique",
+            "resourceCode": 118
+        },
+        {
+            "name": "S03",
+            "type": "Informatique",
+            "resourceCode": 119
+        },
+        {
+            "name": "S04 - Petite salle de réunion",
+            "type": "Reunion",
+            "resourceCode": 9113
+        },
+        {
+            "name": "S10",
+            "type": "Classique",
+            "resourceCode": 127
+        },
+        {
+            "name": "S11",
+            "type": "Classique",
+            "resourceCode": 128
+        },
+        {
+            "name": "S12",
+            "type": "Classique",
+            "resourceCode": 129
+        },
+        {
+            "name": "S13",
+            "type": "Informatique",
+            "resourceCode": 120
+        },
+        {
+            "name": "S14",
+            "type": "Informatique",
+            "resourceCode": 121
+        },
+        {
+            "name": "S15",
+            "type": "Classique",
+            "resourceCode": 130
+        },
+        {
+            "name": "S16",
+            "type": "Informatique",
+            "resourceCode": 122
+        },
+        {
+            "name": "S17",
+            "type": "Informatique",
+            "resourceCode": 123
+        },
+        {
+            "name": "S18 - TP Réseau",
+            "type": "reseau",
+            "resourceCode": 126
+        },
+        {
+            "name": "S21",
+            "type": "Classique",
+            "resourceCode": 134
+        },
+        {
+            "name": "S22",
+            "type": "Informatique",
+            "resourceCode": 135
+        },
+        {
+            "name": "S23 - TP Réseau",
+            "type": "reseau",
+            "resourceCode": 132
+        },
+        {
+            "name": "S24",
+            "type": "Informatique",
+            "resourceCode": 136
+        },
+        {
+            "name": "S25",
+            "type": "Classique",
+            "resourceCode": 131
+        },
+        {
+            "name": "S26",
+            "type": "Informatique",
+            "resourceCode": 133
+        },
+        {
+            "name": "S27",
+            "type": "Informatique",
+            "resourceCode": 9188
+        },
+        {
+            "name": "Amphi1",
+            "type": "Amphi",
+            "resourceCode": 16
+        },
+        {
+            "name": "Amphi2",
+            "type": "Amphi",
+            "resourceCode": 17
+        },
+        {
+            "name": "040",
+            "type": "Classique",
+            "resourceCode": 344
+        },
+        {
+            "name": "026-Langues",
+            "type": "Classique",
+            "resourceCode": 347
+        },
+        {
+            "name": "028",
+            "type": "Classique",
+            "resourceCode": 348
+        },
+        {
+            "name": "037-Conseil",
+            "type": "Reunion",
+            "resourceCode": 435
+        },
+        {
+            "name": "Amphi GCGP",
+            "type": "Amphi",
+            "resourceCode": 196
+        },
+        {
+            "name": "S04-Salle DS",
+            "type": "DS",
+            "resourceCode": 208
+        },
+        {
+            "name": "H20",
+            "type": "DS",
+            "resourceCode": 114
+        },
+        {
+            "name": "H21",
+            "type": "DS",
+            "resourceCode": 115
+        }
+    ]
+}

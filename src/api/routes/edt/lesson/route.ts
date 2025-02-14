@@ -5,6 +5,7 @@ export const createLessonRouter = (controller: LessonController) => {
     const router = Router()
     
     router.post("/fromedt", controller.GestFromEDT)
+    router.get("/comment", controller.GetComment)
 
     return router
 }

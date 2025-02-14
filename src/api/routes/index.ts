@@ -1,21 +1,20 @@
 import express from "express";
 import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
-import { createStagAlternanceRouter } from "./stage-alternance";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
 import { CompanyService } from "../services/stag-alternance/company.service";
 import mail from "./mail/index"
-
+import edtRouteur from "@/routes/edt/route"
 import { UserController } from "@/controller/user/user.controller";
 
 import { AuthService } from "@/api/services/auth/auth.service";
 import { createUserRouter } from "@/routes/user/route";
 import { createAuthRouter } from "@/routes/auth/route";
 import { AuthController } from "@/controller/auth/auth.controller";
-import { UserService } from "../services/user/user.services";
+import { UserService } from "../services/user/user.service";
 import { TutorController } from "../controller/stage-alternance/tutor.controller";
 import { TutorService } from "../services/stag-alternance/tutor.service";
 import { DefenseController } from "../controller/stage-alternance/defense.controller";
@@ -41,15 +40,22 @@ import { createRgpdRouter } from '@/routes/rgpd/index';
 import { UserDataService } from '@/api/services/rgpd/userdata.service';
 import { StudyReportController } from "@/controller/grade/studyReportController";
 import { CompanyController } from "../controller/stage-alternance/company.controller";
+import { createStagAlternanceRouter } from "./stage-alternance";
 
 const router = express.Router();
 
-/*router.use((req, res, next) => {
+router.use((req, res, next) => {
     if (req.path === '/auth/login' ) {
         return next();
     }
     authorizationMiddleware(req, res, next);
-});*/
+});
+router.use((req, res, next) => {
+    if (req.path === '/auth/login' ) {
+        return next();
+    }
+    authorizationMiddleware(req, res, next);
+});
 
 router.get("/", async (req, res) => {
     res.status(200).json({ message: "Platine api works !" });
@@ -72,7 +78,6 @@ const roleService = new RoleService()
 const defenseSchedulerService = new DefenseSchedulerService(defenseService)
 const extensionService = new ExtensionService();
 const rgpdService = new UserDataService();
-
 //Controller
 const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
 const authController = new AuthController(authService)
@@ -95,7 +100,10 @@ router.use("/grade", createGradeRouter(moduleController, evaluationController, e
 router.use("/user", createUserRouter(userController, roleController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
-router.use("/ress", ress)
 router.use("/mail", mail)
+router.use("/edt", edtRouteur)
+router.use("/mail",mail)
 
 export default router;
+  
+  
