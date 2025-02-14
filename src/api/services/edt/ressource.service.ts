@@ -1,5 +1,6 @@
 import prisma from "@/libs/prisma";
 import { GroupRessourceType, UserRessourceType } from "@/types/edt/ressource.types";
+import { User } from "@prisma/client";
 
 export class RessourceService {
 
@@ -55,6 +56,25 @@ export class RessourceService {
             }));
 
             return filteredResponse
+        }
+        catch(error){
+            throw error;
+        }
+    }
+    async GetResourceByUser(id_user: string):Promise<number | null>{
+        try{
+            const response = await prisma.user.findUnique({
+                select: {
+                    resourceCode: true ,
+                },
+                where:{
+                    id_user: id_user
+                    
+                }
+            });
+
+            
+            return response.resourceCode
         }
         catch(error){
             throw error;

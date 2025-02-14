@@ -1,5 +1,6 @@
 import { LessonService } from "@/api/services/edt/lesson.service";
 import { ModificationTicketService } from "@/api/services/edt/modificationTicket.service";
+import { RessourceService } from "@/api/services/edt/ressource.service";
 import { ScheduleService } from "@/api/services/edt/schedule.service";
 import { EnumService } from "@/api/services/enum.service";
 import { lesson, LessonTypeCal } from "@/types/edt/lesson.types";
@@ -12,7 +13,8 @@ export class ScheduleController {
         private scheduleService: ScheduleService,
         private modificationTicketService: ModificationTicketService,
         private enumService: EnumService,
-        private lessonService: LessonService
+        private lessonService: LessonService,
+        private resourceService: RessourceService
     ) {}
 
     Export = async (req: Request, res: Response): Promise<void> => {
@@ -52,6 +54,33 @@ export class ScheduleController {
             res.status(500).json({ error: "EDT-S-GBD-002", message: "Internal server error" });
         }
     };
+
+    GetByUser = async (req: Request, res: Response): Promise<void> => {
+        try{
+            const user_id = req.user?.id_user;
+            const startDate = req.query.startDate as string;
+            const endDate = req.query.endDate as string;
+            this.resourceService.GetResourceByUser(user_id).then((result) =>{
+                if(result){
+                    this.scheduleService.GetByDate(result.toString(), startDate, endDate).then((data) =>{
+                        let tab = this.stringToLessonTypeCal(data, []);
+                        if (tab) {
+                            res.status(200).json(tab);
+                        } else {
+                            res.status(400).json({ error: "EDT-S-GBD-003", message: "Error during getting schedule" });
+                        }
+                    })
+                }
+                else{
+                    res.status(400).json({ error: "EDT-S-GBU-001", message: "Error during getting schedule by user" });
+
+                }
+            })
+        }
+        catch(error) {
+            res.status(500).json({ error: "EDT-S-GBU-002", message: "Internal server error" })
+        }
+    }
 
     formateDate(date: string) {
         let new_date = "";
