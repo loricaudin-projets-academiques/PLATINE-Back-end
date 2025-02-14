@@ -1,5 +1,5 @@
 import prisma from '@/libs/prisma';
-import { evaludationCreateSchema } from '@/types/grade/EvaluationCreate.schema';
+import { evaludationCreateSchema } from '../../../types/grade/evaluationCreate.shema';
 import logger from '@/utils/logger';
 
 export class EvaluationService {
@@ -80,7 +80,7 @@ export class EvaluationService {
         }
     }
 
-    async updateEvaluationIsGraded(id_evaluation: string, is_graded: boolean): Promise<boolean> {
+    async updateEvaluationIsGraded(id_evaluation: string, is_graded: boolean): Promise<any> {
         if (!id_evaluation) {
             return false;
         }
@@ -94,26 +94,24 @@ export class EvaluationService {
             return newEval;
         } catch (error) {
             logger.error('Error updating evaluation is graded:', { error, id_evaluation, is_graded });
-            return false;
+            return null;
         }
     }
 
-    async updateEvaluationGradeDeadline(id_evaluation: string, newGradeDeadlineChange: string): Promise<boolean> {
+    async updateEvaluationGradeDeadline(id_evaluation: string, newGradeDeadlineChange: string): Promise<any> {
         if (!id_evaluation || !newGradeDeadlineChange.trim()) {
-            return false;
+            return null;
         }
 
         try {
-            let newEval = await prisma.evaluation.update({
+            const updatedEvaluation = await prisma.evaluation.update({
                 where: { id_evaluation: id_evaluation },
-                data: { grade_deadline: newGradeDeadlineChange }
+                data: { grade_deadline: new Date(newGradeDeadlineChange) }
             });
-
-            
-            return newEval;newEval
+            return updatedEvaluation;
         } catch (error) {
-            logger.error('Error updating evaluation is graded:', { error, id_evaluation, newGradeDeadlineChange });
-            return false;
+            logger.error('Error updating evaluation grade deadline:', { error, id_evaluation, newGradeDeadlineChange });
+            return null;
         }
     }
 }
