@@ -23,13 +23,16 @@ export class LessonController {
 
     GestFromEDT = async (req: Request, res: Response) => {
         try {
-            // const user_id = req.user?.id_user;
-            const user_id ='add193f7-c37f-47b6-8bdf-b76f48a41143'
+            const user_id = req.user?.id_user;
+            // const user_id ='add193f7-c37f-47b6-8bdf-b76f48a41143'
+            console.log(user_id)
             const newLesson = req.body as LessonTypeCal;
+            console.log(newLesson)
             const info = this.extractInfo(newLesson.title)
+            console.log(info)
             const { firstValue, lastValue } = this.splitText(newLesson.group);
             const semester_number = this.semesterByGroup(newLesson.start, firstValue)
-            const { firstValue: last_name, lastValue: first_name } = this.splitText(newLesson.teacher);
+
 
             const lesson = await this.lessonService.GetByAdeId(newLesson.uid) as Prisma.LessonUncheckedCreateInput
             if (lesson) {
@@ -38,10 +41,10 @@ export class LessonController {
                 return
             }
 
-            if (!this.enumService.isValidLessonType(info?.type as string)) {
-                res.status(400).json({ error: 'EDT-L-G-001', message: "Lesson type not found" });
-                return
-            }
+            // if (!this.enumService.isValidLessonType(info?.type as string)) {
+            //     res.status(400).json({ error: 'EDT-L-G-001', message: "Lesson type not found" });
+            //     return
+            // }
 
             // const group = await this.groupService.getByResourceCode(newLesson.);
             // if(!group){
@@ -50,11 +53,16 @@ export class LessonController {
             // }
 
             //teacher
-            const teacher = await this.userService.GetUserByName(first_name, last_name)
             let teacher_uid: string | null = null
-            if(teacher){
-                teacher_uid = teacher.id_user;
+
+            if(newLesson.teacher){
+                const { firstValue: last_name, lastValue: first_name } = this.splitText(newLesson.teacher);
+                const teacher = await this.userService.GetUserByName(first_name, last_name)
+                if(teacher){
+                    teacher_uid = teacher.id_user;
+                }
             }
+            
 
             //room
             const room = (await this.roomService.GetByName(newLesson.location))
@@ -76,7 +84,7 @@ export class LessonController {
                 end_date: new Date(newLesson.end),
                 teacher_id: teacher_uid,
                 created_by_user_id: user_id,
-                type: info?.type as LessonType,
+                type: LessonType.TD,
                 ade_id: newLesson.uid,
                 module_id: module_uid,
                 comment: newLesson.comment
@@ -120,6 +128,7 @@ export class LessonController {
     }
 
     private splitText(text: string): { firstValue: string; lastValue: string } {
+        console.log(text)
         const parts = text.trim().split(" ");
         const firstValue = parts[0];
         const lastValue = parts.slice(1).join(" ");
@@ -137,6 +146,7 @@ export class LessonController {
         }
     }
     private extractInfo(title: string) {
+        console.log(title)
         const regex = /^(R[\w.]+(?:\s\d+)?)\s(.+?)\s(TD|TP|CM)\s(\w+)(?:\s(\d+h))?$/;
         const match = title.match(regex);
 
