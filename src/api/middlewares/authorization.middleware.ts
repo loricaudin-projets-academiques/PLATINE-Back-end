@@ -6,6 +6,7 @@ dotenv.config();
 export const authorizationMiddleware = (req: any, res: any, next: any) => {
     let authHeader;
     let token;
+    console.log()
 
     if (req.headers['authorization'] === undefined) {
         token = req.cookies.accessToken;
