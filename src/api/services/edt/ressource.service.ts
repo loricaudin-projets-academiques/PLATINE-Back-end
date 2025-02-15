@@ -17,7 +17,7 @@ export class RessourceService {
                         resourceCode: null
                     }
                 }
-            })
+            });
 
             const filteredResponse: GroupRessourceType[] = response.map(item => ({
                 id_group: item.id_group,
