@@ -1,18 +1,12 @@
 {
   "compilerOptions": {
-    "strict": true,
-    "lib": [
-      "ES2020",
-      "ESNext"
-    ],
+    "lib": ["ES2020", "ESNext"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
     "esModuleInterop": true,
-    "module": "commonjs",
     "target": "ES2020",
     "outDir": ".build",
-    "types": [
-      "node",
-      "jest"
-    ],
+    "types": ["node", "jest"],
     "paths": {
       "@/*": [
         "./src/*"
@@ -31,6 +25,9 @@
       ],
       "@/api/*": [
         "./src/api/*"
+      ],
+      "@/assets/*": [
+        "./src/assets/*"
       ]
     }
   },

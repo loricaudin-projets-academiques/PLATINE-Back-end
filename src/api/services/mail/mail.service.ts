@@ -1,3 +1,4 @@
+import  nodemailer  from 'nodemailer';
 import prisma from "@/libs/prisma"
 import { checkStringNotEmpty } from "@/utils/check"
 import { Prisma, Mail } from "@prisma/client"

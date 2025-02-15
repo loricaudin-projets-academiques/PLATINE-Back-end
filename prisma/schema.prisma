@@ -25,7 +25,10 @@ model User {
 
   created_date DateTime @default(now())
   updated_date DateTime @default(now())
+<<<<<<< HEAD
   created_by_user_id String
+=======
+>>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
 
   updated_by_user_id String?
 
@@ -191,12 +194,40 @@ model Group {
 
   parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
   semester Semester @relation(fields: [semester_id], references: [id_semester])
+<<<<<<< HEAD
 
   users User[]
   all_parent_groups Group[] @relation("ParentChild")
 
   Lesson_group Lesson_group[]
 }
+=======
+
+  users             User[]
+  all_parent_groups Group[] @relation("ParentChild")
+
+  Lesson_group Lesson_group[]
+}
+
+// model Class {
+//   id_class    String @id @default(uuid())
+//   class_name  String
+//   semester_id String
+
+//   created_date       DateTime @default(now())
+//   updated_date       DateTime @default(now())
+//   created_by_user_id String
+//   updated_by_user_id String?
+
+//   created_by User  @relation("ClassCreatedBy", fields: [created_by_user_id], references: [id_user])
+//   updated_by User? @relation("ClassUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+//   semester Semester @relation(fields: [semester_id], references: [id_semester])
+
+//   groups  Group[]
+// lessons Lesson[]
+// }
+>>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
 
 // model Class {
 //   id_class    String @id @default(uuid())
@@ -270,6 +301,27 @@ model Lesson {
   absences                        Absence[]
 
   Lesson_group Lesson_group[]
+<<<<<<< HEAD
+=======
+}
+
+model Room {
+  id_room String @id @default(uuid())
+  name String
+  resourceCode Int
+  type RoomType
+
+  created_date       DateTime @default(now())
+  updated_date       DateTime @default(now())
+  created_by_user_id String
+  updated_by_user_id String?
+
+  created_by User  @relation("RoomCreatedBy", fields: [created_by_user_id], references: [id_user])
+  updated_by User? @relation("RoomUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+
+
+  Lesson Lesson[]
+>>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
 }
 
 model Room {
@@ -640,6 +692,18 @@ model Company {
 
   created_by User @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
+}
+
+model Contact {
+  contact_id String        @id @default(uuid())
+  name       String
+  email      String?
+  phone      String?
+  archived   Boolean       @default(false)
+  status     StatusCompany? 
+  company_id String
+
+  company Company @relation(fields: [company_id], references: [id_company])
 }
 
 model Contact {
