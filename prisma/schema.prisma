@@ -25,23 +25,14 @@ model User {
 
   created_date DateTime @default(now())
   updated_date DateTime @default(now())
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
   created_by_user_id String
-=======
->>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
->>>>>>> dev/mail
 
   updated_by_user_id String?
 
   updated_by User? @relation("UpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
-<<<<<<< HEAD
-=======
-  created_by User @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
+  // created_by User @relation("CreatedBy", fields: [created_by_user_id], references: [id_user])
   
->>>>>>> dev/mail
   // Created/Updated relations for other models
   created_roles         Role[]          @relation("RoleCreatedBy")
   updated_roles         Role[]          @relation("RoleUpdatedBy")
@@ -200,20 +191,7 @@ model Group {
 
   parent_group Group? @relation("ParentChild", fields: [parent_group_id], references: [id_group])
   semester Semester @relation(fields: [semester_id], references: [id_semester])
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> dev/mail
 
-  users             User[]
-  all_parent_groups Group[] @relation("ParentChild")
-
-  Lesson_group Lesson_group[]
-}
-=======
-
-<<<<<<< HEAD
-=======
   users             User[]
   all_parent_groups Group[] @relation("ParentChild")
 
@@ -238,9 +216,7 @@ model Group {
 //   groups  Group[]
 // lessons Lesson[]
 // }
->>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
-
->>>>>>> dev/mail
+// 
 // model Class {
 //   id_class    String @id @default(uuid())
 //   class_name  String
@@ -301,11 +277,7 @@ model Lesson {
   updated_by User? @relation("LessonUpdatedBy", fields: [updated_by_user_id], references: [id_user])
 
   teacher User?   @relation(fields: [teacher_id], references: [id_user])
-<<<<<<< HEAD
   module  Module? @relation(fields: [module_id], references: [id_module])
-=======
-  module  Module @relation(fields: [module_id], references: [id_module])
->>>>>>> dev/mail
   room Room? @relation(fields: [room_id], references: [id_room])
 
   old_lesson_requests             Request[]             @relation("OldLesson")
@@ -316,27 +288,6 @@ model Lesson {
   absences                        Absence[]
 
   Lesson_group Lesson_group[]
-<<<<<<< HEAD
-=======
-}
-
-model Room {
-  id_room String @id @default(uuid())
-  name String
-  resourceCode Int
-  type RoomType
-
-  created_date       DateTime @default(now())
-  updated_date       DateTime @default(now())
-  created_by_user_id String
-  updated_by_user_id String?
-
-  created_by User  @relation("RoomCreatedBy", fields: [created_by_user_id], references: [id_user])
-  updated_by User? @relation("RoomUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-
-
-  Lesson Lesson[]
->>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
 }
 
 model Room {
@@ -702,29 +653,13 @@ model Company {
   created_by_user_id String
   updated_by_user_id String?
 
-<<<<<<< HEAD
   company_admin User?        @relation(fields: [company_admin_id], references: [id_user])
-=======
-  company_admin User        @relation(fields: [company_admin_id], references: [id_user])
->>>>>>> dev/mail
   job_offers    Job_offer[]
   jobs          Job[]
   contacts      Contact[]
 
   created_by User  @relation("CompanyCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User? @relation("CompanyUpdatedBy", fields: [updated_by_user_id], references: [id_user])
-}
-
-model Contact {
-  contact_id String        @id @default(uuid())
-  name       String
-  email      String?
-  phone      String?
-  archived   Boolean       @default(false)
-  status     StatusCompany? 
-  company_id String
-
-  company Company @relation(fields: [company_id], references: [id_company])
 }
 
 model Contact {
@@ -919,10 +854,7 @@ model Availability {
   created_by User     @relation("AvailabilityCreatedBy", fields: [created_by_user_id], references: [id_user])
   updated_by User     @relation("AvailabilityUpdatedBy", fields: [updated_by_user_id], references: [id_user])
   user       User     @relation(fields: [user_id], references: [id_user])
-<<<<<<< HEAD
-=======
-  semester   Semester @relation(fields: [semester_id], references: [id_semester])
->>>>>>> dev/mail
+  // semester   Semester @relation(fields: [semester_id], references: [id_semester])
 }
 
 model Job {

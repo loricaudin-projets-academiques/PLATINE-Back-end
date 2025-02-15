@@ -120,24 +120,7 @@ export class AvailabilityController {
             res.status(500).json({ error: 'EDT-A-GS-003', message: "Internal server error" });
         }
     }
-<<<<<<< HEAD
-    UpdateMany = async (req: Request, res: Response) => {
-        // const user_id = req.user?.id_user;
-        // const availability = req.body as Prisma.AvailabilityUncheckedUpdateInput[];
 
-        // if (!this.enumService.isValidAvailabilityStatus(availability.status as string)) {
-        //     res.status(400).json({ error: 'EDT-A-C-001', message: "Status not valid" });
-        // }
-        // if (!this.enumService.isValidDayWeek(availability.day as string)) {
-        //     res.status(400).json({ error: 'EDT-A-C-002', message: "Day of the week not valid" });
-        // }
-        // if(user_id == undefined){
-        //     res.status(400).json({ error: 'EDT-A-C-005', message: "User id not found" });
-        // }
-        
-        // availability.updated_by_user_id = user_id!
-        // availability.user_id = user_id!
-=======
     Update = async (req: Request, res: Response) => {
         const user_id = req.user?.id_user;
         const availability = req.body as Prisma.AvailabilityUncheckedUpdateInput;
@@ -154,7 +137,6 @@ export class AvailabilityController {
         
         availability.updated_by_user_id = user_id!
         availability.user_id = user_id!
->>>>>>> dev/mail
 
         // const result = await this.availabilityService.UpdateMany(availability);
         // if (result) {
