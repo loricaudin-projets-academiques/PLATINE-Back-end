@@ -992,7 +992,7 @@ enum Interaction_type {
 
 enum Offer_type {
   internship
-  alternation
+  apprenticeship
 }
 
 enum status {

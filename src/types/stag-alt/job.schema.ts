@@ -2,7 +2,7 @@ import { z } from "zod";
 import { companyCreateSchema } from "./company.schema";
 import { ContactSchema } from "./contact.schema";
 
-const OfferTypeEnum = z.enum(["internship", "alternation"]);
+const OfferTypeEnum = z.enum(["internship", "apprenticeship"]);
 
 // date ISO-8601 (YYYY-MM-DDTHH:mm:ss.sssZ) or date only (YYYY-MM-DD)
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d{3})?Z)?$/;
