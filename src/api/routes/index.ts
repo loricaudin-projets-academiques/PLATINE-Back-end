@@ -2,6 +2,13 @@ import express from "express";
 import ress from "./ress/index"
 import { authorizationMiddleware } from "@/api/middlewares/authorization.middleware";
 import { JobOfferService } from "../services/stag-alternance/jobOffer.service";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+import { CompanyService } from "../services/stag-alternance/company.service";
+import mail from "./mail/index"
+=======
+>>>>>>> dev/mail
 import { JobController } from "../controller/stage-alternance/job.controller";
 import { JobService } from "../services/stag-alternance/job.service";
 import { JobOfferController } from "../controller/stage-alternance/jobOffer.controller";
@@ -47,6 +54,7 @@ import { createAbsenceRouter } from "./abs";
 import { LessonService } from "../services/edt/lesson.service";
 import { LessonAbsService } from "../services/abs/lesson.services";
 
+>>>>>>> a8f7ff58c9df0b562338f4fdd42c4ce6e905bdbc
 const router = express.Router();
 
 router.use((req, res, next) => {
@@ -81,6 +89,13 @@ const absenceService = new AbsenceService();
 const lessonAbsService = new LessonAbsService();
 
 //Controller
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+
+router.use("/ress",ress)
+=======
+>>>>>>> dev/mail
 const jobOfferController = new JobOfferController(jobOfferService, companyService, jobService, tutorService)
 const authController = new AuthController(authService)
 const userController = new UserController(userService)
@@ -105,9 +120,7 @@ router.use("/mail", mail)
 router.use("/edt", edtRouteur)
 router.use("/ress",ress)
 router.use("/abs", createAbsenceRouter(absenceController));
-router.use("ress",ress)
 router.use("/mail",mail)
 
 export default router;
-  
   

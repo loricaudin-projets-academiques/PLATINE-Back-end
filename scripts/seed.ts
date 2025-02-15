@@ -73,14 +73,14 @@ async function seed() {
         if (!adminUser) {
             throw new Error("Failed to create admin user")
         }
-
+        
         //Create role
         logger.info("Creating teacher role...");
         const roleStudent = await prisma.role.create({
             data: {
                 role_name: "Student",
                 created_by: {
-                    connect: { id_user: adminUser.id_user }
+                    connect: {id_user: adminUser.id_user}
                 }
             }
         });
@@ -90,7 +90,7 @@ async function seed() {
             data: {
                 role_name: "Teacher",
                 created_by: {
-                    connect: { id_user: adminUser.id_user }
+                    connect: {id_user: adminUser.id_user}
                 }
             }
         });
@@ -100,7 +100,7 @@ async function seed() {
             data: {
                 role_name: "Schedule_Admin",
                 created_by: {
-                    connect: { id_user: adminUser.id_user }
+                    connect: {id_user: adminUser.id_user}
                 }
             }
         });
@@ -244,6 +244,7 @@ async function seed() {
             id_group: defaultGroup.id_group,
             univ_email: "user@university.com"
         })
+        
 
 
         const regularUser = await prisma.user.findFirst({

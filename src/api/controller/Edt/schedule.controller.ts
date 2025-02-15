@@ -189,7 +189,6 @@ export class ScheduleController {
     //                 const sameGroup = lesson.Lesson_group?.some(lg => lg.group.group_name === event.group);
     //                 const sameTeacher = lesson.teacher && `${lesson.teacher.first_name} ${lesson.teacher.last_name}` === event.teacher;
     //                 const sameUid = event.uid === lesson.ade_id && lesson.ade_id != null;
-
     //                 if (sameSchedule && ((sameGroup && sameTeacher ) || sameUid)) {
     //                     switch(ticket.type){
     //                         case 'Deleted':
@@ -201,7 +200,6 @@ export class ScheduleController {
     //                             break;
     //                         case 'Change':
     //                             break;
-
     //                     }
     //                 }
 
@@ -212,7 +210,6 @@ export class ScheduleController {
 
     // private process(tab: LessonTypeCal[], tickets: any[]): LessonTypeCal[] {
     //     let result: LessonTypeCal[] = [...tab];
-
     //     for (const ticket of tickets) {
     //         switch (ticket.type) {
     //             case 'Deleted':
@@ -220,25 +217,21 @@ export class ScheduleController {
     //                     result = result.filter(item => !this.compared(item, ticket.old_lesson!));
     //                 }
     //                 break;
-
     //             case 'Update':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     result = result.map(item => this.compared(item, ticket.old_lesson!) ? { ...item, /* Mettez à jour les propriétés ici */ } : item);
     //                 }
     //                 break;
-
     //             case 'Create':
     //                 if (ticket.new_lesson) {
     //                     // Ajoutez la nouvelle lesson à la liste result
     //                     result.push({ /* Créez un nouveau LessonTypeCal à partir de ticket.new_lesson */ });
     //                 }
     //                 break;
-
     //             case 'Move':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     const oldIndex = result.findIndex(item => this.compared(item, ticket.old_lesson!));
     //                     const newIndex = result.findIndex(item => this.compared(item, ticket.new_lesson!));
-
     //                     if (oldIndex !== -1 && newIndex !== -1) {
     //                         // Supprimez l'ancienne lesson et ajoutez la nouvelle
     //                         result.splice(oldIndex, 1);
@@ -252,12 +245,10 @@ export class ScheduleController {
     //                     }
     //                 }
     //                 break;
-
     //             case 'Reverse':
     //                 if (ticket.old_lesson && ticket.new_lesson) {
     //                     const oldIndex = result.findIndex(item => this.compared(item, ticket.old_lesson!));
     //                     const newIndex = result.findIndex(item => this.compared(item, ticket.new_lesson!));
-
     //                     if (oldIndex !== -1 && newIndex !== -1) {
     //                         // Inversez les deux lessons
     //                         [result[oldIndex], result[newIndex]] = [result[newIndex], result[oldIndex]];
@@ -270,7 +261,6 @@ export class ScheduleController {
     //                     }
     //                 }
     //                 break;
-
     //             default:
     //                 break;
     //         }
