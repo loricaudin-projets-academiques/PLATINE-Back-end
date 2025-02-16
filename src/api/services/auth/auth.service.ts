@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 import { Response, Request } from "express";
 
 export class AuthService {
-    async Register(create: Prisma.UserUncheckedCreateInput, req: Request): Promise<User> {
+    async Register(create: Prisma.UserUncheckedCreateInput): Promise<User> {
         if (!create.univ_email || !create.password) {
             throw new Error("Email and password are required");
         }
@@ -132,7 +132,7 @@ export class AuthService {
         res.cookie("accessToken", accessToken, {
             secure: true,
             sameSite: "strict",
-            maxAge: 6 * 60 * 60 * 1000,
+            maxAge: 60 * 60 * 1000,
         })
 
         res.cookie("refreshToken", refreshToken, {
