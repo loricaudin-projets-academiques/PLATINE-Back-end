@@ -99,14 +99,13 @@ const absenceController = new AbsenceController(absenceService,lessonAbsService,
 
 router.use("/auth", createAuthRouter(authController));
 router.use("/grade", createGradeRouter(moduleController, evaluationController, extensionController, studyReportController));
-router.use("/user", createUserRouter(userController, roleController));
+router.use("/user", createUserRouter(userController, roleController, authController));
 router.use("/rgpd", createRgpdRouter(rgpdController));
 router.use("/stag-alt", createStagAlternanceRouter(jobController, jobOfferController, companyController, tutorController, defenseController))
 router.use("/mail", mail)
 router.use("/edt", edtRouteur)
 router.use("/ress",ress)
 router.use("/abs", createAbsenceRouter(absenceController));
-router.use("/mail",mail)
 
 export default router;
   
