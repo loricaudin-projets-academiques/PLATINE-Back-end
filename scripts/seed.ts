@@ -19,6 +19,12 @@ import fs from 'fs';
 import { AuthService } from "@/api/services/auth/auth.service";
 import bcrypt from "bcrypt"
 
+const mockReq = {
+    user: {
+        id_user: "admin_user_id" // Replace with the actual admin user ID
+    }
+} as Partial<Request> as Request;
+
 async function seed() {
     const keyProvider = new DatabaseKeyProvider();
     const encryptionService = new EncryptionService(keyProvider);
@@ -35,6 +41,8 @@ async function seed() {
     const summaryService = new SummaryService();
     const roleService = new RoleService();
     const authService = new AuthService();
+
+
 
     try {
         logger.info("Starting seed process...");
@@ -64,7 +72,7 @@ async function seed() {
             phone_number: "0123456789",
             birth_date: new Date("1990-01-01"),
             univ_email: "admin@university.com",
-        })
+        }, mockReq)
 
         const adminUser = await prisma.user.findFirst({
             where: { identifier: "admin.user" }
@@ -243,7 +251,7 @@ async function seed() {
             birth_date: new Date("1995-05-15"),
             id_group: defaultGroup.id_group,
             univ_email: "user@university.com"
-        })
+        }, mockReq)
         
 
 
@@ -285,7 +293,7 @@ async function seed() {
             legal_guardian_phone: "1234567890",
             legal_guardian_firstname: "Parent",
             legal_guardian_lastname: "Guardian",
-        })
+        }, mockReq)
 
         const studentUser = await prisma.user.findFirst({
             where: { identifier: "student.user" }
@@ -781,7 +789,7 @@ async function CreateTeachers(authService: AuthService, id_role1: string, id_rol
             birth_date: new Date("1990-01-01"),
             id_group: defaultGroup.id_group,
             univ_email: firstName + "." + lastName + "@university.com",
-        });
+        }, mockReq);
 
         const user = await prisma.user.findFirst({
             where: { identifier: firstName + "." + lastName }

@@ -6,7 +6,7 @@ import dotenv from "dotenv";
 import { Response, Request } from "express";
 
 export class AuthService {
-    async Register(create: Prisma.UserUncheckedCreateInput) {
+    async Register(create: Prisma.UserUncheckedCreateInput, req: Request): Promise<User> {
         if (!create.univ_email || !create.password) {
             throw new Error("Email and password are required");
         }
@@ -79,6 +79,8 @@ export class AuthService {
 
         const saltRounds = 10;
         const hashedPassword = await bcrypt.hash(create.password, saltRounds);
+
+        create.created_by_user_id = req.user.id_user;
 
         return prisma.user.create({
             data: {
