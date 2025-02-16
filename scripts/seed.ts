@@ -72,7 +72,7 @@ async function seed() {
             phone_number: "0123456789",
             birth_date: new Date("1990-01-01"),
             univ_email: "admin@university.com",
-        }, mockReq)
+        } as Prisma.UserUncheckedCreateInput);
 
         const adminUser = await prisma.user.findFirst({
             where: { identifier: "admin.user" }
@@ -251,7 +251,7 @@ async function seed() {
             birth_date: new Date("1995-05-15"),
             id_group: defaultGroup.id_group,
             univ_email: "user@university.com"
-        }, mockReq)
+        } as Prisma.UserUncheckedCreateInput)
         
 
 
@@ -293,7 +293,7 @@ async function seed() {
             legal_guardian_phone: "1234567890",
             legal_guardian_firstname: "Parent",
             legal_guardian_lastname: "Guardian",
-        }, mockReq)
+        } as Prisma.UserUncheckedCreateInput )
 
         const studentUser = await prisma.user.findFirst({
             where: { identifier: "student.user" }
@@ -789,7 +789,7 @@ async function CreateTeachers(authService: AuthService, id_role1: string, id_rol
             birth_date: new Date("1990-01-01"),
             id_group: defaultGroup.id_group,
             univ_email: firstName + "." + lastName + "@university.com",
-        }, mockReq);
+        } as Prisma.UserUncheckedCreateInput) ;
 
         const user = await prisma.user.findFirst({
             where: { identifier: firstName + "." + lastName }
