@@ -80,8 +80,6 @@ export class AuthService {
         const saltRounds = 10;
         const hashedPassword = await bcrypt.hash(create.password, saltRounds);
 
-        create.created_by_user_id = req.user.id_user;
-
         return prisma.user.create({
             data: {
                 ...create,
