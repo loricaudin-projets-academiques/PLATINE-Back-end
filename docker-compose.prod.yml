@@ -10,16 +10,6 @@ services:
       DATABASE_KEYS_URL: "postgresql://postgres:root@db_keys:5432/platine_keys_db"
       CURRENT_MODE: "production"
       PLATINE_API_KEY: "key"
-      INSEE_BASE_URL: "https://api.insee.fr/entreprises/sirene/V3.11"
-      INSEE_TOKEN_URL: "https://api.insee.fr/token"
-      INSEE_PUBLIC_KEY: "XtJz4Xc39ObaWFynNRhhrhP0fusa"
-      INSEE_SECRET_KEY: "RMExafOBVf_2ESyd1_BoNDg9q9Ma"
-      OPENAI_API_KEY: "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"
-      HUGGING_FACE_API_KEY: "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"
-      HUGGINGFACE_CUSTOM_API_URL: "https://uds83vaynsew2r4z.us-east-1.aws.endpoints.huggingface.cloud/v1/chat/completions"
-      HUGGINGFACE_LLAMA_API_URL: "https://taic44q11ces7evd.us-east-1.aws.endpoints.huggingface.cloud"
-      HYPERBOLIC_API_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJyb2NreW5hc3NhcjQ4MUBnbWFpbC5jb20iLCJpYXQiOjE3MzE2NTYyNDR9.aWoHVSt_xYQIwQQ-7ko1Z6e5WGDyMsiZcpdZpo5sMgc"
-      HYPERBOLIC_API_URL: "https://api.hyperbolic.xyz/v1/chat/completions"
     networks:
       - platine-network
     depends_on:
